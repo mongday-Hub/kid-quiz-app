@@ -1,6 +1,6 @@
 {
-  "name": "เก่งขึ้นทุกวัน",
-  "short_name": "เก่งทุกวัน",
+  "name": "kid-quiz",
+  "short_name": "kid-quiz",
   "description": "เว็บแอปฝึกสูตรคูณและคำศัพท์ภาษาอังกฤษสำหรับเด็ก",
   "lang": "th",
   "start_url": "./",
