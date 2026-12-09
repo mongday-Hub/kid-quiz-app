@@ -3,439 +3,283 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#7456e8">
-  <meta name="description" content="เกมฝึกสูตรคูณและคำศัพท์ภาษาอังกฤษสำหรับเด็กอายุ 7–12 ปี">
+  <meta name="theme-color" content="#7157e8">
+  <meta name="description" content="เกมควิซคำศัพท์ภาษาอังกฤษสำหรับเด็ก 7–12 ปี">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <title>ผจญภัยเรียนรู้</title>
+  <title>Word Adventure — ผจญภัยคำศัพท์</title>
 
   <style>
     :root {
       --ink: #292344;
-      --muted: #77728d;
-      --purple: #7456e8;
-      --purple-dark: #5b3fd0;
-      --green: #38b879;
-      --red: #ed6469;
-      --bg: #f8f6ff;
-      --line: #ece8f7;
+      --muted: #756f89;
+      --purple: #7157e8;
+      --pink: #ff73a9;
+      --yellow: #ffc94d;
+      --green: #36b979;
+      --red: #e75b66;
+      --bg: #f7f5ff;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
     * { box-sizing: border-box; }
 
     body {
-      min-height: 100vh;
       margin: 0;
+      min-height: 100vh;
       color: var(--ink);
       background:
-        radial-gradient(circle at 8% 18%, #ffd44d35 0 34px, transparent 35px),
-        radial-gradient(circle at 95% 43%, #ff77ad25 0 42px, transparent 43px),
+        radial-gradient(circle at 6% 24%, #ffd24d38 0 34px, transparent 35px),
+        radial-gradient(circle at 95% 38%, #ff73a92b 0 42px, transparent 43px),
+        radial-gradient(circle at 10% 82%, #51d7ad22 0 30px, transparent 31px),
         var(--bg);
     }
 
-    button, input, select { font: inherit; }
-    button { cursor: pointer; }
-
-    .app {
-      width: min(100%, 540px);
-      min-height: 100vh;
-      margin: 0 auto;
-      padding-bottom: 28px;
-    }
+    button { font: inherit; cursor: pointer; }
+    .app { width: min(100%, 600px); min-height: 100vh; margin: auto; padding-bottom: 30px; }
 
     header {
-      position: relative;
-      overflow: hidden;
       padding: 20px;
-      color: white;
-      background: linear-gradient(135deg, #8a68f5, #5540ca);
-      border-radius: 0 0 32px 32px;
-      box-shadow: 0 12px 28px #5940c333;
+      color: #fff;
+      background: linear-gradient(135deg, #9875fa, #6449d4);
+      border-radius: 0 0 30px 30px;
+      box-shadow: 0 10px 24px #6045cc32;
     }
 
-    .topline, .hero-row {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand { font-size: 15px; font-weight: 850; }
-
-    .parent-button {
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { font-size: 15px; font-weight: 900; }
+    .parent-button, .sound-toggle {
       padding: 9px 12px;
-      color: white;
-      background: #ffffff22;
-      border: 1px solid #ffffff58;
+      color: #fff;
+      background: #ffffff24;
+      border: 1px solid #ffffff66;
       border-radius: 14px;
-      font-size: 13px;
       font-weight: 700;
     }
 
-    .hero-row { margin-top: 17px; }
-    header h1 { margin: 0 0 5px; font-size: 26px; line-height: 1.25; }
-    .subtitle { margin: 0; color: #f2edff; font-size: 14px; }
-
-    .hero-mascot {
+    .hero { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; }
+    .hero h1 { margin: 0 0 5px; font-size: 26px; line-height: 1.2; }
+    .hero p { margin: 0; color: #f2eeff; font-size: 14px; }
+    .mascot {
       display: grid;
       place-items: center;
-      width: 76px;
-      height: 76px;
+      width: 74px;
+      height: 74px;
       flex: none;
-      background: #ffffff26;
-      border: 2px solid #ffffff4d;
+      background: #ffffff2b;
+      border: 2px solid #ffffff66;
       border-radius: 25px;
       font-size: 43px;
       transform: rotate(5deg);
     }
 
-    main { padding: 18px 16px; }
-
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
+    main { padding: 18px 15px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 20px; }
     .stat, .card, .panel {
       padding: 16px;
-      background: white;
-      border: 1px solid white;
-      border-radius: 22px;
-      box-shadow: 0 7px 20px #382c7010;
+      background: #fff;
+      border-radius: 21px;
+      box-shadow: 0 6px 20px #35256c10;
     }
+    .stat:nth-child(1) { background: linear-gradient(135deg, #fff6d9, #fff); }
+    .stat:nth-child(2) { background: linear-gradient(135deg, #e8f6ff, #fff); }
+    .stat-label { color: var(--muted); font-size: 13px; font-weight: 700; }
+    .stat-value { margin-top: 4px; font-size: 23px; font-weight: 900; }
+    h2.section-title { margin: 20px 2px 12px; font-size: 19px; }
 
-    .stat:first-child { background: linear-gradient(145deg, #fff9df, #fff); }
-    .stat:nth-child(2) { background: linear-gradient(145deg, #eaf8ff, #fff); }
-    .stat-label { color: var(--muted); font-size: 13px; font-weight: 650; }
-    .stat-value { margin-top: 4px; font-size: 24px; font-weight: 900; }
-    .section-title { margin: 20px 2px 12px; font-size: 19px; font-weight: 850; }
-    .subjects { display: grid; gap: 12px; }
-
-    .subject {
+    .category-grid { display: grid; gap: 11px; }
+    .category {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
       width: 100%;
-      padding: 15px;
-      color: var(--ink);
+      padding: 14px;
       text-align: left;
-      background: white;
+      color: var(--ink);
+      background: #fff;
       border: 2px solid transparent;
-      border-radius: 22px;
-      box-shadow: 0 7px 20px #382c7010;
+      border-radius: 21px;
+      box-shadow: 0 6px 20px #35256c10;
     }
-
-    .subject:hover { border-color: #ddd5ff; }
-    .subject:active, .primary:active, .answer:active { transform: scale(.985); }
-
-    .subject-icon {
+    .category:hover { border-color: #ded6ff; }
+    .cat-icon {
       display: grid;
       place-items: center;
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       flex: none;
-      border-radius: 20px;
+      border-radius: 19px;
       font-size: 30px;
     }
+    .cat-name { font-weight: 850; font-size: 16px; }
+    .cat-info { margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .cat-right { margin-left: auto; color: var(--muted); text-align: right; font-size: 12px; }
+    .arrow { display: block; margin-top: 2px; font-size: 22px; }
 
-    .subject.math .subject-icon { background: linear-gradient(145deg, #ffe88e, #ffb949); }
-    .subject.english .subject-icon { background: linear-gradient(145deg, #abedc4, #4ac58c); }
-    .subject strong { display: block; font-size: 17px; }
-    .subject small { display: block; margin-top: 4px; color: var(--muted); }
-    .arrow { margin-left: auto; color: var(--muted); font-size: 24px; }
-
-    .progress-wrap { margin-top: 17px; }
-
-    .progress-label {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 9px;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 650;
-    }
-
-    .progress-track {
-      height: 11px;
-      overflow: hidden;
-      background: #eeeaf8;
-      border-radius: 99px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #ffbd4a, #ff7e9e, #9a73f1);
-      border-radius: 99px;
-    }
-
-    .note {
-      margin: 15px 3px 0;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.55;
-    }
-
-    .screen-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 2px 0 18px;
-    }
-
-    .screen-title h2 { margin: 0; font-size: 20px; }
-
+    .back-row { display: flex; align-items: center; gap: 10px; margin: 2px 0 16px; }
     .back {
       width: 42px;
       height: 42px;
       color: var(--ink);
       background: white;
-      border: 1px solid var(--line);
-      border-radius: 15px;
+      border: 0;
+      border-radius: 14px;
       font-size: 22px;
+      box-shadow: 0 4px 12px #35256c10;
     }
+    .back-row h2 { margin: 0; font-size: 20px; }
+    .level-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .level {
+      min-height: 105px;
+      padding: 14px 10px;
+      color: var(--ink);
+      background: white;
+      border: 2px solid #eeeaf8;
+      border-radius: 19px;
+      text-align: center;
+      box-shadow: 0 5px 15px #35256c0c;
+    }
+    .level.unlocked { border-color: #a895ff; }
+    .level.done { background: linear-gradient(145deg, #e8fff3, #fff); border-color: #65c894; }
+    .level:disabled { opacity: .53; cursor: not-allowed; }
+    .level-icon { display: block; font-size: 28px; }
+    .level-name { display: block; margin-top: 4px; font-weight: 850; }
+    .level-status { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
 
-    .quiz-meta {
-      display: flex;
-      justify-content: space-between;
-      margin: 7px 2px 10px;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
-    }
+    .quiz-meta { display: flex; justify-content: space-between; gap: 8px; margin: 3px 2px 10px; color: var(--muted); font-size: 13px; font-weight: 750; }
+    .pill { padding: 5px 10px; color: #6248cc; background: #eeeaff; border-radius: 99px; }
 
-    .topic-pill {
-      padding: 5px 10px;
-      color: #6947d8;
-      background: #eee9ff;
-      border-radius: 99px;
-    }
+    .progress-track { height: 10px; overflow: hidden; background: #eae6f6; border-radius: 99px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #ffc94d, #ff7eae, #8063ee); border-radius: inherit; transition: width .2s; }
 
     .question-card {
-      margin-top: 16px;
-      padding: 17px;
+      margin-top: 15px;
+      padding: 16px;
       text-align: center;
-      background: linear-gradient(145deg, white, #fbf8ff 60%, #fff6f2);
+      background: linear-gradient(145deg, #fff, #f9f5ff 70%, #fff6e5);
     }
 
-    .art-stage {
-      position: relative;
-      display: grid;
-      place-items: center;
-      min-height: 155px;
-      margin: 3px auto 12px;
-    }
-
+    .art-stage { position: relative; display: grid; place-items: center; min-height: 145px; }
     .art-orbit {
       position: absolute;
-      width: 142px;
-      height: 142px;
+      width: 132px;
+      height: 132px;
       border: 2px dashed #d9cdfd;
       border-radius: 50%;
-      animation: spin 22s linear infinite;
+      animation: spin 24s linear infinite;
     }
-
     .art-bubble {
       position: relative;
       z-index: 1;
       display: grid;
       place-items: center;
-      width: 116px;
-      height: 116px;
-      border: 5px solid white;
-      border-radius: 38px;
-      background: linear-gradient(145deg, var(--art1), var(--art2));
-      box-shadow: 0 12px 24px #49377726, inset 0 -7px 0 #0000000a;
-      font-size: 64px;
-      animation: bob 2.2s ease-in-out infinite;
+      width: 108px;
+      height: 108px;
+      border: 5px solid #fff;
+      border-radius: 36px;
+      background: linear-gradient(145deg, var(--c1), var(--c2));
+      box-shadow: 0 12px 22px #49377725, inset 0 -6px #0000000a;
+      font-size: 62px;
+      animation: bob 2s ease-in-out infinite;
     }
-
-    .art-sticker {
+    .sticker {
       position: absolute;
       z-index: 2;
       display: grid;
       place-items: center;
-      width: 42px;
-      height: 42px;
+      width: 39px;
+      height: 39px;
       background: white;
-      border: 2px solid #f0eaff;
-      border-radius: 15px;
-      box-shadow: 0 5px 10px #4937771c;
-      font-size: 23px;
+      border: 2px solid #eee9ff;
+      border-radius: 14px;
+      box-shadow: 0 4px 10px #49377718;
+      font-size: 21px;
     }
-
-    .art-sticker.one { left: calc(50% - 82px); bottom: 9px; transform: rotate(-12deg); }
-    .art-sticker.two { right: calc(50% - 82px); top: 5px; transform: rotate(11deg); }
-
-    .art-caption {
-      display: inline-block;
-      padding: 5px 11px;
-      color: #6650be;
-      background: #f0ebff;
-      border-radius: 99px;
-      font-size: 12px;
+    .sticker.left { left: calc(50% - 78px); bottom: 7px; transform: rotate(-10deg); }
+    .sticker.right { right: calc(50% - 78px); top: 4px; transform: rotate(10deg); }
+    .tag { display: inline-block; padding: 5px 10px; color: #6248cc; background: #eeeaff; border-radius: 99px; font-size: 12px; font-weight: 850; }
+    .word { margin: 9px 0 2px; font-size: 31px; font-weight: 950; }
+    .speak {
+      margin: 5px 0 0;
+      padding: 8px 12px;
+      color: #6048c7;
+      background: #f0ecff;
+      border: 0;
+      border-radius: 13px;
       font-weight: 800;
     }
+    .hint { margin-top: 7px; color: var(--muted); font-size: 13px; }
 
-    .question { margin: 10px 0 5px; font-size: 31px; font-weight: 950; line-height: 1.3; }
-    .question-hint { color: var(--muted); font-size: 14px; }
-
-    .answers {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 11px;
-      margin-top: 15px;
-    }
-
+    .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 13px; }
     .answer {
-      min-height: 62px;
+      min-height: 59px;
       padding: 8px;
       color: var(--ink);
       background: white;
-      border: 2px solid var(--line);
-      border-radius: 18px;
-      font-size: 18px;
+      border: 2px solid #eeeaf8;
+      border-bottom-width: 4px;
+      border-radius: 17px;
       font-weight: 800;
-      box-shadow: 0 4px 12px #382c7009;
+      box-shadow: 0 4px 12px #35256c0a;
     }
-
-    .answer:nth-child(4n+1) { border-bottom: 4px solid #ffb7cf; }
-    .answer:nth-child(4n+2) { border-bottom: 4px solid #8bdbb0; }
-    .answer:nth-child(4n+3) { border-bottom: 4px solid #8bd6f5; }
-    .answer:nth-child(4n) { border-bottom: 4px solid #ffd26b; }
-    .answer.correct { color: #146947; background: #e7f9ef; border-color: #55c48d; }
-    .answer.wrong { color: #a83641; background: #fff0f0; border-color: #e8878b; }
+    .answer:nth-child(4n+1) { border-bottom-color: #ff9fbd; }
+    .answer:nth-child(4n+2) { border-bottom-color: #7ed5a2; }
+    .answer:nth-child(4n+3) { border-bottom-color: #74c8ec; }
+    .answer:nth-child(4n) { border-bottom-color: #ffd06a; }
     .answer:disabled { cursor: default; }
+    .answer.correct { color: #126943; background: #e9fff2; border-color: #42bb7c; }
+    .answer.wrong { color: #a73443; background: #fff0f1; border-color: #e97883; }
 
-    .feedback {
-      min-height: 27px;
-      margin: 13px 0 2px;
-      text-align: center;
-      font-weight: 800;
-    }
-
+    .feedback { min-height: 25px; margin: 12px 0 2px; text-align: center; font-weight: 850; }
     .feedback.good { color: var(--green); }
     .feedback.bad { color: var(--red); }
-
     .primary {
       width: 100%;
-      margin-top: 13px;
-      padding: 15px 18px;
+      margin-top: 12px;
+      padding: 14px;
       color: white;
       background: linear-gradient(100deg, #805be9, #6046d3);
       border: 0;
-      border-radius: 17px;
-      box-shadow: 0 7px 16px #6558d344;
-      font-size: 16px;
-      font-weight: 800;
+      border-radius: 16px;
+      box-shadow: 0 7px 15px #6558d344;
+      font-weight: 850;
     }
-
     .secondary {
-      padding: 13px;
-      color: var(--ink);
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      font-weight: 750;
-    }
-
-    .result {
-      padding: 24px 17px;
-      text-align: center;
-      background: linear-gradient(145deg, #fff9df, white, #f4eeff);
-    }
-
-    .result-icon { font-size: 64px; }
-    .result h2 { margin: 8px 0; font-size: 25px; }
-    .result p { margin: 5px 0; color: var(--muted); }
-
-    .result-score {
-      margin: 17px 0;
-      padding: 16px;
-      background: linear-gradient(100deg, #fff6d9, #fff0f6, #f0edff);
-      border-radius: 18px;
-      font-size: 20px;
-      font-weight: 900;
-    }
-
-    .panel { margin-bottom: 14px; }
-    .panel h3 { margin: 0 0 14px; font-size: 17px; }
-    .field { margin: 12px 0; }
-
-    .field label {
-      display: block;
-      margin-bottom: 7px;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .field input, .field select {
-      width: 100%;
       padding: 12px;
       color: var(--ink);
       background: white;
-      border: 1px solid #dfdeeb;
-      border-radius: 13px;
+      border: 1px solid #e8e3f4;
+      border-radius: 14px;
+      font-weight: 750;
     }
-
-    .checkrow { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
-    .checkrow input { width: 19px; height: 19px; accent-color: var(--purple); }
-    .checkrow label { line-height: 1.4; }
-    .danger { color: #a83641; background: #fff0f0; border-color: #f2c7c9; }
-    .toast { min-height: 20px; margin-top: 8px; color: var(--green); text-align: center; font-weight: 700; }
+    .note { color: var(--muted); font-size: 12px; line-height: 1.5; }
     .hidden { display: none !important; }
 
-    .reminder-backdrop {
+    .celebrate {
       position: fixed;
       inset: 0;
-      z-index: 1000;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background: #24184dcc;
+      z-index: 50;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .confetti {
+      position: absolute;
+      top: -35px;
+      font-size: 25px;
+      animation: fall 1.5s ease-in forwards;
     }
 
-    .reminder-card {
-      width: min(100%, 380px);
-      padding: 24px;
-      background: white;
-      border: 4px solid #ffcf57;
-      border-radius: 27px;
-      text-align: center;
-      box-shadow: 0 15px 50px #17133d55;
-      animation: pulse 1.2s ease-in-out infinite alternate;
-    }
-
-    .reminder-card .icon { font-size: 52px; }
-    .reminder-card h2 { margin: 8px 0; }
-    .reminder-card p { color: var(--muted); line-height: 1.5; }
-
-    @keyframes bob {
-      0%, 100% { transform: translateY(0) rotate(-2deg); }
-      50% { transform: translateY(-6px) rotate(2deg); }
-    }
+    .finish { padding: 25px 17px; text-align: center; background: linear-gradient(145deg, #fff9df, white, #f3edff); }
+    .finish .big { font-size: 62px; }
+    .finish h2 { margin: 6px 0; }
+    .finish p { color: var(--muted); }
 
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    @keyframes pulse {
-      from { box-shadow: 0 0 0 3px #ffc94755, 0 16px 50px #17133d35; }
-      to { box-shadow: 0 0 0 10px #ff7eb455, 0 16px 50px #17133d45; }
-    }
+    @keyframes bob { 50% { transform: translateY(-6px) rotate(2deg); } }
+    @keyframes fall { to { transform: translateY(110vh) rotate(650deg); opacity: 0; } }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; }
-    }
-
-    @media (max-width: 360px) {
-      header { padding-right: 16px; padding-left: 16px; }
-      .question { font-size: 27px; }
-      .answer { font-size: 16px; }
-      .hero-mascot { width: 65px; height: 65px; font-size: 37px; }
     }
   </style>
 </head>
@@ -443,652 +287,372 @@
 <body>
 <div class="app">
   <header>
-    <div class="topline">
-      <div class="brand">✨ ผจญภัยเรียนรู้</div>
-      <button class="parent-button" id="parentBtn">ผู้ปกครอง ⚙</button>
+    <div class="topbar">
+      <div class="brand">🌈 WORD ADVENTURE</div>
+      <button class="sound-toggle" id="soundToggle" type="button">🔊 เสียงเปิด</button>
     </div>
-    <div class="hero-row">
+    <div class="hero">
       <div>
-        <h1 id="greeting">สวัสดีคนเก่ง!</h1>
-        <p class="subtitle">เล่น เรียนรู้ และเก่งขึ้นทุกวัน</p>
+        <h1 id="greeting">พร้อมผจญภัยหรือยัง?</h1>
+        <p>เรียนคำศัพท์ เล่นให้สนุก สะสมดาวกัน!</p>
       </div>
-      <div class="hero-mascot" aria-hidden="true">🦊</div>
+      <div class="mascot" aria-hidden="true">🦊</div>
     </div>
   </header>
   <main id="main"></main>
 </div>
 
+<script src="./words.js"></script>
 <script>
-  "use strict";
+"use strict";
 
-  // ใช้ key เดิมเพื่อพยายามเก็บค่าตั้งค่าจากรุ่นก่อน
-  const STORAGE_KEY = "kid-quiz-mvp-v2";
-  const REMINDER_KEY = "kid-quiz-next-reminder";
-  const REMINDER_ENABLED_KEY = "kid-quiz-reminder-enabled";
-  const REMINDER_MS = 30 * 60 * 1000;
+const SAVE_KEY = "word-adventure-progress-v1";
+const main = document.getElementById("main");
 
-  const defaultState = {
-    name: "คนเก่ง",
-    pin: "1234",
-    passPercent: 80,
-    questionsPerQuiz: 5,
-    dailyGoal: 1,
-    stars: 0,
-    totalQuizzes: 0,
-    totalCorrect: 0,
-    history: [],
-    enabled: { math: true, english: true }
+let progress = loadProgress();
+let activeCategory = null;
+let activeLevel = 0;
+let quiz = null;
+let soundEnabled = true;
+let audioContext = null;
+
+function loadProgress() {
+  try {
+    return JSON.parse(localStorage.getItem(SAVE_KEY)) || { cleared: {}, stars: 0 };
+  } catch {
+    return { cleared: {}, stars: 0 };
+  }
+}
+
+function saveProgress() {
+  localStorage.setItem(SAVE_KEY, JSON.stringify(progress));
+}
+
+function escapeHTML(text) {
+  return String(text).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+  }[c]));
+}
+
+function shuffle(array) {
+  const result = [...array];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function categoryCleared(id) {
+  return progress.cleared[id] || [];
+}
+
+function countCleared() {
+  return Object.values(progress.cleared).reduce((total, levels) => total + levels.length, 0);
+}
+
+function playTone(frequency, duration, type = "sine", volume = 0.12) {
+  if (!soundEnabled) return;
+
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    if (!audioContext) audioContext = new Audio();
+    if (audioContext.state === "suspended") audioContext.resume();
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = type;
+    oscillator.frequency.value = frequency;
+    gain.gain.setValueAtTime(0.001, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(volume, audioContext.currentTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration);
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration + 0.03);
+  } catch {}
+}
+
+function playCorrectSound() {
+  playTone(660, 0.12);
+  setTimeout(() => playTone(880, 0.2), 110);
+}
+
+function playWrongSound() {
+  playTone(240, 0.18, "triangle", 0.07);
+}
+
+function speakWord(word) {
+  if (!("speechSynthesis" in window)) {
+    alert("อุปกรณ์นี้ไม่รองรับเสียงอ่านคำศัพท์");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = "en-US";
+  utterance.rate = 0.78;
+  utterance.pitch = 1.08;
+  utterance.volume = soundEnabled ? 1 : 0;
+  window.speechSynthesis.speak(utterance);
+}
+
+function confetti(count = 36) {
+  const layer = document.createElement("div");
+  layer.className = "celebrate";
+  const icons = ["🎉", "⭐", "🌈", "✨", "🎊", "💜", "🟡", "💚"];
+
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti";
+    piece.textContent = icons[Math.floor(Math.random() * icons.length)];
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.animationDelay = `${Math.random() * 0.45}s`;
+    layer.appendChild(piece);
+  }
+
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 2300);
+}
+
+function renderHome() {
+  activeCategory = null;
+  document.getElementById("greeting").textContent = "พร้อมผจญภัยหรือยัง?";
+
+  main.innerHTML = `
+    <div class="stats">
+      <div class="stat"><div class="stat-label">⭐ ดาวสะสม</div><div class="stat-value">${progress.stars || 0}</div></div>
+      <div class="stat"><div class="stat-label">🏆 ด่านผ่านแล้ว</div><div class="stat-value">${countCleared()} / 50</div></div>
+    </div>
+    <h2 class="section-title">เลือกหมวดหมู่</h2>
+    <div class="category-grid">
+      ${VOCAB_CATEGORIES.map(category => {
+        const done = categoryCleared(category.id).length;
+        const levels = category.entries.length / 10;
+        return `
+          <button class="category" data-category="${category.id}">
+            <span class="cat-icon" style="background:${category.bg}">${category.icon}</span>
+            <span>
+              <span class="cat-name">${escapeHTML(category.name)}</span>
+              <span class="cat-info">${category.entries.length} คำ · ${levels} ด่าน</span>
+            </span>
+            <span class="cat-right">${done}/${levels}<span class="arrow">›</span></span>
+          </button>
+        `;
+      }).join("")}
+    </div>
+    <p class="note">แตะ 🔊 เพื่อฟังเสียงอ่านภาษาอังกฤษ เสียงขึ้นอยู่กับเสียงที่ติดตั้งในอุปกรณ์</p>
+  `;
+
+  main.querySelectorAll("[data-category]").forEach(button => {
+    button.addEventListener("click", () => renderLevels(button.dataset.category));
+  });
+}
+
+function renderLevels(categoryId) {
+  activeCategory = VOCAB_CATEGORIES.find(c => c.id === categoryId);
+  if (!activeCategory) return;
+
+  const cleared = categoryCleared(categoryId);
+  const levelCount = activeCategory.entries.length / 10;
+
+  main.innerHTML = `
+    <div class="back-row">
+      <button class="back" id="goHome" aria-label="กลับ">‹</button>
+      <h2>${activeCategory.icon} ${escapeHTML(activeCategory.name)}</h2>
+    </div>
+    <p class="note">ตอบถูกครบ 10 คำเพื่อผ่านด่านและปลดล็อกด่านถัดไป</p>
+    <div class="level-list">
+      ${Array.from({ length: levelCount }, (_, index) => {
+        const unlocked = index === 0 || cleared.includes(index - 1);
+        const done = cleared.includes(index);
+        return `
+          <button class="level ${unlocked ? "unlocked" : ""} ${done ? "done" : ""}"
+            data-level="${index}" ${unlocked ? "" : "disabled"}>
+            <span class="level-icon">${done ? "🏆" : unlocked ? "🔓" : "🔒"}</span>
+            <span class="level-name">ด่าน ${index + 1}</span>
+            <span class="level-status">${done ? "ผ่านแล้ว" : unlocked ? "10 คำศัพท์" : "ผ่านด่านก่อนหน้า"}</span>
+          </button>
+        `;
+      }).join("")}
+    </div>
+  `;
+
+  document.getElementById("goHome").addEventListener("click", renderHome);
+  main.querySelectorAll("[data-level]:not(:disabled)").forEach(button => {
+    button.addEventListener("click", () => startLevel(Number(button.dataset.level)));
+  });
+}
+
+function startLevel(levelIndex) {
+  activeLevel = levelIndex;
+  const start = levelIndex * 10;
+  const questions = activeCategory.entries.slice(start, start + 10);
+
+  quiz = {
+    questions,
+    index: 0,
+    correct: 0,
+    locked: false
   };
 
-  function clone(value) {
-    return JSON.parse(JSON.stringify(value));
-  }
+  renderQuestion();
+}
 
-  function loadState() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (!saved) return clone(defaultState);
+function getChoices(question) {
+  const answer = question.th;
+  const allTranslations = activeCategory.entries
+    .map(entry => entry.th)
+    .filter(value => value !== answer);
 
-      return {
-        ...clone(defaultState),
-        ...saved,
-        enabled: { ...defaultState.enabled, ...(saved.enabled || {}) },
-        history: Array.isArray(saved.history) ? saved.history : []
-      };
-    } catch {
-      return clone(defaultState);
-    }
-  }
+  const distractors = shuffle([...new Set(allTranslations)]).slice(0, 3);
+  return shuffle([answer, ...distractors]);
+}
 
-  let state = loadState();
-  let quiz = null;
-  let audioContext = null;
-  let reminderOpen = false;
-  const main = document.getElementById("main");
+function renderQuestion() {
+  const q = quiz.questions[quiz.index];
+  const choices = getChoices(q);
+  const percentage = Math.round((quiz.index / 10) * 100);
 
-  function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }
+  main.innerHTML = `
+    <div class="back-row">
+      <button class="back" id="quitLevel" aria-label="กลับ">‹</button>
+      <h2>${activeCategory.icon} ด่าน ${activeLevel + 1}</h2>
+    </div>
 
-  function todayKey() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  }
+    <div class="quiz-meta">
+      <span>ข้อ ${quiz.index + 1} / 10</span>
+      <span class="pill">${escapeHTML(activeCategory.name)}</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${percentage}%"></div></div>
 
-  function todayCount() {
-    return state.history.filter(item => item.date === todayKey()).length;
-  }
-
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
-    }[char]));
-  }
-
-  function shuffle(list) {
-    const copy = [...list];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-  }
-
-  const words = [
-    { word:"apple", answer:"แอปเปิล", choices:["แอปเปิล","กล้วย","ส้ม","องุ่น"], icon:"🍎", sticker:"🍐", tag:"ผลไม้", colors:["#ff9eae","#ff596d"] },
-    { word:"banana", answer:"กล้วย", choices:["กล้วย","แอปเปิล","ส้ม","แตงโม"], icon:"🍌", sticker:"🍓", tag:"ผลไม้", colors:["#ffe97d","#ffbf36"] },
-    { word:"cat", answer:"แมว", choices:["สุนัข","แมว","ปลา","นก"], icon:"🐱", sticker:"🐾", tag:"สัตว์", colors:["#ffc6a1","#ff8c9d"] },
-    { word:"dog", answer:"สุนัข", choices:["สุนัข","แมว","กระต่าย","นก"], icon:"🐶", sticker:"🦴", tag:"สัตว์", colors:["#ffd69b","#ff9f78"] },
-    { word:"bird", answer:"นก", choices:["ปลา","นก","แมว","ม้า"], icon:"🐦", sticker:"☁️", tag:"สัตว์", colors:["#9fe4ff","#56b8ec"] },
-    { word:"fish", answer:"ปลา", choices:["ปลา","นก","สุนัข","แมว"], icon:"🐠", sticker:"🫧", tag:"สัตว์", colors:["#9ce9e0","#36bfc4"] },
-    { word:"family", answer:"ครอบครัว", choices:["เพื่อน","ครอบครัว","คุณครู","นักเรียน"], icon:"👨‍👩‍👧‍👦", sticker:"❤️", tag:"ผู้คน", colors:["#ffb6d2","#b18aff"] },
-    { word:"teacher", answer:"คุณครู", choices:["คุณครู","คุณหมอ","นักเรียน","นักบิน"], icon:"👩‍🏫", sticker:"📚", tag:"ผู้คน", colors:["#b9a6ff","#7a71e8"] },
-    { word:"book", answer:"หนังสือ", choices:["ดินสอ","กระเป๋า","โต๊ะ","หนังสือ"], icon:"📚", sticker:"✏️", tag:"สิ่งของ", colors:["#ffc578","#ff8a76"] },
-    { word:"pencil", answer:"ดินสอ", choices:["ดินสอ","หนังสือ","ยางลบ","ไม้บรรทัด"], icon:"✏️", sticker:"📏", tag:"สิ่งของ", colors:["#ffe58d","#ffb858"] },
-    { word:"school", answer:"โรงเรียน", choices:["บ้าน","สวน","โรงเรียน","ร้านค้า"], icon:"🏫", sticker:"🎒", tag:"สถานที่", colors:["#8de1c1","#45bfa4"] },
-    { word:"water", answer:"น้ำ", choices:["นม","น้ำ","ขนมปัง","ข้าว"], icon:"💧", sticker:"🫧", tag:"ธรรมชาติ", colors:["#9de4ff","#4baff0"] },
-    { word:"sun", answer:"ดวงอาทิตย์", choices:["ดวงจันทร์","ดาว","ดวงอาทิตย์","เมฆ"], icon:"☀️", sticker:"🌈", tag:"ธรรมชาติ", colors:["#ffe978","#ffad43"] },
-    { word:"blue", answer:"สีน้ำเงิน", choices:["สีแดง","สีเขียว","สีน้ำเงิน","สีเหลือง"], icon:"🖌️", sticker:"💙", tag:"สี", colors:["#91dfff","#4778ee"] },
-    { word:"red", answer:"สีแดง", choices:["สีแดง","สีเขียว","สีม่วง","สีเหลือง"], icon:"🎨", sticker:"❤️", tag:"สี", colors:["#ffaaaa","#f25768"] },
-    { word:"happy", answer:"มีความสุข", choices:["เหนื่อย","หิว","มีความสุข","ง่วง"], icon:"😄", sticker:"✨", tag:"ความรู้สึก", colors:["#ffe985","#ffb450"] }
-  ];
-
-  function makeQuestion(subject) {
-    if (subject === "math") {
-      const a = 2 + Math.floor(Math.random() * 9);
-      const b = 2 + Math.floor(Math.random() * 9);
-      const answer = a * b;
-      const options = new Set([answer]);
-
-      while (options.size < 4) {
-        const candidate = answer + Math.floor(Math.random() * 15) - 7;
-        if (candidate >= 2 && candidate <= 100) options.add(candidate);
-      }
-
-      return {
-        prompt: `${a} × ${b} = ?`,
-        hint: "ลองคิดเลข แล้วเลือกคำตอบที่ถูกต้อง",
-        answer,
-        choices: shuffle([...options]),
-        icon: "🧮",
-        sticker: "⭐",
-        tag: "คณิตคิดสนุก",
-        colors: ["#ffe27a", "#ff9f43"]
-      };
-    }
-
-    const item = words[Math.floor(Math.random() * words.length)];
-    return {
-      prompt: item.word,
-      hint: "คำนี้แปลว่าอะไร?",
-      answer: item.answer,
-      choices: shuffle(item.choices),
-      icon: item.icon,
-      sticker: item.sticker,
-      tag: item.tag,
-      colors: item.colors
-    };
-  }
-
-  function isReminderEnabled() {
-    return localStorage.getItem(REMINDER_ENABLED_KEY) === "1";
-  }
-
-  function scheduleNextReminder() {
-    localStorage.setItem(REMINDER_KEY, String(Date.now() + REMINDER_MS));
-  }
-
-  function playReminderSound() {
-    try {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-
-      if (!audioContext) audioContext = new AudioContextClass();
-      if (audioContext.state === "suspended") audioContext.resume();
-
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-
-      oscillator.type = "sine";
-      oscillator.frequency.value = 740;
-      gain.gain.setValueAtTime(0.001, audioContext.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.14, audioContext.currentTime + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.35);
-
-      oscillator.connect(gain);
-      gain.connect(audioContext.destination);
-      oscillator.start();
-      oscillator.stop(audioContext.currentTime + 0.36);
-    } catch {
-      // อุปกรณ์หรือเบราว์เซอร์อาจปิดกั้นเสียง
-    }
-  }
-
-  async function sendNotification() {
-    try {
-      if (!("serviceWorker" in navigator)) return;
-      const registration = await navigator.serviceWorker.ready;
-
-      await registration.showNotification("ถึงเวลาฝึกแล้ว! 🧠", {
-        body: "แตะเพื่อกลับมาทำควิซสั้น ๆ และสะสมดาวกันนะ",
-        icon: "./icon.svg",
-        badge: "./icon.svg",
-        tag: "kid-quiz-reminder",
-        renotify: true,
-        vibrate: [180, 100, 180]
-      });
-    } catch (error) {
-      console.warn("ส่งการแจ้งเตือนไม่สำเร็จ", error);
-    }
-  }
-
-  function showInAppReminder() {
-    if (reminderOpen) return;
-    reminderOpen = true;
-
-    playReminderSound();
-    if ("vibrate" in navigator) navigator.vibrate([180, 100, 180]);
-
-    const backdrop = document.createElement("div");
-    backdrop.className = "reminder-backdrop";
-    backdrop.innerHTML = `
-      <section class="reminder-card" role="dialog" aria-modal="true">
-        <div class="icon">🦊</div>
-        <h2>พร้อมผจญภัยเรียนรู้ไหม?</h2>
-        <p>ทำควิซสั้น ๆ แล้วสะสมดาวกันนะ!</p>
-        <button class="primary" id="reminderQuiz">เริ่มควิซ</button>
-        <button class="secondary" id="reminderLater" style="width:100%;margin-top:10px">
-          เตือนอีก 30 นาที
-        </button>
-      </section>
-    `;
-
-    document.body.appendChild(backdrop);
-
-    document.getElementById("reminderQuiz").addEventListener("click", () => {
-      backdrop.remove();
-      reminderOpen = false;
-      const subjects = Object.keys(state.enabled).filter(key => state.enabled[key]);
-      if (subjects.length) startQuiz(subjects[Math.floor(Math.random() * subjects.length)]);
-      else renderHome();
-    });
-
-    document.getElementById("reminderLater").addEventListener("click", () => {
-      backdrop.remove();
-      reminderOpen = false;
-      scheduleNextReminder();
-    });
-  }
-
-  async function checkReminder() {
-    if (!isReminderEnabled()) return;
-
-    const dueAt = Number(localStorage.getItem(REMINDER_KEY));
-    if (!dueAt || Date.now() < dueAt) return;
-
-    // เลื่อนรอบถัดไปก่อนแจ้ง เพื่อป้องกันการแจ้งซ้ำถี่
-    scheduleNextReminder();
-
-    if (document.hidden) {
-      await sendNotification();
-    } else {
-      showInAppReminder();
-    }
-  }
-
-  function renderHome() {
-    document.getElementById("greeting").textContent =
-      `สวัสดี ${state.name || "คนเก่ง"}!`;
-
-    const goal = Math.max(1, Number(state.dailyGoal) || 1);
-    const done = todayCount();
-    const progress = Math.min(100, Math.round(done / goal * 100));
-
-    main.innerHTML = `
-      <div class="stats">
-        <div class="stat">
-          <div class="stat-label">⭐ ดาวสะสม</div>
-          <div class="stat-value">${state.stars}</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">🧩 ทำควิซแล้ว</div>
-          <div class="stat-value">${state.totalQuizzes} รอบ</div>
-        </div>
+    <section class="card question-card">
+      <div class="art-stage">
+        <div class="art-orbit"></div>
+        <div class="art-bubble" style="--c1:${activeCategory.colors[0]};--c2:${activeCategory.colors[1]}">${activeCategory.icon}</div>
+        <span class="sticker left">${q.icon || "✨"}</span>
+        <span class="sticker right">${activeCategory.sticker}</span>
       </div>
+      <span class="tag">${escapeHTML(activeCategory.name)}</span>
+      <div class="word">${escapeHTML(q.en)}</div>
+      <button class="speak" id="speakWord" type="button">🔊 ฟังเสียงอ่าน</button>
+      <div class="hint">เลือกความหมายภาษาไทยให้ถูกต้อง</div>
+    </section>
 
-      <h2 class="section-title">วันนี้จะฝึกเรื่องอะไรดี?</h2>
+    <div class="answers">
+      ${choices.map((choice, i) => `<button class="answer" data-answer="${i}">${escapeHTML(choice)}</button>`).join("")}
+    </div>
 
-      <div class="subjects">
-        ${state.enabled.math ? `
-          <button class="subject math" data-subject="math">
-            <span class="subject-icon">🧮</span>
-            <span><strong>สูตรคูณแสนสนุก</strong><small>คิดเลขเก่งขึ้นทีละข้อ</small></span>
-            <span class="arrow">›</span>
-          </button>` : ""}
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <button class="primary hidden" id="continueBtn">${quiz.index === 9 ? "จบด่าน 🎉" : "ข้อต่อไป ➜"}</button>
+  `;
 
-        ${state.enabled.english ? `
-          <button class="subject english" data-subject="english">
-            <span class="subject-icon">🦋</span>
-            <span><strong>ศัพท์อังกฤษรอบตัว</strong><small>คน สัตว์ สี และสิ่งของ</small></span>
-            <span class="arrow">›</span>
-          </button>` : ""}
-      </div>
+  document.getElementById("quitLevel").addEventListener("click", () => renderLevels(activeCategory.id));
+  document.getElementById("speakWord").addEventListener("click", () => speakWord(q.en));
 
-      <div class="card progress-wrap">
-        <div class="progress-label">
-          <span>🎯 เป้าหมายวันนี้</span>
-          <span>${Math.min(done, goal)} / ${goal} รอบ</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" style="width:${progress}%"></div>
-        </div>
-      </div>
+  main.querySelectorAll("[data-answer]").forEach(button => {
+    button.addEventListener("click", () => chooseAnswer(button, q, choices));
+  });
 
-      <p class="note">
-        ตั้งค่าการเตือนได้ในพื้นที่ผู้ปกครอง การแจ้งเตือนอาจล่าช้าหาก Android พักแอปไว้
-      </p>
-    `;
+  document.getElementById("continueBtn").addEventListener("click", advanceQuestion);
+}
 
-    main.querySelectorAll("[data-subject]").forEach(button => {
-      button.addEventListener("click", () => startQuiz(button.dataset.subject));
-    });
-  }
+function chooseAnswer(button, question, choices) {
+  if (quiz.locked) return;
 
-  function startQuiz(subject) {
-    const count = Math.max(3, Math.min(10, Number(state.questionsPerQuiz) || 5));
-
-    quiz = {
-      subject,
-      index: 0,
-      correct: 0,
-      locked: false,
-      questions: Array.from({ length: count }, () => makeQuestion(subject))
-    };
-
-    renderQuestion();
-  }
-
-  function renderQuestion() {
-    const q = quiz.questions[quiz.index];
-    const title = quiz.subject === "math" ? "สูตรคูณ" : "ศัพท์อังกฤษ";
-    const progress = Math.round((quiz.index / quiz.questions.length) * 100);
-
-    main.innerHTML = `
-      <div class="screen-title">
-        <button class="back" id="quitQuiz" aria-label="กลับ">‹</button>
-        <h2>${title}</h2>
-      </div>
-
-      <div class="quiz-meta">
-        <span>ข้อ ${quiz.index + 1} จาก ${quiz.questions.length}</span>
-        <span class="topic-pill">${q.tag}</span>
-      </div>
-
-      <div class="progress-track">
-        <div class="progress-fill" style="width:${progress}%"></div>
-      </div>
-
-      <section class="card question-card">
-        <div class="art-stage">
-          <div class="art-orbit"></div>
-          <div class="art-bubble" style="--art1:${q.colors[0]};--art2:${q.colors[1]}">${q.icon}</div>
-          <div class="art-sticker one">${q.sticker}</div>
-          <div class="art-sticker two">✨</div>
-        </div>
-        <div class="art-caption">🌈 ${q.tag}</div>
-        <div class="question">${escapeHTML(q.prompt)}</div>
-        <div class="question-hint">${q.hint}</div>
-      </section>
-
-      <div class="answers">
-        ${q.choices.map((choice, i) =>
-          `<button class="answer" data-choice="${i}">${escapeHTML(choice)}</button>`
-        ).join("")}
-      </div>
-
-      <div class="feedback" id="feedback" aria-live="polite"></div>
-      <button class="primary hidden" id="nextBtn">
-        ${quiz.index === quiz.questions.length - 1 ? "ดูผลควิซ 🎉" : "ข้อต่อไป ➜"}
-      </button>
-    `;
-
-    document.getElementById("quitQuiz").addEventListener("click", renderHome);
-
-    main.querySelectorAll("[data-choice]").forEach(button => {
-      button.addEventListener("click", () => chooseAnswer(Number(button.dataset.choice)));
-    });
-
-    document.getElementById("nextBtn").addEventListener("click", nextQuestion);
-  }
-
-  function chooseAnswer(index) {
-    if (quiz.locked) return;
+  const selected = choices[Number(button.dataset.answer)];
+  if (selected === question.th) {
     quiz.locked = true;
+    quiz.correct++;
 
-    const q = quiz.questions[quiz.index];
-    const correct = String(q.choices[index]) === String(q.answer);
-    if (correct) quiz.correct++;
-
-    main.querySelectorAll(".answer").forEach((button, i) => {
-      button.disabled = true;
-      if (String(q.choices[i]) === String(q.answer)) button.classList.add("correct");
-      else if (i === index) button.classList.add("wrong");
+    main.querySelectorAll(".answer").forEach(answerButton => {
+      answerButton.disabled = true;
+      if (answerButton.textContent === question.th) answerButton.classList.add("correct");
     });
 
     const feedback = document.getElementById("feedback");
-    feedback.className = `feedback ${correct ? "good" : "bad"}`;
-    feedback.textContent = correct ? "เยี่ยมเลย! ตอบถูกแล้ว 🌟" : `ไม่เป็นไรนะ คำตอบคือ ${q.answer}`;
+    feedback.className = "feedback good";
+    feedback.textContent = "ถูกต้อง เก่งมาก! 🎉";
+    playCorrectSound();
+    confetti(20);
+    document.getElementById("continueBtn").classList.remove("hidden");
+  } else {
+    button.classList.add("wrong");
+    button.disabled = true;
 
-    document.getElementById("nextBtn").classList.remove("hidden");
+    const feedback = document.getElementById("feedback");
+    feedback.className = "feedback bad";
+    feedback.textContent = "ยังไม่ใช่นะ ลองตัวเลือกอื่นอีกครั้ง 💪";
+    playWrongSound();
+
+    // เปิดให้ลองตัวเลือกที่เหลือทันที
+    setTimeout(() => {
+      button.classList.remove("wrong");
+      feedback.textContent = "ไม่เป็นไร ลองใหม่ได้เลย!";
+    }, 650);
+  }
+}
+
+function advanceQuestion() {
+  if (quiz.index < 9) {
+    quiz.index++;
+    quiz.locked = false;
+    renderQuestion();
+  } else {
+    finishLevel();
+  }
+}
+
+function finishLevel() {
+  const cleared = categoryCleared(activeCategory.id);
+
+  if (!cleared.includes(activeLevel)) {
+    cleared.push(activeLevel);
+    cleared.sort((a, b) => a - b);
+    progress.cleared[activeCategory.id] = cleared;
+    progress.stars = (progress.stars || 0) + 1;
+    saveProgress();
   }
 
-  function nextQuestion() {
-    if (quiz.index < quiz.questions.length - 1) {
-      quiz.index++;
-      quiz.locked = false;
-      renderQuestion();
-    } else {
-      finishQuiz();
-    }
-  }
+  playCorrectSound();
+  confetti(60);
 
-  function finishQuiz() {
-    const total = quiz.questions.length;
-    const passed = (quiz.correct / total) * 100 >= Number(state.passPercent);
+  const hasNext = activeLevel + 1 < activeCategory.entries.length / 10;
 
-    state.totalQuizzes++;
-    state.totalCorrect += quiz.correct;
-    if (passed) state.stars++;
+  main.innerHTML = `
+    <section class="card finish">
+      <div class="big">🏆</div>
+      <h2>ผ่านด่านแล้ว!</h2>
+      <p>ตอบถูกครบ 10 คำ · ได้ดาวเพิ่ม 1 ดวง ⭐</p>
+      <p>${hasNext ? "ด่านถัดไปปลดล็อกแล้ว พร้อมไปต่อไหม?" : "เก่งมาก! ผ่านทุกด่านในหมวดนี้แล้ว!"}</p>
+      <button class="primary" id="nextLevel">${hasNext ? "ไปด่านถัดไป 🚀" : "กลับไปเลือกหมวด"}</button>
+      <button class="secondary" id="levelMenu" style="width:100%;margin-top:10px">ดูรายการด่าน</button>
+    </section>
+  `;
 
-    state.history.push({
-      date: todayKey(),
-      subject: quiz.subject,
-      correct: quiz.correct,
-      total,
-      passed
+  document.getElementById("nextLevel").addEventListener("click", () => {
+    if (hasNext) startLevel(activeLevel + 1);
+    else renderHome();
+  });
+  document.getElementById("levelMenu").addEventListener("click", () => renderLevels(activeCategory.id));
+}
+
+document.getElementById("soundToggle").addEventListener("click", event => {
+  soundEnabled = !soundEnabled;
+  event.currentTarget.textContent = soundEnabled ? "🔊 เสียงเปิด" : "🔇 เสียงปิด";
+  if (!soundEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
+});
+
+renderHome();
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(error => {
+      console.warn("Service Worker registration failed:", error);
     });
-
-    state.history = state.history.slice(-500);
-    saveState();
-    renderResult(passed, total);
-  }
-
-  function renderResult(passed, total) {
-    main.innerHTML = `
-      <section class="card result">
-        <div class="result-icon">${passed ? "🏆" : "🌱"}</div>
-        <h2>${passed ? "สุดยอด ผ่านแล้ว!" : "เก่งมากที่พยายาม!"}</h2>
-        <p>${passed ? "รับดาวเพิ่มอีก 1 ดวง ⭐" : "พักนิดหนึ่ง แล้วกลับมาลองใหม่ได้"}</p>
-        <div class="result-score">ตอบถูก ${quiz.correct} จาก ${total} ข้อ</div>
-        <p>⭐ ดาวทั้งหมด ${state.stars} ดวง</p>
-        <button class="primary" id="retryBtn">เล่นอีกครั้ง 🎮</button>
-        <button class="secondary" id="homeBtn" style="width:100%;margin-top:10px">กลับหน้าแรก</button>
-      </section>
-    `;
-
-    document.getElementById("retryBtn").addEventListener("click", () => startQuiz(quiz.subject));
-    document.getElementById("homeBtn").addEventListener("click", renderHome);
-  }
-
-  function openParent() {
-    const entered = prompt("กรุณาใส่ PIN ผู้ปกครอง");
-    if (entered === null) return;
-
-    if (entered !== String(state.pin)) {
-      alert("PIN ไม่ถูกต้อง");
-      return;
-    }
-
-    renderParent();
-  }
-
-  function renderParent() {
-    const totalQuestions = state.history.reduce((sum, item) => sum + item.total, 0);
-    const accuracy = totalQuestions
-      ? Math.round(state.totalCorrect / totalQuestions * 100)
-      : 0;
-
-    main.innerHTML = `
-      <div class="screen-title">
-        <button class="back" id="backHome" aria-label="กลับ">‹</button>
-        <h2>พื้นที่ผู้ปกครอง</h2>
-      </div>
-
-      <section class="panel">
-        <h3>📊 ความคืบหน้า</h3>
-        <div class="stats" style="margin:0">
-          <div class="stat"><div class="stat-label">ควิซทั้งหมด</div><div class="stat-value">${state.totalQuizzes}</div></div>
-          <div class="stat"><div class="stat-label">ตอบถูกโดยรวม</div><div class="stat-value">${accuracy}%</div></div>
-        </div>
-        <p class="note">วันนี้ทำแล้ว ${todayCount()} รอบ · สะสม ${state.stars} ดาว</p>
-      </section>
-
-      <section class="panel">
-        <h3>⚙️ ตั้งค่าการฝึก</h3>
-
-        <div class="field">
-          <label for="childName">ชื่อเล่นเด็ก</label>
-          <input id="childName" maxlength="20" value="${escapeHTML(state.name)}">
-        </div>
-
-        <div class="checkrow">
-          <input type="checkbox" id="mathEnabled" ${state.enabled.math ? "checked" : ""}>
-          <label for="mathEnabled">เปิดควิซสูตรคูณ</label>
-        </div>
-
-        <div class="checkrow">
-          <input type="checkbox" id="englishEnabled" ${state.enabled.english ? "checked" : ""}>
-          <label for="englishEnabled">เปิดควิซศัพท์อังกฤษ</label>
-        </div>
-
-        <div class="field">
-          <label for="questionCount">จำนวนข้อในแต่ละรอบ</label>
-          <select id="questionCount">
-            ${[3, 5, 7, 10].map(n =>
-              `<option value="${n}" ${Number(state.questionsPerQuiz) === n ? "selected" : ""}>${n} ข้อ</option>`
-            ).join("")}
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="passPercent">เกณฑ์ผ่าน</label>
-          <select id="passPercent">
-            ${[60, 80, 100].map(n =>
-              `<option value="${n}" ${Number(state.passPercent) === n ? "selected" : ""}>${n}%</option>`
-            ).join("")}
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="dailyGoal">เป้าหมายควิซต่อวัน</label>
-          <select id="dailyGoal">
-            ${[1, 2, 3].map(n =>
-              `<option value="${n}" ${Number(state.dailyGoal) === n ? "selected" : ""}>${n} รอบ</option>`
-            ).join("")}
-          </select>
-        </div>
-
-        <div class="checkrow">
-          <input type="checkbox" id="reminderEnabled" ${isReminderEnabled() ? "checked" : ""}>
-          <label for="reminderEnabled">เปิดการแจ้งเตือนทุก 30 นาที</label>
-        </div>
-        <p class="note" style="margin-top:4px">
-          ต้องอนุญาตการแจ้งเตือนใน Chrome การเตือนอาจล่าช้าหาก Android พักแอป
-        </p>
-
-        <div class="field">
-          <label for="newPin">เปลี่ยน PIN (เว้นว่างถ้าไม่เปลี่ยน)</label>
-          <input id="newPin" inputmode="numeric" maxlength="8" placeholder="PIN ใหม่ 4–8 หลัก">
-        </div>
-
-        <button class="primary" id="saveSettings">บันทึกการตั้งค่า</button>
-        <div class="toast" id="savedMessage" aria-live="polite"></div>
-      </section>
-
-      <section class="panel">
-        <h3>🧹 จัดการข้อมูล</h3>
-        <p class="note" style="margin:0 0 12px">ข้อมูลควิซเก็บไว้ในเบราว์เซอร์บนอุปกรณ์นี้</p>
-        <button class="secondary danger" id="resetData" style="width:100%">ล้างคะแนนและข้อมูลทั้งหมด</button>
-      </section>
-    `;
-
-    document.getElementById("backHome").addEventListener("click", renderHome);
-
-    document.getElementById("saveSettings").addEventListener("click", async () => {
-      const newPin = document.getElementById("newPin").value.trim();
-
-      if (newPin && !/^\d{4,8}$/.test(newPin)) {
-        alert("PIN ต้องเป็นตัวเลข 4–8 หลัก");
-        return;
-      }
-
-      const mathEnabled = document.getElementById("mathEnabled").checked;
-      const englishEnabled = document.getElementById("englishEnabled").checked;
-
-      if (!mathEnabled && !englishEnabled) {
-        alert("กรุณาเปิดอย่างน้อยหนึ่งวิชา");
-        return;
-      }
-
-      const wantsReminder = document.getElementById("reminderEnabled").checked;
-
-      if (wantsReminder) {
-        if (!("Notification" in window)) {
-          alert("เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน ลองใช้ Chrome บน Android");
-          document.getElementById("reminderEnabled").checked = false;
-          return;
-        }
-
-        if (Notification.permission !== "granted") {
-          const permission = await Notification.requestPermission();
-          if (permission !== "granted") {
-            alert("ไม่ได้รับอนุญาต กรุณาเปิดสิทธิ์การแจ้งเตือนในการตั้งค่า Chrome");
-            document.getElementById("reminderEnabled").checked = false;
-            return;
-          }
-        }
-      }
-
-      state.name = document.getElementById("childName").value.trim() || "คนเก่ง";
-      state.enabled.math = mathEnabled;
-      state.enabled.english = englishEnabled;
-      state.questionsPerQuiz = Number(document.getElementById("questionCount").value);
-      state.passPercent = Number(document.getElementById("passPercent").value);
-      state.dailyGoal = Number(document.getElementById("dailyGoal").value);
-      if (newPin) state.pin = newPin;
-
-      if (wantsReminder) {
-        if (!isReminderEnabled()) scheduleNextReminder();
-        localStorage.setItem(REMINDER_ENABLED_KEY, "1");
-      } else {
-        localStorage.removeItem(REMINDER_ENABLED_KEY);
-        localStorage.removeItem(REMINDER_KEY);
-      }
-
-      saveState();
-      document.getElementById("savedMessage").textContent = "บันทึกเรียบร้อยแล้ว ✅";
-    });
-
-    document.getElementById("resetData").addEventListener("click", () => {
-      if (!confirm("ต้องการล้างคะแนน ดาว และประวัติทั้งหมดหรือไม่?")) return;
-
-      const settingsToKeep = {
-        name: state.name,
-        pin: state.pin,
-        enabled: state.enabled,
-        passPercent: state.passPercent,
-        questionsPerQuiz: state.questionsPerQuiz,
-        dailyGoal: state.dailyGoal
-      };
-
-      state = {
-        ...clone(defaultState),
-        ...settingsToKeep,
-        stars: 0,
-        totalQuizzes: 0,
-        totalCorrect: 0,
-        history: []
-      };
-
-      saveState();
-      renderParent();
-    });
-  }
-
-  document.getElementById("parentBtn").addEventListener("click", openParent);
-
-  window.setInterval(checkReminder, 15000);
-  document.addEventListener("visibilitychange", checkReminder);
-
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(error => {
-        console.warn("ลงทะเบียน Service Worker ไม่สำเร็จ", error);
-      });
-    });
-  }
-
-  renderHome();
+  });
+}
 </script>
 </body>
 </html>
