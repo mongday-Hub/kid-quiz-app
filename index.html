@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#7456e8">
-  <meta name="description" content="เกมฝึกสูตรคูณและคำศัพท์ภาษาอังกฤษสำหรับเด็ก">
+  <meta name="description" content="เกมฝึกสูตรคูณและคำศัพท์ภาษาอังกฤษสำหรับเด็กอายุ 7–12 ปี">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <title>Kid Quiz</title>
+  <title>ผจญภัยเรียนรู้</title>
 
   <style>
     :root {
@@ -15,10 +15,7 @@
       --muted: #77728d;
       --purple: #7456e8;
       --purple-dark: #5b3fd0;
-      --pink: #ff6da9;
-      --yellow: #ffca45;
       --green: #38b879;
-      --blue: #4bb9ed;
       --red: #ed6469;
       --bg: #f8f6ff;
       --line: #ece8f7;
@@ -34,7 +31,6 @@
       background:
         radial-gradient(circle at 8% 18%, #ffd44d35 0 34px, transparent 35px),
         radial-gradient(circle at 95% 43%, #ff77ad25 0 42px, transparent 43px),
-        radial-gradient(circle at 12% 82%, #50c9a51c 0 28px, transparent 29px),
         var(--bg);
     }
 
@@ -51,37 +47,14 @@
     header {
       position: relative;
       overflow: hidden;
-      padding: 20px 20px 23px;
-      color: #fff;
-      background: linear-gradient(135deg, #8a68f5 0%, #6650dc 52%, #5540ca 100%);
+      padding: 20px;
+      color: white;
+      background: linear-gradient(135deg, #8a68f5, #5540ca);
       border-radius: 0 0 32px 32px;
       box-shadow: 0 12px 28px #5940c333;
     }
 
-    header::before, header::after {
-      position: absolute;
-      content: "";
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    header::before {
-      width: 120px;
-      height: 120px;
-      top: -54px;
-      right: 34px;
-      background: #ffffff18;
-    }
-
-    header::after {
-      width: 70px;
-      height: 70px;
-      right: -12px;
-      bottom: 0;
-      background: #ffca4540;
-    }
-
-    .topline {
+    .topline, .hero-row {
       position: relative;
       z-index: 1;
       display: flex;
@@ -90,7 +63,7 @@
       gap: 12px;
     }
 
-    .brand { font-size: 15px; font-weight: 850; letter-spacing: .2px; }
+    .brand { font-size: 15px; font-weight: 850; }
 
     .parent-button {
       padding: 9px 12px;
@@ -102,22 +75,8 @@
       font-weight: 700;
     }
 
-    .hero-row {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    header h1 {
-      margin: 0 0 5px;
-      font-size: 26px;
-      line-height: 1.25;
-    }
-
+    .hero-row { margin-top: 17px; }
+    header h1 { margin: 0 0 5px; font-size: 26px; line-height: 1.25; }
     .subtitle { margin: 0; color: #f2edff; font-size: 14px; }
 
     .hero-mascot {
@@ -131,7 +90,6 @@
       border-radius: 25px;
       font-size: 43px;
       transform: rotate(5deg);
-      filter: drop-shadow(0 5px 3px #36248835);
     }
 
     main { padding: 18px 16px; }
@@ -145,28 +103,17 @@
 
     .stat, .card, .panel {
       padding: 16px;
-      background: #fff;
-      border: 1px solid #ffffff;
+      background: white;
+      border: 1px solid white;
       border-radius: 22px;
       box-shadow: 0 7px 20px #382c7010;
-    }
-
-    .stat {
-      position: relative;
-      overflow: hidden;
     }
 
     .stat:first-child { background: linear-gradient(145deg, #fff9df, #fff); }
     .stat:nth-child(2) { background: linear-gradient(145deg, #eaf8ff, #fff); }
     .stat-label { color: var(--muted); font-size: 13px; font-weight: 650; }
     .stat-value { margin-top: 4px; font-size: 24px; font-weight: 900; }
-
-    .section-title {
-      margin: 20px 2px 12px;
-      font-size: 19px;
-      font-weight: 850;
-    }
-
+    .section-title { margin: 20px 2px 12px; font-size: 19px; font-weight: 850; }
     .subjects { display: grid; gap: 12px; }
 
     .subject {
@@ -177,11 +124,10 @@
       padding: 15px;
       color: var(--ink);
       text-align: left;
-      background: #fff;
+      background: white;
       border: 2px solid transparent;
       border-radius: 22px;
       box-shadow: 0 7px 20px #382c7010;
-      transition: transform .15s, border-color .15s;
     }
 
     .subject:hover { border-color: #ddd5ff; }
@@ -195,7 +141,6 @@
       flex: none;
       border-radius: 20px;
       font-size: 30px;
-      box-shadow: inset 0 -4px 0 #0000000b;
     }
 
     .subject.math .subject-icon { background: linear-gradient(145deg, #ffe88e, #ffb949); }
@@ -205,6 +150,7 @@
     .arrow { margin-left: auto; color: var(--muted); font-size: 24px; }
 
     .progress-wrap { margin-top: 17px; }
+
     .progress-label {
       display: flex;
       justify-content: space-between;
@@ -226,7 +172,6 @@
       height: 100%;
       background: linear-gradient(90deg, #ffbd4a, #ff7e9e, #9a73f1);
       border-radius: 99px;
-      transition: width .25s;
     }
 
     .note {
@@ -249,11 +194,10 @@
       width: 42px;
       height: 42px;
       color: var(--ink);
-      background: #fff;
+      background: white;
       border: 1px solid var(--line);
       border-radius: 15px;
       font-size: 22px;
-      box-shadow: 0 4px 12px #382c700d;
     }
 
     .quiz-meta {
@@ -265,7 +209,7 @@
       font-weight: 700;
     }
 
-    .quiz-meta .topic-pill {
+    .topic-pill {
       padding: 5px 10px;
       color: #6947d8;
       background: #eee9ff;
@@ -273,32 +217,10 @@
     }
 
     .question-card {
-      position: relative;
-      overflow: hidden;
       margin-top: 16px;
       padding: 17px;
       text-align: center;
-      background: linear-gradient(145deg, #fff 0%, #fbf8ff 60%, #fff6f2 100%);
-    }
-
-    .question-card::before {
-      position: absolute;
-      content: "✦";
-      top: 8px;
-      left: 14px;
-      color: #ffd35c;
-      font-size: 24px;
-      transform: rotate(-14deg);
-    }
-
-    .question-card::after {
-      position: absolute;
-      content: "✦";
-      right: 14px;
-      bottom: 5px;
-      color: #ff9cbd;
-      font-size: 22px;
-      transform: rotate(15deg);
+      background: linear-gradient(145deg, white, #fbf8ff 60%, #fff6f2);
     }
 
     .art-stage {
@@ -315,22 +237,8 @@
       height: 142px;
       border: 2px dashed #d9cdfd;
       border-radius: 50%;
-      animation: orbit-spin 22s linear infinite;
+      animation: spin 22s linear infinite;
     }
-
-    .art-orbit::before, .art-orbit::after {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      content: "";
-      background: #ffcb4e;
-      border: 3px solid white;
-      border-radius: 50%;
-      box-shadow: 0 2px 5px #45357422;
-    }
-
-    .art-orbit::before { top: 9px; left: 21px; }
-    .art-orbit::after { right: 6px; bottom: 27px; background: #ff79aa; }
 
     .art-bubble {
       position: relative;
@@ -341,10 +249,10 @@
       height: 116px;
       border: 5px solid white;
       border-radius: 38px;
-      background: linear-gradient(145deg, var(--art1, #ffdf83), var(--art2, #ff91b4));
+      background: linear-gradient(145deg, var(--art1), var(--art2));
       box-shadow: 0 12px 24px #49377726, inset 0 -7px 0 #0000000a;
       font-size: 64px;
-      animation: mascot-bob 2.2s ease-in-out infinite;
+      animation: bob 2.2s ease-in-out infinite;
     }
 
     .art-sticker {
@@ -365,8 +273,6 @@
     .art-sticker.two { right: calc(50% - 82px); top: 5px; transform: rotate(11deg); }
 
     .art-caption {
-      position: relative;
-      z-index: 1;
       display: inline-block;
       padding: 5px 11px;
       color: #6650be;
@@ -376,16 +282,8 @@
       font-weight: 800;
     }
 
-    .question {
-      position: relative;
-      z-index: 1;
-      margin: 10px 0 5px;
-      font-size: 31px;
-      font-weight: 950;
-      line-height: 1.3;
-    }
-
-    .question-hint { position: relative; z-index: 1; color: var(--muted); font-size: 14px; }
+    .question { margin: 10px 0 5px; font-size: 31px; font-weight: 950; line-height: 1.3; }
+    .question-hint { color: var(--muted); font-size: 14px; }
 
     .answers {
       display: grid;
@@ -398,20 +296,18 @@
       min-height: 62px;
       padding: 8px;
       color: var(--ink);
-      background: #fff;
+      background: white;
       border: 2px solid var(--line);
       border-radius: 18px;
       font-size: 18px;
       font-weight: 800;
       box-shadow: 0 4px 12px #382c7009;
-      transition: transform .12s, background .12s;
     }
 
     .answer:nth-child(4n+1) { border-bottom: 4px solid #ffb7cf; }
     .answer:nth-child(4n+2) { border-bottom: 4px solid #8bdbb0; }
     .answer:nth-child(4n+3) { border-bottom: 4px solid #8bd6f5; }
     .answer:nth-child(4n) { border-bottom: 4px solid #ffd26b; }
-
     .answer.correct { color: #146947; background: #e7f9ef; border-color: #55c48d; }
     .answer.wrong { color: #a83641; background: #fff0f0; border-color: #e8878b; }
     .answer:disabled { cursor: default; }
@@ -430,22 +326,19 @@
       width: 100%;
       margin-top: 13px;
       padding: 15px 18px;
-      color: #fff;
+      color: white;
       background: linear-gradient(100deg, #805be9, #6046d3);
       border: 0;
       border-radius: 17px;
       box-shadow: 0 7px 16px #6558d344;
       font-size: 16px;
       font-weight: 800;
-      transition: transform .12s;
     }
-
-    .primary:hover { filter: brightness(1.04); }
 
     .secondary {
       padding: 13px;
       color: var(--ink);
-      background: #fff;
+      background: white;
       border: 1px solid var(--line);
       border-radius: 15px;
       font-weight: 750;
@@ -453,15 +346,11 @@
 
     .result {
       padding: 24px 17px;
-      overflow: hidden;
       text-align: center;
-      background:
-        radial-gradient(circle at 5% 10%, #ffd44d33 0 30px, transparent 31px),
-        radial-gradient(circle at 95% 25%, #ff77ad25 0 34px, transparent 35px),
-        #fff;
+      background: linear-gradient(145deg, #fff9df, white, #f4eeff);
     }
 
-    .result-icon { font-size: 64px; animation: mascot-bob 1.8s ease-in-out infinite; }
+    .result-icon { font-size: 64px; }
     .result h2 { margin: 8px 0; font-size: 25px; }
     .result p { margin: 5px 0; color: var(--muted); }
 
@@ -476,15 +365,20 @@
 
     .panel { margin-bottom: 14px; }
     .panel h3 { margin: 0 0 14px; font-size: 17px; }
-
     .field { margin: 12px 0; }
-    .field label { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 700; }
+
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 14px;
+      font-weight: 700;
+    }
 
     .field input, .field select {
       width: 100%;
       padding: 12px;
       color: var(--ink);
-      background: #fff;
+      background: white;
       border: 1px solid #dfdeeb;
       border-radius: 13px;
     }
@@ -514,31 +408,27 @@
       border-radius: 27px;
       text-align: center;
       box-shadow: 0 15px 50px #17133d55;
-      animation: reminder-pulse 1.2s ease-in-out infinite alternate;
+      animation: pulse 1.2s ease-in-out infinite alternate;
     }
 
     .reminder-card .icon { font-size: 52px; }
     .reminder-card h2 { margin: 8px 0; }
     .reminder-card p { color: var(--muted); line-height: 1.5; }
 
-    @keyframes mascot-bob {
+    @keyframes bob {
       0%, 100% { transform: translateY(0) rotate(-2deg); }
       50% { transform: translateY(-6px) rotate(2deg); }
     }
 
-    @keyframes orbit-spin { to { transform: rotate(360deg); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    @keyframes reminder-pulse {
+    @keyframes pulse {
       from { box-shadow: 0 0 0 3px #ffc94755, 0 16px 50px #17133d35; }
       to { box-shadow: 0 0 0 10px #ff7eb455, 0 16px 50px #17133d45; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-      }
+      *, *::before, *::after { animation: none !important; }
     }
 
     @media (max-width: 360px) {
@@ -554,7 +444,7 @@
 <div class="app">
   <header>
     <div class="topline">
-      <div class="brand">✨ Kid Quiz</div>
+      <div class="brand">✨ ผจญภัยเรียนรู้</div>
       <button class="parent-button" id="parentBtn">ผู้ปกครอง ⚙</button>
     </div>
     <div class="hero-row">
@@ -571,7 +461,8 @@
 <script>
   "use strict";
 
-  const STORAGE_KEY = "kid-quiz-mvp-colorful-v1";
+  // ใช้ key เดิมเพื่อพยายามเก็บค่าตั้งค่าจากรุ่นก่อน
+  const STORAGE_KEY = "kid-quiz-mvp-v2";
   const REMINDER_KEY = "kid-quiz-next-reminder";
   const REMINDER_ENABLED_KEY = "kid-quiz-reminder-enabled";
   const REMINDER_MS = 30 * 60 * 1000;
@@ -643,43 +534,42 @@
     return copy;
   }
 
-  // ไอคอนและสีประกอบคำศัพท์แต่ละคำ
-  const englishWords = [
-    { word: "apple", answer: "แอปเปิล", choices: ["แอปเปิล", "กล้วย", "ส้ม", "องุ่น"], icon: "🍎", sticker: "🍐", tag: "ผลไม้", colors: ["#ff9eae", "#ff596d"] },
-    { word: "banana", answer: "กล้วย", choices: ["กล้วย", "แอปเปิล", "ส้ม", "แตงโม"], icon: "🍌", sticker: "🍓", tag: "ผลไม้", colors: ["#ffe97d", "#ffbf36"] },
-    { word: "cat", answer: "แมว", choices: ["สุนัข", "แมว", "ปลา", "นก"], icon: "🐱", sticker: "🐾", tag: "สัตว์", colors: ["#ffc6a1", "#ff8c9d"] },
-    { word: "dog", answer: "สุนัข", choices: ["สุนัข", "แมว", "กระต่าย", "นก"], icon: "🐶", sticker: "🦴", tag: "สัตว์", colors: ["#ffd69b", "#ff9f78"] },
-    { word: "bird", answer: "นก", choices: ["ปลา", "นก", "แมว", "ม้า"], icon: "🐦", sticker: "☁️", tag: "สัตว์", colors: ["#9fe4ff", "#56b8ec"] },
-    { word: "fish", answer: "ปลา", choices: ["ปลา", "นก", "สุนัข", "แมว"], icon: "🐠", sticker: "🫧", tag: "สัตว์", colors: ["#9ce9e0", "#36bfc4"] },
-    { word: "family", answer: "ครอบครัว", choices: ["เพื่อน", "ครอบครัว", "คุณครู", "นักเรียน"], icon: "👨‍👩‍👧‍👦", sticker: "❤️", tag: "ผู้คน", colors: ["#ffb6d2", "#b18aff"] },
-    { word: "teacher", answer: "คุณครู", choices: ["คุณครู", "คุณหมอ", "นักเรียน", "นักบิน"], icon: "👩‍🏫", sticker: "📚", tag: "ผู้คน", colors: ["#b9a6ff", "#7a71e8"] },
-    { word: "book", answer: "หนังสือ", choices: ["ดินสอ", "กระเป๋า", "โต๊ะ", "หนังสือ"], icon: "📚", sticker: "✏️", tag: "สิ่งของ", colors: ["#ffc578", "#ff8a76"] },
-    { word: "pencil", answer: "ดินสอ", choices: ["ดินสอ", "หนังสือ", "ยางลบ", "ไม้บรรทัด"], icon: "✏️", sticker: "📏", tag: "สิ่งของ", colors: ["#ffe58d", "#ffb858"] },
-    { word: "school", answer: "โรงเรียน", choices: ["บ้าน", "สวน", "โรงเรียน", "ร้านค้า"], icon: "🏫", sticker: "🎒", tag: "สถานที่", colors: ["#8de1c1", "#45bfa4"] },
-    { word: "water", answer: "น้ำ", choices: ["นม", "น้ำ", "ขนมปัง", "ข้าว"], icon: "💧", sticker: "🫧", tag: "ธรรมชาติ", colors: ["#9de4ff", "#4baff0"] },
-    { word: "sun", answer: "ดวงอาทิตย์", choices: ["ดวงจันทร์", "ดาว", "ดวงอาทิตย์", "เมฆ"], icon: "☀️", sticker: "🌈", tag: "ธรรมชาติ", colors: ["#ffe978", "#ffad43"] },
-    { word: "blue", answer: "สีน้ำเงิน", choices: ["สีแดง", "สีเขียว", "สีน้ำเงิน", "สีเหลือง"], icon: "🖌️", sticker: "💙", tag: "สี", colors: ["#91dfff", "#4778ee"] },
-    { word: "red", answer: "สีแดง", choices: ["สีแดง", "สีเขียว", "สีม่วง", "สีเหลือง"], icon: "🎨", sticker: "❤️", tag: "สี", colors: ["#ffaaaa", "#f25768"] },
-    { word: "happy", answer: "มีความสุข", choices: ["เหนื่อย", "หิว", "มีความสุข", "ง่วง"], icon: "😄", sticker: "✨", tag: "ความรู้สึก", colors: ["#ffe985", "#ffb450"] }
+  const words = [
+    { word:"apple", answer:"แอปเปิล", choices:["แอปเปิล","กล้วย","ส้ม","องุ่น"], icon:"🍎", sticker:"🍐", tag:"ผลไม้", colors:["#ff9eae","#ff596d"] },
+    { word:"banana", answer:"กล้วย", choices:["กล้วย","แอปเปิล","ส้ม","แตงโม"], icon:"🍌", sticker:"🍓", tag:"ผลไม้", colors:["#ffe97d","#ffbf36"] },
+    { word:"cat", answer:"แมว", choices:["สุนัข","แมว","ปลา","นก"], icon:"🐱", sticker:"🐾", tag:"สัตว์", colors:["#ffc6a1","#ff8c9d"] },
+    { word:"dog", answer:"สุนัข", choices:["สุนัข","แมว","กระต่าย","นก"], icon:"🐶", sticker:"🦴", tag:"สัตว์", colors:["#ffd69b","#ff9f78"] },
+    { word:"bird", answer:"นก", choices:["ปลา","นก","แมว","ม้า"], icon:"🐦", sticker:"☁️", tag:"สัตว์", colors:["#9fe4ff","#56b8ec"] },
+    { word:"fish", answer:"ปลา", choices:["ปลา","นก","สุนัข","แมว"], icon:"🐠", sticker:"🫧", tag:"สัตว์", colors:["#9ce9e0","#36bfc4"] },
+    { word:"family", answer:"ครอบครัว", choices:["เพื่อน","ครอบครัว","คุณครู","นักเรียน"], icon:"👨‍👩‍👧‍👦", sticker:"❤️", tag:"ผู้คน", colors:["#ffb6d2","#b18aff"] },
+    { word:"teacher", answer:"คุณครู", choices:["คุณครู","คุณหมอ","นักเรียน","นักบิน"], icon:"👩‍🏫", sticker:"📚", tag:"ผู้คน", colors:["#b9a6ff","#7a71e8"] },
+    { word:"book", answer:"หนังสือ", choices:["ดินสอ","กระเป๋า","โต๊ะ","หนังสือ"], icon:"📚", sticker:"✏️", tag:"สิ่งของ", colors:["#ffc578","#ff8a76"] },
+    { word:"pencil", answer:"ดินสอ", choices:["ดินสอ","หนังสือ","ยางลบ","ไม้บรรทัด"], icon:"✏️", sticker:"📏", tag:"สิ่งของ", colors:["#ffe58d","#ffb858"] },
+    { word:"school", answer:"โรงเรียน", choices:["บ้าน","สวน","โรงเรียน","ร้านค้า"], icon:"🏫", sticker:"🎒", tag:"สถานที่", colors:["#8de1c1","#45bfa4"] },
+    { word:"water", answer:"น้ำ", choices:["นม","น้ำ","ขนมปัง","ข้าว"], icon:"💧", sticker:"🫧", tag:"ธรรมชาติ", colors:["#9de4ff","#4baff0"] },
+    { word:"sun", answer:"ดวงอาทิตย์", choices:["ดวงจันทร์","ดาว","ดวงอาทิตย์","เมฆ"], icon:"☀️", sticker:"🌈", tag:"ธรรมชาติ", colors:["#ffe978","#ffad43"] },
+    { word:"blue", answer:"สีน้ำเงิน", choices:["สีแดง","สีเขียว","สีน้ำเงิน","สีเหลือง"], icon:"🖌️", sticker:"💙", tag:"สี", colors:["#91dfff","#4778ee"] },
+    { word:"red", answer:"สีแดง", choices:["สีแดง","สีเขียว","สีม่วง","สีเหลือง"], icon:"🎨", sticker:"❤️", tag:"สี", colors:["#ffaaaa","#f25768"] },
+    { word:"happy", answer:"มีความสุข", choices:["เหนื่อย","หิว","มีความสุข","ง่วง"], icon:"😄", sticker:"✨", tag:"ความรู้สึก", colors:["#ffe985","#ffb450"] }
   ];
 
   function makeQuestion(subject) {
     if (subject === "math") {
-      const table = 2 + Math.floor(Math.random() * 9);
-      const multiplier = 2 + Math.floor(Math.random() * 9);
-      const answer = table * multiplier;
-      const choices = new Set([answer]);
+      const a = 2 + Math.floor(Math.random() * 9);
+      const b = 2 + Math.floor(Math.random() * 9);
+      const answer = a * b;
+      const options = new Set([answer]);
 
-      while (choices.size < 4) {
+      while (options.size < 4) {
         const candidate = answer + Math.floor(Math.random() * 15) - 7;
-        if (candidate >= 2 && candidate <= 100) choices.add(candidate);
+        if (candidate >= 2 && candidate <= 100) options.add(candidate);
       }
 
       return {
-        prompt: `${table} × ${multiplier} = ?`,
+        prompt: `${a} × ${b} = ?`,
         hint: "ลองคิดเลข แล้วเลือกคำตอบที่ถูกต้อง",
         answer,
-        choices: shuffle([...choices]),
+        choices: shuffle([...options]),
         icon: "🧮",
         sticker: "⭐",
         tag: "คณิตคิดสนุก",
@@ -687,7 +577,7 @@
       };
     }
 
-    const item = englishWords[Math.floor(Math.random() * englishWords.length)];
+    const item = words[Math.floor(Math.random() * words.length)];
     return {
       prompt: item.word,
       hint: "คำนี้แปลว่าอะไร?",
@@ -730,26 +620,23 @@
       oscillator.start();
       oscillator.stop(audioContext.currentTime + 0.36);
     } catch {
-      // เบราว์เซอร์หรืออุปกรณ์อาจปิดกั้นเสียง
+      // อุปกรณ์หรือเบราว์เซอร์อาจปิดกั้นเสียง
     }
   }
 
-  async function sendAndroidNotification() {
-    const options = {
-      body: "แตะเพื่อกลับมาทำควิซสั้น ๆ และสะสมดาวกันนะ",
-      icon: "./icon.svg",
-      badge: "./icon.svg",
-      tag: "kid-quiz-reminder",
-      renotify: true,
-      vibrate: [180, 100, 180],
-      data: { url: "./" }
-    };
-
+  async function sendNotification() {
     try {
-      if ("serviceWorker" in navigator) {
-        const registration = await navigator.serviceWorker.ready;
-        await registration.showNotification("ถึงเวลาฝึกแล้ว! 🧠", options);
-      }
+      if (!("serviceWorker" in navigator)) return;
+      const registration = await navigator.serviceWorker.ready;
+
+      await registration.showNotification("ถึงเวลาฝึกแล้ว! 🧠", {
+        body: "แตะเพื่อกลับมาทำควิซสั้น ๆ และสะสมดาวกันนะ",
+        icon: "./icon.svg",
+        badge: "./icon.svg",
+        tag: "kid-quiz-reminder",
+        renotify: true,
+        vibrate: [180, 100, 180]
+      });
     } catch (error) {
       console.warn("ส่งการแจ้งเตือนไม่สำเร็จ", error);
     }
@@ -765,13 +652,13 @@
     const backdrop = document.createElement("div");
     backdrop.className = "reminder-backdrop";
     backdrop.innerHTML = `
-      <section class="reminder-card" role="dialog" aria-modal="true" aria-labelledby="reminderTitle">
+      <section class="reminder-card" role="dialog" aria-modal="true">
         <div class="icon">🦊</div>
-        <h2 id="reminderTitle">พร้อมผจญภัยเรียนรู้ไหม?</h2>
+        <h2>พร้อมผจญภัยเรียนรู้ไหม?</h2>
         <p>ทำควิซสั้น ๆ แล้วสะสมดาวกันนะ!</p>
         <button class="primary" id="reminderQuiz">เริ่มควิซ</button>
         <button class="secondary" id="reminderLater" style="width:100%;margin-top:10px">
-          เตือนอีก 15 นาที
+          เตือนอีก 30 นาที
         </button>
       </section>
     `;
@@ -781,13 +668,9 @@
     document.getElementById("reminderQuiz").addEventListener("click", () => {
       backdrop.remove();
       reminderOpen = false;
-
-      const available = Object.keys(state.enabled).filter(subject => state.enabled[subject]);
-      if (available.length) {
-        startQuiz(available[Math.floor(Math.random() * available.length)]);
-      } else {
-        renderHome();
-      }
+      const subjects = Object.keys(state.enabled).filter(key => state.enabled[key]);
+      if (subjects.length) startQuiz(subjects[Math.floor(Math.random() * subjects.length)]);
+      else renderHome();
     });
 
     document.getElementById("reminderLater").addEventListener("click", () => {
@@ -800,14 +683,14 @@
   async function checkReminder() {
     if (!isReminderEnabled()) return;
 
-    const nextReminder = Number(localStorage.getItem(REMINDER_KEY));
-    if (!nextReminder || Date.now() < nextReminder) return;
+    const dueAt = Number(localStorage.getItem(REMINDER_KEY));
+    if (!dueAt || Date.now() < dueAt) return;
 
-    // ตั้งเวลาถัดไปก่อนส่ง เพื่อไม่ให้แจ้งซ้ำบ่อย
+    // เลื่อนรอบถัดไปก่อนแจ้ง เพื่อป้องกันการแจ้งซ้ำถี่
     scheduleNextReminder();
 
     if (document.hidden) {
-      await sendAndroidNotification();
+      await sendNotification();
     } else {
       showInAppReminder();
     }
@@ -862,7 +745,7 @@
       </div>
 
       <p class="note">
-        ผู้ปกครองตั้งค่าการเตือนได้ในพื้นที่ผู้ปกครอง การแจ้งเตือนอาจล่าช้าหาก Android พักแอปไว้
+        ตั้งค่าการเตือนได้ในพื้นที่ผู้ปกครอง การแจ้งเตือนอาจล่าช้าหาก Android พักแอปไว้
       </p>
     `;
 
@@ -887,13 +770,13 @@
 
   function renderQuestion() {
     const q = quiz.questions[quiz.index];
-    const label = quiz.subject === "math" ? "สูตรคูณ" : "ศัพท์อังกฤษ";
+    const title = quiz.subject === "math" ? "สูตรคูณ" : "ศัพท์อังกฤษ";
     const progress = Math.round((quiz.index / quiz.questions.length) * 100);
 
     main.innerHTML = `
       <div class="screen-title">
         <button class="back" id="quitQuiz" aria-label="กลับ">‹</button>
-        <h2>${label}</h2>
+        <h2>${title}</h2>
       </div>
 
       <div class="quiz-meta">
@@ -906,11 +789,9 @@
       </div>
 
       <section class="card question-card">
-        <div class="art-stage" aria-label="ภาพประกอบ ${escapeHTML(q.tag)}">
+        <div class="art-stage">
           <div class="art-orbit"></div>
-          <div class="art-bubble" style="--art1:${q.colors[0]};--art2:${q.colors[1]}">
-            ${q.icon}
-          </div>
+          <div class="art-bubble" style="--art1:${q.colors[0]};--art2:${q.colors[1]}">${q.icon}</div>
           <div class="art-sticker one">${q.sticker}</div>
           <div class="art-sticker two">✨</div>
         </div>
@@ -940,32 +821,23 @@
     document.getElementById("nextBtn").addEventListener("click", nextQuestion);
   }
 
-  function chooseAnswer(choiceIndex) {
+  function chooseAnswer(index) {
     if (quiz.locked) return;
     quiz.locked = true;
 
     const q = quiz.questions[quiz.index];
-    const selected = q.choices[choiceIndex];
-    const correct = String(selected) === String(q.answer);
-
+    const correct = String(q.choices[index]) === String(q.answer);
     if (correct) quiz.correct++;
 
     main.querySelectorAll(".answer").forEach((button, i) => {
       button.disabled = true;
-      const value = q.choices[i];
-
-      if (String(value) === String(q.answer)) {
-        button.classList.add("correct");
-      } else if (i === choiceIndex) {
-        button.classList.add("wrong");
-      }
+      if (String(q.choices[i]) === String(q.answer)) button.classList.add("correct");
+      else if (i === index) button.classList.add("wrong");
     });
 
     const feedback = document.getElementById("feedback");
     feedback.className = `feedback ${correct ? "good" : "bad"}`;
-    feedback.textContent = correct
-      ? "เยี่ยมเลย! ตอบถูกแล้ว 🌟"
-      : `ไม่เป็นไรนะ คำตอบคือ ${q.answer}`;
+    feedback.textContent = correct ? "เยี่ยมเลย! ตอบถูกแล้ว 🌟" : `ไม่เป็นไรนะ คำตอบคือ ${q.answer}`;
 
     document.getElementById("nextBtn").classList.remove("hidden");
   }
@@ -1010,9 +882,7 @@
         <div class="result-score">ตอบถูก ${quiz.correct} จาก ${total} ข้อ</div>
         <p>⭐ ดาวทั้งหมด ${state.stars} ดวง</p>
         <button class="primary" id="retryBtn">เล่นอีกครั้ง 🎮</button>
-        <button class="secondary" id="homeBtn" style="width:100%;margin-top:10px">
-          กลับหน้าแรก
-        </button>
+        <button class="secondary" id="homeBtn" style="width:100%;margin-top:10px">กลับหน้าแรก</button>
       </section>
     `;
 
@@ -1035,7 +905,7 @@
   function renderParent() {
     const totalQuestions = state.history.reduce((sum, item) => sum + item.total, 0);
     const accuracy = totalQuestions
-      ? Math.round((state.totalCorrect / totalQuestions) * 100)
+      ? Math.round(state.totalCorrect / totalQuestions * 100)
       : 0;
 
     main.innerHTML = `
@@ -1047,14 +917,8 @@
       <section class="panel">
         <h3>📊 ความคืบหน้า</h3>
         <div class="stats" style="margin:0">
-          <div class="stat">
-            <div class="stat-label">ควิซทั้งหมด</div>
-            <div class="stat-value">${state.totalQuizzes}</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label">ตอบถูกโดยรวม</div>
-            <div class="stat-value">${accuracy}%</div>
-          </div>
+          <div class="stat"><div class="stat-label">ควิซทั้งหมด</div><div class="stat-value">${state.totalQuizzes}</div></div>
+          <div class="stat"><div class="stat-label">ตอบถูกโดยรวม</div><div class="stat-value">${accuracy}%</div></div>
         </div>
         <p class="note">วันนี้ทำแล้ว ${todayCount()} รอบ · สะสม ${state.stars} ดาว</p>
       </section>
@@ -1108,9 +972,8 @@
           <input type="checkbox" id="reminderEnabled" ${isReminderEnabled() ? "checked" : ""}>
           <label for="reminderEnabled">เปิดการแจ้งเตือนทุก 30 นาที</label>
         </div>
-
         <p class="note" style="margin-top:4px">
-          ต้องอนุญาตการแจ้งเตือนจาก Chrome/Android การแจ้งเตือนอาจล่าช้าเมื่อระบบพักแอป
+          ต้องอนุญาตการแจ้งเตือนใน Chrome การเตือนอาจล่าช้าหาก Android พักแอป
         </p>
 
         <div class="field">
@@ -1125,9 +988,7 @@
       <section class="panel">
         <h3>🧹 จัดการข้อมูล</h3>
         <p class="note" style="margin:0 0 12px">ข้อมูลควิซเก็บไว้ในเบราว์เซอร์บนอุปกรณ์นี้</p>
-        <button class="secondary danger" id="resetData" style="width:100%">
-          ล้างคะแนนและข้อมูลทั้งหมด
-        </button>
+        <button class="secondary danger" id="resetData" style="width:100%">ล้างคะแนนและข้อมูลทั้งหมด</button>
       </section>
     `;
 
@@ -1153,16 +1014,15 @@
 
       if (wantsReminder) {
         if (!("Notification" in window)) {
-          alert("เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน กรุณาทดลอง Chrome บน Android");
+          alert("เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน ลองใช้ Chrome บน Android");
           document.getElementById("reminderEnabled").checked = false;
           return;
         }
 
         if (Notification.permission !== "granted") {
           const permission = await Notification.requestPermission();
-
           if (permission !== "granted") {
-            alert("การแจ้งเตือนไม่ได้รับอนุญาต กรุณาตรวจสิทธิ์เว็บไซต์ในการตั้งค่า Chrome");
+            alert("ไม่ได้รับอนุญาต กรุณาเปิดสิทธิ์การแจ้งเตือนในการตั้งค่า Chrome");
             document.getElementById("reminderEnabled").checked = false;
             return;
           }
@@ -1175,7 +1035,6 @@
       state.questionsPerQuiz = Number(document.getElementById("questionCount").value);
       state.passPercent = Number(document.getElementById("passPercent").value);
       state.dailyGoal = Number(document.getElementById("dailyGoal").value);
-
       if (newPin) state.pin = newPin;
 
       if (wantsReminder) {
@@ -1193,7 +1052,7 @@
     document.getElementById("resetData").addEventListener("click", () => {
       if (!confirm("ต้องการล้างคะแนน ดาว และประวัติทั้งหมดหรือไม่?")) return;
 
-      const keep = {
+      const settingsToKeep = {
         name: state.name,
         pin: state.pin,
         enabled: state.enabled,
@@ -1204,7 +1063,7 @@
 
       state = {
         ...clone(defaultState),
-        ...keep,
+        ...settingsToKeep,
         stars: 0,
         totalQuizzes: 0,
         totalCorrect: 0,

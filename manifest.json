@@ -1,14 +1,15 @@
 {
-  "name": "Kid quiz",
-  "short_name": "Kid quiz",
-  "description": "เว็บแอปฝึกสูตรคูณและคำศัพท์ภาษาอังกฤษสำหรับเด็ก",
-  "lang": "th",
+  "id": "./",
+  "name": "ผจญภัยเรียนรู้",
+  "short_name": "เรียนรู้",
+  "description": "เกมฝึกสูตรคูณและคำศัพท์ภาษาอังกฤษสำหรับเด็กอายุ 7–12 ปี",
+  "lang": "th-TH",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f5f4ff",
-  "theme_color": "#6558d3",
+  "background_color": "#f8f6ff",
+  "theme_color": "#7456e8",
   "icons": [
     {
       "src": "./icon.svg",
