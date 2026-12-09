@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "kid-quiz-pwa-v1";
+const CACHE_NAME = "kid-quiz-pwa-v2";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -47,4 +47,27 @@ self.addEventListener("fetch", event => {
         return cached || caches.match("./index.html");
       }))
   );
+});
+
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+
+  event.waitUntil((async () => {
+    const targetURL = new URL("./", self.registration.scope).href;
+    const windows = await clients.matchAll({
+      type: "window",
+      includeUncontrolled: true
+    });
+
+    for (const client of windows) {
+      if ("focus" in client) {
+        await client.focus();
+        return;
+      }
+    }
+
+    if (clients.openWindow) {
+      await clients.openWindow(targetURL);
+    }
+  })());
 });
