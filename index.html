@@ -260,6 +260,38 @@
     }
 
 
+
+
+    .practice-summary { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0 16px; }
+    .practice-box { padding:13px; border-radius:17px; background:white; box-shadow:0 5px 16px #35256c10; }
+    .practice-box strong { display:block; font-size:22px; }
+    .practiced-badge { display:inline-flex; align-items:center; gap:4px; margin-top:7px; padding:5px 9px; border-radius:99px; color:#147148; background:#e6fff1; font-size:11px; font-weight:900; }
+    .practice-mark { color:#147148; background:#e9fff2; border:1px solid #78d5a5; }
+    .practice-reset { color:#a73443; }
+
+    .mode-grid { display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-bottom:18px; }
+    .mode-card { padding:15px 12px; border:0; border-radius:20px; color:var(--ink); background:white; box-shadow:0 6px 20px #35256c12; text-align:left; font-weight:900; transition:transform .18s ease; }
+    .mode-card:active { transform:scale(.97); }
+    .mode-card.flash { background:linear-gradient(135deg,#fff1ad,#ffd0df); }
+    .mode-card.quiz { background:linear-gradient(135deg,#dff7ff,#e9e1ff); }
+    .mode-icon { display:block; font-size:31px; margin-bottom:5px; }
+    .mode-sub { display:block; margin-top:3px; color:var(--muted); font-size:11px; font-weight:700; }
+    .flash-wrap { perspective:1200px; margin-top:12px; }
+    .flash-card { position:relative; width:100%; min-height:430px; padding:0; border:0; background:transparent; transform-style:preserve-3d; transition:transform .58s cubic-bezier(.2,.8,.2,1); }
+    .flash-card.flipped { transform:rotateY(180deg); }
+    .flash-face { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px; border-radius:28px; background:linear-gradient(145deg,#fff,#f8f4ff); box-shadow:0 14px 35px #49377720; backface-visibility:hidden; -webkit-backface-visibility:hidden; overflow:hidden; }
+    .flash-back { transform:rotateY(180deg); background:linear-gradient(145deg,#fff9df,#fff,#ece7ff); }
+    .flash-photo { width:min(100%,330px); height:245px; object-fit:contain; border-radius:23px; background:white; box-shadow:0 8px 22px #4937771c; }
+    .flash-word { margin-top:14px; font-size:36px; line-height:1.08; font-weight:950; overflow-wrap:anywhere; }
+    .flash-thai { font-size:34px; font-weight:950; color:#6046d3; }
+    .flash-tip { margin-top:9px; color:var(--muted); font-size:12px; }
+    .flash-controls { display:grid; grid-template-columns:48px 1fr 48px; gap:9px; margin-top:13px; }
+    .flash-controls button { min-height:50px; border:0; border-radius:16px; font-weight:900; }
+    .flash-nav { background:white; color:var(--ink); box-shadow:0 5px 15px #35256c12; font-size:23px; }
+    .flash-action { color:white; background:linear-gradient(100deg,#805be9,#6046d3); }
+    .flash-toolbar { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+    .mini-btn { padding:8px 11px; border:1px solid #e8e3f4; border-radius:12px; background:white; color:var(--ink); font-weight:800; }
+
     /* Word Adventure V2 */
     body::before, body::after { content:""; position:fixed; z-index:-1; border-radius:50%; filter:blur(2px); opacity:.45; animation:orbFloat 9s ease-in-out infinite alternate; }
     body::before { width:180px; height:180px; top:12%; left:-75px; background:#ffd166; }
@@ -300,6 +332,62 @@
     @keyframes shimmer { to{background-position:-200% 0} }
     @keyframes rise { from{transform:translateY(0) rotate(0)} to{transform:translateY(-115vh) rotate(360deg)} }
     @keyframes rewardFly { 0%{opacity:0;transform:translate(-50%,-30%) scale(.6)} 20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)} 100%{opacity:0;transform:translate(-50%,-130%) scale(1)} }
+
+
+    /* Quiz viewport and image-fit fix */
+    body.quiz-mode { overflow:hidden; background:var(--bg); }
+    body.quiz-mode header { display:none; }
+    body.quiz-mode .app { height:100dvh; min-height:0; padding:0; overflow:hidden; }
+    body.quiz-mode main { height:100dvh; padding:8px 12px max(8px, env(safe-area-inset-bottom)); overflow:hidden; }
+    .quiz-screen { height:100%; min-height:0; display:grid; grid-template-rows:auto auto minmax(0,1fr) auto auto; gap:7px; }
+    .quiz-screen .back-row { margin:0; min-height:38px; }
+    .quiz-screen .back { width:38px; height:38px; }
+    .quiz-screen .back-row h2 { font-size:17px; }
+    .quiz-screen .quiz-head { min-height:0; }
+    .quiz-screen .quiz-meta { margin:0 2px 6px; }
+    .quiz-screen .question-card { min-height:0; margin:0; padding:8px 10px; display:grid; grid-template-columns:minmax(105px,42%) minmax(0,1fr); grid-template-rows:1fr; align-items:center; gap:10px; overflow:hidden; }
+    .quiz-screen .question-copy { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .quiz-screen .art-stage { min-height:0; height:100%; max-height:220px; margin:0; }
+    .quiz-screen .art-frame { width:100%; height:100%; max-width:280px; max-height:210px; aspect-ratio:4/3; border-width:3px; border-radius:20px; padding:4px; background:white; }
+    .quiz-screen .word-photo { display:none; width:100%; height:100%; min-width:0; min-height:0; object-fit:contain; object-position:center; background:#fff; border-radius:14px; }
+    .quiz-screen .word-photo.visible { display:block; }
+    .quiz-screen .word-svg { width:100%; height:100%; overflow:hidden; }
+    .quiz-screen .word-svg svg { width:100%; height:100%; padding:0; object-fit:contain; }
+    .quiz-screen .image-fallback { font-size:clamp(48px,12vw,76px); line-height:1; }
+    .quiz-screen .image-status { min-height:0; margin:3px 0 0; font-size:9px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+    .quiz-screen .tag { padding:3px 8px; font-size:10px; }
+    .quiz-screen .word { margin:5px 0 1px; font-size:clamp(23px,6vw,31px); line-height:1.04; }
+    .quiz-screen .speak { margin-top:4px; padding:7px 9px; font-size:12px; }
+    .quiz-screen .hint { margin-top:4px; font-size:10px; line-height:1.25; }
+    .quiz-screen .answers { margin:0; gap:7px; }
+    .quiz-screen .answer { min-height:46px; padding:6px; border-radius:14px; font-size:13px; line-height:1.15; }
+    .quiz-screen .quiz-bottom { min-height:42px; display:grid; grid-template-columns:1fr; align-items:center; }
+    .quiz-screen .feedback { min-height:20px; margin:0; font-size:12px; line-height:1.2; }
+    .quiz-screen #continueBtn { margin:0; padding:10px; min-height:40px; }
+    @media (max-width:420px) {
+      .quiz-screen .question-card { grid-template-columns:minmax(100px,40%) minmax(0,1fr); gap:7px; }
+      .quiz-screen .hint { display:none; }
+    }
+    @media (max-height:680px) {
+      .quiz-screen { gap:4px; }
+      .quiz-screen .back-row { min-height:32px; }
+      .quiz-screen .back { width:32px; height:32px; font-size:18px; }
+      .quiz-screen .question-card { max-height:190px; padding:6px 8px; }
+      .quiz-screen .art-stage { max-height:165px; }
+      .quiz-screen .image-status, .quiz-screen .hint { display:none; }
+      .quiz-screen .word { font-size:21px; }
+      .quiz-screen .answer { min-height:40px; }
+      .quiz-screen .feedback { min-height:17px; font-size:11px; }
+    }
+    @media (orientation:landscape) and (max-height:520px) {
+      body.quiz-mode main { padding:5px 10px; }
+      .quiz-screen { grid-template-columns:40% 60%; grid-template-rows:auto minmax(0,1fr) auto; gap:5px 8px; }
+      .quiz-screen .back-row, .quiz-screen .quiz-head { grid-column:1 / -1; }
+      .quiz-screen .question-card { grid-column:1; grid-row:2 / 4; grid-template-columns:1fr; max-height:none; }
+      .quiz-screen .answers { grid-column:2; grid-row:2; align-self:center; }
+      .quiz-screen .quiz-bottom { grid-column:2; grid-row:3; }
+      .quiz-screen .art-stage { max-height:150px; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; }
@@ -346,10 +434,10 @@ function loadProgress() {
   try {
     const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
     return saved && typeof saved === "object"
-      ? { cleared: saved.cleared || {}, stars: Number(saved.stars) || 0, xp: Number(saved.xp) || 0, bestCombo: Number(saved.bestCombo) || 0, unlocked: saved.unlocked || {} }
-      : { cleared: {}, stars: 0, xp: 0, bestCombo: 0, unlocked: {} };
+      ? { cleared: saved.cleared || {}, stars: Number(saved.stars) || 0, xp: Number(saved.xp) || 0, bestCombo: Number(saved.bestCombo) || 0, unlocked: saved.unlocked || {}, practiced: saved.practiced || {} }
+      : { cleared: {}, stars: 0, xp: 0, bestCombo: 0, unlocked: {}, practiced: {} };
   } catch {
-    return { cleared: {}, stars: 0, xp: 0, bestCombo: 0, unlocked: {} };
+    return { cleared: {}, stars: 0, xp: 0, bestCombo: 0, unlocked: {}, practiced: {} };
   }
 }
 
@@ -688,7 +776,12 @@ function setWordImage(question) {
   img.src = imageUrl;
 }
 
+function leaveQuizMode() {
+  document.body.classList.remove("quiz-mode");
+}
+
 function renderHome() {
+  leaveQuizMode();
   const totalWords = VOCAB_CATEGORIES.reduce((sum, category) => sum + category.entries.length, 0);
   const totalLevels = VOCAB_CATEGORIES.reduce((sum, category) => sum + Math.ceil(category.entries.length / 10), 0);
 
@@ -699,6 +792,10 @@ function renderHome() {
       <div class="stat"><div class="stat-label">🔥 Combo</div><div class="stat-value">${progress.bestCombo}</div><div class="xo">สถิติสูงสุด</div></div>
     </div>
     <div class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:16px;background:linear-gradient(135deg,#fff,#f1edff)"><span style="font-size:35px">🗺️</span><div><b>เส้นทางนักผจญภัย</b><div class="note">ผ่านแล้ว ${totalCleared()} จาก ${totalLevels} ด่าน · ${Math.round(totalCleared()/Math.max(1,totalLevels)*100)}%</div></div></div>
+    <div class="mode-grid">
+      <button class="mode-card quiz" id="quizMode"><span class="mode-icon">🎯</span>Adventure Quiz<span class="mode-sub">ตอบคำถาม สะสม XP และถ้วย</span></button>
+      <button class="mode-card flash" id="flashMode"><span class="mode-icon">🃏</span>Flash Cards<span class="mode-sub">ดูภาพ พลิกการ์ด และฟังเสียง</span></button>
+    </div>
     <h2 class="section-title">เลือกหมวดหมู่ · ${totalWords} คำ</h2>
     <div class="category-grid">
       ${VOCAB_CATEGORIES.map(category => {
@@ -717,12 +814,136 @@ function renderHome() {
     <p class="note">แตะคำศัพท์เพื่อฟังเสียงอังกฤษ แตะตัวเลือกเพื่อฟังคำแปลไทย แล้วแตะตัวเลือกเดิมอีกครั้งเพื่อตอบ</p>
   `;
 
+  document.getElementById("flashMode").addEventListener("click", renderFlashCategories);
+  document.getElementById("quizMode").addEventListener("click", () => main.querySelector(".section-title")?.scrollIntoView({ behavior: "smooth" }));
   main.querySelectorAll("[data-category]").forEach(button => {
     button.addEventListener("click", () => renderLevels(button.dataset.category));
   });
 }
 
+
+function flashKey(categoryId, word) {
+  return `${categoryId}:${String(word).toLowerCase()}`;
+}
+
+function isPracticed(categoryId, word) {
+  return Boolean(progress.practiced?.[flashKey(categoryId, word)]);
+}
+
+function markFlashPracticed(entry) {
+  if (!progress.practiced) progress.practiced = {};
+  const key = flashKey(flashCategory.id, entry.en);
+  if (!progress.practiced[key]) {
+    progress.practiced[key] = Date.now();
+    saveProgress();
+  }
+  updateFlashPracticeUI();
+}
+
+function practicedCount(categoryId = null) {
+  if (!progress.practiced) return 0;
+  return Object.keys(progress.practiced).filter(key => !categoryId || key.startsWith(`${categoryId}:`)).length;
+}
+
+function updateFlashPracticeUI() {
+  if (!flashCategory || !flashDeck.length) return;
+  const entry = flashDeck[flashIndex];
+  const badge = document.getElementById("practiceBadge");
+  const counter = document.getElementById("practiceCounter");
+  if (badge) {
+    const done = isPracticed(flashCategory.id, entry.en);
+    badge.textContent = done ? "✅ ฝึกแล้ว" : "○ ยังไม่ได้ฝึก";
+    badge.classList.toggle("practice-mark", done);
+  }
+  if (counter) counter.textContent = `ฝึกแล้ว ${practicedCount(flashCategory.id)} / ${flashCategory.entries.length} คำ`;
+}
+
+let flashDeck = [];
+let flashIndex = 0;
+let flashCategory = null;
+
+function renderFlashCategories() {
+  leaveQuizMode();
+  main.innerHTML = `
+    <div class="back-row"><button class="back" id="flashHome" aria-label="กลับ">‹</button><h2>🃏 Flash Cards</h2></div>
+    <p class="note">เลือกหมวดแล้วแตะการ์ดเพื่อดูคำแปล ระบบจะบันทึกคำที่เปิดดูหรือฟังเสียงไว้ในเครื่องนี้โดยอัตโนมัติ</p>
+    <div class="practice-summary">
+      <div class="practice-box"><span class="stat-label">✅ ฝึกแล้วทั้งหมด</span><strong>${practicedCount()} / ${TOTAL_WORDS}</strong></div>
+      <div class="practice-box"><span class="stat-label">📈 ความคืบหน้า</span><strong>${Math.round(practicedCount() / TOTAL_WORDS * 100)}%</strong></div>
+    </div>
+    <div class="category-grid">
+      ${VOCAB_CATEGORIES.map(category => `
+        <button class="category" data-flash-category="${escapeHTML(category.id)}">
+          <span class="cat-icon" style="background:${category.bg}">${category.icon}</span>
+          <span><span class="cat-name">${escapeHTML(category.name)}</span><span class="cat-info">${practicedCount(category.id)} / ${category.entries.length} คำฝึกแล้ว</span></span>
+          <span class="cat-right">เริ่ม ›</span>
+        </button>`).join("")}
+    </div>`;
+  document.getElementById("flashHome").addEventListener("click", renderHome);
+  main.querySelectorAll("[data-flash-category]").forEach(button => {
+    button.addEventListener("click", () => startFlashCards(button.dataset.flashCategory));
+  });
+}
+
+function startFlashCards(categoryId, shuffleDeck = false) {
+  flashCategory = VOCAB_CATEGORIES.find(category => category.id === categoryId);
+  if (!flashCategory) return;
+  flashDeck = shuffleDeck ? shuffle(flashCategory.entries) : [...flashCategory.entries];
+  flashIndex = 0;
+  renderFlashCard();
+}
+
+function renderFlashCard() {
+  leaveQuizMode();
+  const entry = flashDeck[flashIndex];
+  const image = `${IMAGE_FOLDER}${entry.image}`;
+  main.innerHTML = `
+    <div class="back-row"><button class="back" id="flashBack" aria-label="กลับ">‹</button><h2>${flashCategory.icon} ${escapeHTML(flashCategory.name)}</h2></div>
+    <div class="flash-toolbar">
+      <span><span class="pill">ใบที่ ${flashIndex + 1} / ${flashDeck.length}</span><span class="practiced-badge" id="practiceBadge">○ ยังไม่ได้ฝึก</span></span>
+      <button class="mini-btn" id="shuffleFlash" type="button">🔀 สุ่มใหม่</button>
+    </div>
+    <div class="note" id="practiceCounter" style="margin:7px 2px">ฝึกแล้ว ${practicedCount(flashCategory.id)} / ${flashCategory.entries.length} คำ</div>
+    <div class="progress-track"><div class="progress-fill" style="width:${(practicedCount(flashCategory.id) / flashCategory.entries.length) * 100}%"></div></div>
+    <div class="flash-wrap">
+      <button class="flash-card" id="flashCard" type="button" aria-label="พลิก Flash Card">
+        <span class="flash-face flash-front">
+          <img class="flash-photo" src="${escapeHTML(image)}" alt="ภาพ AI สมจริงสำหรับ ${escapeHTML(entry.en)}">
+          <span class="flash-word">${escapeHTML(entry.en)}</span>
+          <span class="flash-tip">แตะการ์ดเพื่อดูคำแปล</span>
+        </span>
+        <span class="flash-face flash-back">
+          <span style="font-size:68px">${entry.icon || flashCategory.icon}</span>
+          <span class="flash-thai">${escapeHTML(entry.th)}</span>
+          <span class="flash-word" style="font-size:24px">${escapeHTML(entry.en)}</span>
+          <span class="flash-tip">แตะอีกครั้งเพื่อกลับด้านหน้า</span>
+        </span>
+      </button>
+    </div>
+    <div class="flash-controls">
+      <button class="flash-nav" id="prevFlash" type="button" aria-label="คำก่อนหน้า">‹</button>
+      <button class="flash-action" id="speakFlash" type="button">🔊 ฟังเสียงภาษาอังกฤษ</button>
+      <button class="flash-nav" id="nextFlash" type="button" aria-label="คำถัดไป">›</button>
+    </div>`;
+
+  const card = document.getElementById("flashCard");
+  card.addEventListener("click", () => {
+    card.classList.toggle("flipped");
+    markFlashPracticed(entry);
+  });
+  document.getElementById("speakFlash").addEventListener("click", () => {
+    speakEnglish(entry.en);
+    markFlashPracticed(entry);
+  });
+  document.getElementById("flashBack").addEventListener("click", renderFlashCategories);
+  document.getElementById("shuffleFlash").addEventListener("click", () => startFlashCards(flashCategory.id, true));
+  document.getElementById("prevFlash").addEventListener("click", () => { flashIndex = (flashIndex - 1 + flashDeck.length) % flashDeck.length; renderFlashCard(); });
+  document.getElementById("nextFlash").addEventListener("click", () => { flashIndex = (flashIndex + 1) % flashDeck.length; renderFlashCard(); });
+  updateFlashPracticeUI();
+}
+
 function renderLevels(categoryId) {
+  leaveQuizMode();
   activeCategory = VOCAB_CATEGORIES.find(category => category.id === categoryId);
   if (!activeCategory) return;
 
@@ -779,16 +1000,20 @@ function getChoices(question) {
 }
 
 function renderQuestion() {
+  document.body.classList.add("quiz-mode");
+  window.scrollTo(0, 0);
   const question = quiz.questions[quiz.index];
   const choices = getChoices(question);
   const percent = Math.round(quiz.index / 10 * 100);
 
   main.innerHTML = `
+    <div class="quiz-screen">
     <div class="back-row">
       <button class="back" id="quitLevel" aria-label="กลับ">‹</button>
       <h2>${activeCategory.icon} ด่าน ${activeLevel + 1}</h2>
     </div>
 
+    <div class="quiz-head">
     <div class="quiz-meta">
       <span>ข้อ ${quiz.index + 1} / 10</span>
       <span>${combo > 1 ? `<span class="combo">🔥 COMBO x${combo}</span>` : `<span class="pill">${escapeHTML(activeCategory.name)}</span>`}</span>
@@ -796,6 +1021,7 @@ function renderQuestion() {
 
     <div class="progress-track">
       <div class="progress-fill" style="width:${percent}%"></div>
+    </div>
     </div>
 
     <section class="card question-card">
@@ -806,12 +1032,13 @@ function renderQuestion() {
           <img class="word-photo" id="wordPhoto" alt="">
         </div>
       </div>
-
+      <div class="question-copy">
       <div class="image-status" id="imageStatus">กำลังโหลดภาพที่จับคู่กับคำศัพท์…</div>
       <span class="tag">${escapeHTML(activeCategory.name)}</span>
       <div class="word">${escapeHTML(question.en)}</div>
       <button class="speak" id="speakWord" type="button">🔊 ฟังเสียงภาษาอังกฤษ</button>
       <div class="hint">แตะตัวเลือกเพื่อฟังคำแปลไทย แล้วแตะตัวเลือกเดิมอีกครั้งเพื่อตอบ</div>
+      </div>
     </section>
 
     <div class="answers">
@@ -820,10 +1047,13 @@ function renderQuestion() {
       ).join("")}
     </div>
 
+    <div class="quiz-bottom">
     <div class="feedback" id="feedback" aria-live="polite"></div>
     <button class="primary hidden" id="continueBtn">
       ${quiz.index === 9 ? "จบด่าน 🎉" : "ข้อต่อไป ➜"}
     </button>
+    </div>
+    </div>
   `;
 
   setWordImage(question);
@@ -938,6 +1168,7 @@ function advanceQuestion() {
 }
 
 function finishLevel() {
+  leaveQuizMode();
   const cleared = clearedLevels(activeCategory.id);
 
   if (!cleared.includes(activeLevel)) {
