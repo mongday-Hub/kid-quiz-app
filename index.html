@@ -664,20 +664,27 @@ function setWordImage(question) {
   svgContainer.innerHTML = "";
   fallback.hidden = false;
 
-  if (typeof question.svg === "string" && question.svg.trim().startsWith("<svg")) {
-    svgContainer.innerHTML = question.svg;
-    svgContainer.classList.add("visible");
-    fallback.hidden = true;
-    status.textContent = `SVG Adventure Art · ${question.en}`;
-    return;
-  }
-
   const filename = question.image || `${slugify(question.en)}.webp`;
-  const safeFilename = filename.replace(/^.*[\\/]/, "");
+  const safeFilename = filename.replace(/\\/g, "/").replace(/\.\.\//g, "");
   const imageUrl = filename.startsWith("http") ? filename : IMAGE_FOLDER + safeFilename;
-  img.alt = `ภาพประกอบคำศัพท์ ${question.en}`;
-  img.onload = () => { img.classList.add("visible"); fallback.hidden = true; status.textContent = `ภาพประกอบ: ${question.en}`; };
-  img.onerror = () => { img.removeAttribute("src"); fallback.hidden = false; status.textContent = "แสดงไอคอนสำรอง"; };
+  img.alt = `ภาพ AI สมจริงสำหรับคำศัพท์ ${question.en}`;
+  img.onload = () => {
+    img.classList.add("visible");
+    fallback.hidden = true;
+    status.textContent = `ภาพ AI สมจริง · ${question.en}`;
+  };
+  img.onerror = () => {
+    img.removeAttribute("src");
+    if (typeof question.svg === "string" && question.svg.trim().startsWith("<svg")) {
+      svgContainer.innerHTML = question.svg;
+      svgContainer.classList.add("visible");
+      fallback.hidden = true;
+      status.textContent = `SVG สำรอง · ${question.en}`;
+    } else {
+      fallback.hidden = false;
+      status.textContent = "แสดงไอคอนสำรอง";
+    }
+  };
   img.src = imageUrl;
 }
 

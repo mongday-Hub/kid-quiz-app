@@ -612,5 +612,6 @@ function makeWordSVG(entry, category) {
 }
 VOCAB_CATEGORIES.forEach(category => category.entries.forEach(entry => {
   entry.icon = WORD_ICON_MAP[entry.en.toLowerCase()] || category.icon;
+  entry.image = `${category.id}/${entry.en.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}.webp`;
   entry.svg = makeWordSVG(entry, category);
 }));
