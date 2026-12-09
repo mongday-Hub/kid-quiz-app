@@ -357,7 +357,7 @@
     .quiz-screen { height:100%; min-height:0; display:grid; grid-template-rows:auto auto minmax(0,1fr) auto auto; gap:5px; }
     .quiz-screen .back-row { margin:0; min-height:36px; }
     .quiz-screen .back { width:38px; height:38px; }
-    .quiz-screen .back-row h2 { font-size:17px; }
+    .quiz-screen .back-row h2 { font-size:20.4px; }
     .quiz-screen .quiz-head { min-height:0; }
     .quiz-screen .quiz-meta { margin:0 2px 6px; }
     .quiz-screen .question-card { min-height:0; margin:0; padding:6px 8px; display:grid; grid-template-columns:minmax(145px,52%) minmax(0,1fr); grid-template-rows:1fr; align-items:center; gap:8px; overflow:hidden; }
@@ -371,11 +371,11 @@
     .quiz-screen .image-fallback { font-size:clamp(48px,12vw,76px); line-height:1; }
     .quiz-screen .image-status { min-height:0; margin:3px 0 0; font-size:9px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
     .quiz-screen .tag { padding:3px 8px; font-size:10px; }
-    .quiz-screen .word { margin:5px 0 1px; font-size:clamp(26px,7vw,38px); line-height:1.02; }
-    .quiz-screen .speak { margin-top:4px; padding:9px 10px; min-height:42px; font-size:14px; }
-    .quiz-screen .hint { margin-top:3px; font-size:10px; line-height:1.2; }
+    .quiz-screen .word { margin:5px 0 1px; font-size:clamp(31px,8.4vw,46px); line-height:1.02; }
+    .quiz-screen .speak { margin-top:4px; padding:9px 10px; min-height:50px; font-size:17px; }
+    .quiz-screen .hint { margin-top:3px; font-size:12px; line-height:1.2; }
     .quiz-screen .answers { margin:0; gap:8px; }
-    .quiz-screen .answer { min-height:60px; padding:8px 10px; border-radius:16px; font-size:clamp(16px,4.2vw,20px); line-height:1.15; }
+    .quiz-screen .answer { min-height:72px; padding:10px 12px; border-radius:19px; font-size:clamp(19px,5vw,24px); line-height:1.15; }
     .quiz-screen .answer.heard { color:#5038b8; background:#f0ecff; border-color:#8063ee; box-shadow:0 0 0 3px #8063ee22; }
     .quiz-screen .answer.correct::before, .quiz-screen .answer.wrong::before { position:absolute; top:5px; right:8px; font-size:17px; font-weight:1000; }
     .quiz-screen .answer.correct::before { content:"✓"; color:#08783f; }
@@ -383,6 +383,14 @@
     .quiz-screen .answer.reveal-correct { color:#08783f; background:#e5fff0; border-color:#24a865; box-shadow:0 0 0 3px #24a86522; }
     .quiz-screen .answer.reveal-correct::before { content:"✓ คำตอบที่ถูก"; position:absolute; top:3px; right:7px; color:#08783f; font-size:9px; font-weight:950; }
     .quiz-screen .answer.dimmed { opacity:.55; }
+    .quiz-screen .quiz-meta { font-size:14px; }
+    .quiz-screen .tag { font-size:12px; padding:5px 9px; }
+    .quiz-screen .visual-switch button { font-size:12px; min-height:34px; padding:6px 9px; }
+    .quiz-screen .image-status { font-size:12px; }
+    .quiz-screen .feedback { font-size:14px; min-height:20px; }
+    .quiz-screen .primary { min-height:52px; font-size:17px; padding:11px 14px; }
+    .quiz-screen .back { width:46px; height:46px; font-size:25px; }
+
     .quiz-screen .quiz-bottom { min-height:42px; display:grid; grid-template-columns:1fr; align-items:center; }
     .quiz-screen .feedback { min-height:20px; margin:0; font-size:12px; line-height:1.2; }
     .quiz-screen #continueBtn { margin:0; padding:10px; min-height:40px; }
@@ -398,7 +406,7 @@
       .quiz-screen .art-stage { max-height:165px; }
       .quiz-screen .image-status, .quiz-screen .hint { display:none; }
       .quiz-screen .word { font-size:21px; }
-      .quiz-screen .answer { min-height:50px; font-size:15px; }
+      .quiz-screen .answer { min-height:60px; font-size:18px; }
       .quiz-screen .feedback { min-height:17px; font-size:11px; }
     }
     @media (orientation:landscape) and (max-height:520px) {
@@ -411,6 +419,21 @@
       .quiz-screen .art-stage { max-height:150px; }
     }
 
+
+
+    /* Level transition animation */
+    .level-transition-overlay { position:fixed; inset:0; z-index:10020; display:flex; align-items:center; justify-content:center; pointer-events:none; background:linear-gradient(135deg,#6f56dcdd,#36bfe7e8); animation:levelOverlay 1.05s ease forwards; }
+    .level-transition-card { color:#fff; text-align:center; padding:24px 30px; border:2px solid #ffffff88; border-radius:28px; background:#ffffff22; box-shadow:0 18px 50px #33256c66; backdrop-filter:blur(8px); animation:levelCardPop .85s cubic-bezier(.2,.8,.2,1); }
+    .level-transition-icon { display:block; font-size:54px; animation:levelIconBounce .72s ease; }
+    .level-transition-title { display:block; margin-top:5px; font-size:30px; font-weight:1000; }
+    .level-transition-subtitle { display:block; margin-top:4px; font-size:15px; font-weight:800; opacity:.92; }
+    @keyframes levelOverlay { 0%{opacity:0} 14%,72%{opacity:1} 100%{opacity:0} }
+    @keyframes levelCardPop { 0%{transform:scale(.62) translateY(28px);opacity:0} 45%{transform:scale(1.08) translateY(-4px);opacity:1} 100%{transform:scale(1);opacity:1} }
+    @keyframes levelIconBounce { 0%{transform:scale(.5) rotate(-12deg)} 55%{transform:scale(1.22) rotate(7deg)} 100%{transform:scale(1) rotate(0)} }
+    .screen-level-enter { animation:screenLevelEnter .5s ease both; }
+    @keyframes screenLevelEnter { from{opacity:0;transform:translateX(24px) scale(.985)} to{opacity:1;transform:none} }
+    .exit-toast { position:fixed; left:50%; bottom:26px; z-index:10030; transform:translateX(-50%); padding:11px 17px; color:#fff; background:#29263eea; border-radius:999px; font-size:14px; font-weight:850; box-shadow:0 8px 26px #0004; animation:exitToastIn .2s ease; }
+    @keyframes exitToastIn { from{opacity:0;transform:translate(-50%,10px)} to{opacity:1;transform:translate(-50%,0)} }
 
     /* Correct-answer celebration */
     .quiz-screen .question-card.correct-celebration { animation:cardCelebrate .72s cubic-bezier(.2,.8,.2,1); }
@@ -459,11 +482,79 @@ const main = document.getElementById("main");
 let progress = loadProgress();
 let activeCategory = null;
 let activeLevel = 0;
-let quiz = null;
-let soundEnabled = true;
-let audioContext = null;
-let combo = 0;
-let visualMode = localStorage.getItem("word-adventure-visual-mode") || "photo";
+
+let appView = "home";
+let suppressHistoryPush = false;
+let lastBackPress = 0;
+let exitToastTimer = null;
+
+function showExitToast() {
+  document.querySelector(".exit-toast")?.remove();
+  const toast = document.createElement("div");
+  toast.className = "exit-toast";
+  toast.textContent = "กด Back อีกครั้งเพื่อออกจากแอป";
+  toast.setAttribute("role", "status");
+  document.body.appendChild(toast);
+  clearTimeout(exitToastTimer);
+  exitToastTimer = setTimeout(() => toast.remove(), 2000);
+}
+
+function showLevelTransition(levelIndex, callback) {
+  document.querySelector(".level-transition-overlay")?.remove();
+  const overlay = document.createElement("div");
+  overlay.className = "level-transition-overlay";
+  overlay.setAttribute("aria-hidden", "true");
+  overlay.innerHTML = `<div class="level-transition-card"><span class="level-transition-icon">🚀</span><strong class="level-transition-title">ด่าน ${levelIndex + 1}</strong><span class="level-transition-subtitle">เตรียมพร้อมสำหรับคำศัพท์ชุดใหม่</span></div>`;
+  document.body.appendChild(overlay);
+  setTimeout(() => { overlay.remove(); callback(); }, 900);
+}
+
+function animateLevelChange(levelIndex) {
+  showLevelTransition(levelIndex, () => {
+    startLevel(levelIndex, false);
+    main.querySelector(".quiz-screen")?.classList.add("screen-level-enter");
+  });
+}
+
+function setAppView(view, push = true) {
+  appView = view;
+  if (push && !suppressHistoryPush) {
+    history.pushState({ wordAdventure: true, view }, "", location.href);
+  }
+}
+
+function handleAppBack() {
+  if (appView === "quiz" && activeCategory) {
+    renderLevels(activeCategory.id);
+    setAppView("levels", false);
+    lastBackPress = 0;
+    return true;
+  }
+  if (appView === "levels") {
+    renderHome();
+    setAppView("home", false);
+    lastBackPress = 0;
+    return true;
+  }
+  const now = Date.now();
+  if (now - lastBackPress <= 2000) {
+    return false;
+  }
+  lastBackPress = now;
+  showExitToast();
+  return true;
+}
+
+window.addEventListener("popstate", () => {
+  suppressHistoryPush = true;
+  const handled = handleAppBack();
+  suppressHistoryPush = false;
+  if (handled) {
+    history.pushState({ wordAdventure: true, view: appView }, "", location.href);
+  } else {
+    history.back();
+  }
+});
 
 function loadProgress() {
   try {
@@ -1007,6 +1098,7 @@ function renderFlashCard() {
 
 function renderLevels(categoryId) {
   leaveQuizMode();
+  setAppView("levels");
   activeCategory = VOCAB_CATEGORIES.find(category => category.id === categoryId);
   if (!activeCategory) return;
 
@@ -1040,8 +1132,9 @@ function renderLevels(categoryId) {
   });
 }
 
-function startLevel(levelIndex) {
+function startLevel(levelIndex, trackHistory = true) {
   activeLevel = levelIndex;
+  setAppView("quiz", trackHistory);
   combo = 0;
   const questions = activeCategory.entries.slice(levelIndex * 10, levelIndex * 10 + 10);
 
@@ -1133,7 +1226,8 @@ function renderQuestion() {
   });
 
   document.getElementById("quitLevel").addEventListener("click", () => {
-    renderLevels(activeCategory.id);
+    if (activeLevel > 0) animateLevelChange(activeLevel - 1);
+    else renderLevels(activeCategory.id);
   });
 
   document.getElementById("speakWord").addEventListener("click", () => {
@@ -1305,7 +1399,7 @@ function finishLevel() {
   launchFireworks();
 
   document.getElementById("nextLevel").addEventListener("click", () => {
-    if (hasNext) startLevel(activeLevel + 1);
+    if (hasNext) animateLevelChange(activeLevel + 1);
     else renderHome();
   });
 
@@ -1331,6 +1425,9 @@ if (typeof VOCAB_CATEGORIES === "undefined" || !Array.isArray(VOCAB_CATEGORIES))
       และมีตัวแปร <code>VOCAB_CATEGORIES</code></p>
     </section>`;
 } else {
+  history.replaceState({ wordAdventure: true, view: "home-root" }, "", location.href);
+  history.pushState({ wordAdventure: true, view: "home" }, "", location.href);
+  appView = "home";
   renderHome();
 }
 
