@@ -7,7 +7,7 @@
   <meta name="description" content="เกมควิซคำศัพท์ภาษาอังกฤษสำหรับเด็ก 7–12 ปี">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <title>Word Adventure — ผจญภัยคำศัพท์</title>
+  <title>Word Adventure V2 — ผจญภัยคำศัพท์</title>
 
   <style>
     :root {
@@ -259,6 +259,48 @@
       to { transform: translateY(-9px) rotate(5deg); }
     }
 
+
+    /* Word Adventure V2 */
+    body::before, body::after { content:""; position:fixed; z-index:-1; border-radius:50%; filter:blur(2px); opacity:.45; animation:orbFloat 9s ease-in-out infinite alternate; }
+    body::before { width:180px; height:180px; top:12%; left:-75px; background:#ffd166; }
+    body::after { width:220px; height:220px; right:-105px; bottom:8%; background:#74c8ec; animation-delay:-3s; }
+    header { position:relative; overflow:hidden; isolation:isolate; }
+    header::after { content:""; position:absolute; width:260px; height:260px; right:-100px; top:-145px; border-radius:50%; background:#ffffff18; z-index:-1; animation:headerGlow 5s ease-in-out infinite alternate; }
+    .mascot { animation:mascotDance 2.4s ease-in-out infinite; transform-origin:50% 100%; }
+    .category { transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease; animation:cardIn .46s both; }
+    .category:nth-child(2n) { animation-delay:.04s; } .category:nth-child(3n) { animation-delay:.08s; }
+    .category:active { transform:scale(.97); }
+    .cat-icon { animation:iconBob 2.8s ease-in-out infinite; }
+    .stat { animation:cardIn .5s both; }
+    .v2-stats { grid-template-columns:repeat(3,1fr); }
+    .xo { font-size:11px; color:var(--muted); margin-top:3px; }
+    .xp-track { height:9px; margin-top:8px; background:#ece8f8; border-radius:99px; overflow:hidden; }
+    .xp-fill { height:100%; background:linear-gradient(90deg,#ffd166,#ff8fb1,#6d5dfe); animation:shimmer 2s linear infinite; background-size:200% 100%; }
+    .word-svg { display:none; width:100%; height:100%; align-items:center; justify-content:center; }
+    .word-svg.visible { display:flex; }
+    .word-svg svg { width:100%; height:100%; padding:7px; filter:drop-shadow(0 8px 10px #38245a25); animation:artFloat 2.8s ease-in-out infinite; }
+    .question-card { animation:questionPop .45s cubic-bezier(.2,.8,.2,1) both; }
+    .combo { display:inline-flex; align-items:center; gap:5px; padding:5px 10px; color:#b64b00; background:#fff0c7; border-radius:99px; font-size:12px; font-weight:900; animation:comboPop .35s ease; }
+    .answer { transition:transform .16s ease, border-color .16s ease, background .16s ease; }
+    .answer:not(:disabled):active { transform:scale(.96); }
+    .answer.correct { animation:correctPulse .55s ease; }
+    .level.unlocked:not(:disabled) { transition:transform .2s ease; } .level.unlocked:not(:disabled):active { transform:scale(.96); }
+    .floaters { position:fixed; inset:0; pointer-events:none; z-index:-1; overflow:hidden; }
+    .floater { position:absolute; bottom:-50px; opacity:.2; font-size:28px; animation:rise 12s linear infinite; }
+    .reward-pop { position:fixed; z-index:9998; left:50%; top:42%; transform:translate(-50%,-50%); padding:12px 18px; border-radius:18px; color:white; background:linear-gradient(135deg,#ff8fb1,#6d5dfe); font-weight:950; box-shadow:0 12px 35px #6046d355; animation:rewardFly .9s ease forwards; pointer-events:none; }
+    @keyframes orbFloat { to { transform:translateY(50px) scale(1.12); } }
+    @keyframes headerGlow { to { transform:scale(1.2) translate(-15px,18px); } }
+    @keyframes mascotDance { 0%,100%{transform:rotate(-4deg) translateY(0)} 50%{transform:rotate(5deg) translateY(-7px)} }
+    @keyframes iconBob { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-5px) rotate(3deg)} }
+    @keyframes cardIn { from{opacity:0;transform:translateY(16px) scale(.97)} to{opacity:1;transform:none} }
+    @keyframes questionPop { from{opacity:0;transform:translateY(18px) scale(.94)} to{opacity:1;transform:none} }
+    @keyframes artFloat { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-7px) rotate(1deg)} }
+    @keyframes correctPulse { 50%{transform:scale(1.04);box-shadow:0 0 0 8px #61d99b25} }
+    @keyframes comboPop { from{transform:scale(.55) rotate(-8deg)} to{transform:none} }
+    @keyframes shimmer { to{background-position:-200% 0} }
+    @keyframes rise { from{transform:translateY(0) rotate(0)} to{transform:translateY(-115vh) rotate(360deg)} }
+    @keyframes rewardFly { 0%{opacity:0;transform:translate(-50%,-30%) scale(.6)} 20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)} 100%{opacity:0;transform:translate(-50%,-130%) scale(1)} }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; }
     }
@@ -266,10 +308,11 @@
 </head>
 
 <body>
+<div class="floaters" aria-hidden="true"><span class="floater" style="left:8%;animation-delay:-2s">⭐</span><span class="floater" style="left:28%;animation-delay:-7s">✨</span><span class="floater" style="left:55%;animation-delay:-4s">🌈</span><span class="floater" style="left:82%;animation-delay:-9s">💫</span></div>
 <div class="app">
   <header>
     <div class="topbar">
-      <div class="brand">🌈 WORD ADVENTURE</div>
+      <div class="brand">🌈 WORD ADVENTURE <small style="opacity:.75">V2</small></div>
       <button class="sound-toggle" id="soundToggle" type="button">🔊 เสียงเปิด</button>
     </div>
     <div class="hero">
@@ -287,7 +330,7 @@
 <script>
 "use strict";
 
-const SAVE_KEY = "word-adventure-progress-v1";
+const SAVE_KEY = "word-adventure-progress-v2";
 const IMAGE_FOLDER = "./images/";
 const main = document.getElementById("main");
 
@@ -297,15 +340,16 @@ let activeLevel = 0;
 let quiz = null;
 let soundEnabled = true;
 let audioContext = null;
+let combo = 0;
 
 function loadProgress() {
   try {
     const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
     return saved && typeof saved === "object"
-      ? { cleared: saved.cleared || {}, stars: Number(saved.stars) || 0 }
-      : { cleared: {}, stars: 0 };
+      ? { cleared: saved.cleared || {}, stars: Number(saved.stars) || 0, xp: Number(saved.xp) || 0, bestCombo: Number(saved.bestCombo) || 0, unlocked: saved.unlocked || {} }
+      : { cleared: {}, stars: 0, xp: 0, bestCombo: 0, unlocked: {} };
   } catch {
-    return { cleared: {}, stars: 0 };
+    return { cleared: {}, stars: 0, xp: 0, bestCombo: 0, unlocked: {} };
   }
 }
 
@@ -610,32 +654,30 @@ function launchFireworks() {
 
 function setWordImage(question) {
   const img = document.getElementById("wordPhoto");
+  const svgContainer = document.getElementById("svgContainer");
   const fallback = document.getElementById("imageFallback");
   const status = document.getElementById("imageStatus");
-  if (!img || !fallback || !status) return;
+  if (!img || !svgContainer || !fallback || !status) return;
 
-  // ใช้ภาพที่จับคู่ด้วยชื่อคำโดยตรง ไม่ค้นหารูปแทนคำอัตโนมัติ
+  img.classList.remove("visible");
+  svgContainer.classList.remove("visible");
+  svgContainer.innerHTML = "";
+  fallback.hidden = false;
+
+  if (typeof question.svg === "string" && question.svg.trim().startsWith("<svg")) {
+    svgContainer.innerHTML = question.svg;
+    svgContainer.classList.add("visible");
+    fallback.hidden = true;
+    status.textContent = `SVG Adventure Art · ${question.en}`;
+    return;
+  }
+
   const filename = question.image || `${slugify(question.en)}.webp`;
   const safeFilename = filename.replace(/^.*[\\/]/, "");
-  const imageUrl = filename.startsWith("http")
-    ? filename
-    : IMAGE_FOLDER + safeFilename;
-
+  const imageUrl = filename.startsWith("http") ? filename : IMAGE_FOLDER + safeFilename;
   img.alt = `ภาพประกอบคำศัพท์ ${question.en}`;
-
-  img.onload = () => {
-    img.classList.add("visible");
-    fallback.hidden = true;
-    status.textContent = `ภาพประกอบ: ${question.en}`;
-  };
-
-  img.onerror = () => {
-    img.removeAttribute("src");
-    img.classList.remove("visible");
-    fallback.hidden = false;
-    status.textContent = "ยังไม่มีภาพที่จับคู่ไว้ — แสดงไอคอนสำรอง";
-  };
-
+  img.onload = () => { img.classList.add("visible"); fallback.hidden = true; status.textContent = `ภาพประกอบ: ${question.en}`; };
+  img.onerror = () => { img.removeAttribute("src"); fallback.hidden = false; status.textContent = "แสดงไอคอนสำรอง"; };
   img.src = imageUrl;
 }
 
@@ -644,10 +686,12 @@ function renderHome() {
   const totalLevels = VOCAB_CATEGORIES.reduce((sum, category) => sum + Math.ceil(category.entries.length / 10), 0);
 
   main.innerHTML = `
-    <div class="stats">
-      <div class="stat"><div class="stat-label">🏆 ถ้วยสะสม</div><div class="stat-value">${progress.stars}</div></div>
-      <div class="stat"><div class="stat-label">✅ ด่านผ่าน</div><div class="stat-value">${totalCleared()} / ${totalLevels}</div></div>
+    <div class="stats v2-stats">
+      <div class="stat"><div class="stat-label">⭐ XP</div><div class="stat-value">${progress.xp}</div><div class="xp-track"><div class="xp-fill" style="width:${progress.xp % 100}%"></div></div></div>
+      <div class="stat"><div class="stat-label">🏆 ถ้วย</div><div class="stat-value">${progress.stars}</div><div class="xo">Adventure wins</div></div>
+      <div class="stat"><div class="stat-label">🔥 Combo</div><div class="stat-value">${progress.bestCombo}</div><div class="xo">สถิติสูงสุด</div></div>
     </div>
+    <div class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:16px;background:linear-gradient(135deg,#fff,#f1edff)"><span style="font-size:35px">🗺️</span><div><b>เส้นทางนักผจญภัย</b><div class="note">ผ่านแล้ว ${totalCleared()} จาก ${totalLevels} ด่าน · ${Math.round(totalCleared()/Math.max(1,totalLevels)*100)}%</div></div></div>
     <h2 class="section-title">เลือกหมวดหมู่ · ${totalWords} คำ</h2>
     <div class="category-grid">
       ${VOCAB_CATEGORIES.map(category => {
@@ -707,6 +751,7 @@ function renderLevels(categoryId) {
 
 function startLevel(levelIndex) {
   activeLevel = levelIndex;
+  combo = 0;
   const questions = activeCategory.entries.slice(levelIndex * 10, levelIndex * 10 + 10);
 
   if (questions.length !== 10) {
@@ -739,7 +784,7 @@ function renderQuestion() {
 
     <div class="quiz-meta">
       <span>ข้อ ${quiz.index + 1} / 10</span>
-      <span class="pill">${escapeHTML(activeCategory.name)}</span>
+      <span>${combo > 1 ? `<span class="combo">🔥 COMBO x${combo}</span>` : `<span class="pill">${escapeHTML(activeCategory.name)}</span>`}</span>
     </div>
 
     <div class="progress-track">
@@ -750,6 +795,7 @@ function renderQuestion() {
       <div class="art-stage">
         <div class="art-frame" style="--c1:${activeCategory.colors[0]};--c2:${activeCategory.colors[1]}">
           <span class="image-fallback" id="imageFallback">${question.icon || activeCategory.icon}</span>
+          <div class="word-svg" id="svgContainer"></div>
           <img class="word-photo" id="wordPhoto" alt="">
         </div>
       </div>
@@ -834,12 +880,19 @@ function chooseAnswer(button, question, choices) {
     feedback.className = "feedback good";
     feedback.textContent = "ถูกต้อง! เก่งมาก 👏🎉";
 
+    combo++;
+    progress.xp += 10 + Math.min(combo, 10) * 2;
+    progress.bestCombo = Math.max(progress.bestCombo, combo);
+    progress.unlocked[`${activeCategory.id}:${question.en}`] = true;
+    saveProgress();
+    showReward(`+${10 + Math.min(combo, 10) * 2} XP ${combo >= 3 ? `· COMBO x${combo}` : ""}`);
     playCorrectSound();
     document.getElementById("continueBtn").classList.remove("hidden");
     return;
   }
 
   quiz.locked = true;
+  combo = 0;
   button.classList.add("wrong");
   button.disabled = true;
 
@@ -857,6 +910,14 @@ function chooseAnswer(button, question, choices) {
     quiz.locked = false;
     feedback.textContent = "แตะตัวเลือกเพื่อฟังคำแปล แล้วแตะอีกครั้งเพื่อตอบ 💪";
   }, 650);
+}
+
+function showReward(text) {
+  const pop = document.createElement("div");
+  pop.className = "reward-pop";
+  pop.textContent = text;
+  document.body.appendChild(pop);
+  window.setTimeout(() => pop.remove(), 950);
 }
 
 function advanceQuestion() {
@@ -877,6 +938,7 @@ function finishLevel() {
     cleared.sort((a, b) => a - b);
     progress.cleared[activeCategory.id] = cleared;
     progress.stars++;
+    progress.xp += 100;
     saveProgress();
   }
 
@@ -886,7 +948,7 @@ function finishLevel() {
     <section class="card finish">
       <div class="trophy" aria-label="ถ้วยรางวัล">🏆</div>
       <h2>ผ่านด่านแล้ว!</h2>
-      <p>ตอบถูกครบ 10 ข้อ รับถ้วยรางวัลแล้ว</p>
+      <p>ตอบถูกครบ 10 ข้อ รับถ้วยรางวัลและโบนัส <b>+100 XP</b></p>
       <p>${hasNext ? "ด่านถัดไปปลดล็อกแล้ว!" : "ผ่านครบทุกด่านในหมวดนี้ เก่งมาก!"}</p>
       <button class="primary" id="nextLevel">${hasNext ? "ไปด่านถัดไป 🚀" : "กลับไปเลือกหมวด"}</button>
       <button class="secondary" id="levelMenu">ดูรายการด่าน</button>

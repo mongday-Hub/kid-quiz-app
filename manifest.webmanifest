@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Word Adventure — ผจญภัยคำศัพท์",
+  "name": "Word Adventure V2 — ผจญภัยคำศัพท์",
   "short_name": "ผจญภัยคำศัพท์",
-  "description": "เกมควิซคำศัพท์ภาษาอังกฤษ 500 คำสำหรับเด็กอายุ 7–12 ปี",
+  "description": "เกมผจญภัยคำศัพท์ภาษาอังกฤษ 500 คำ พร้อม SVG, XP, Combo และ Animation",
   "lang": "th-TH",
   "start_url": "./",
   "scope": "./",

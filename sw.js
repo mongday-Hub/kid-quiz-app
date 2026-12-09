@@ -1,12 +1,14 @@
 "use strict";
 
-const CACHE_NAME = "word-adventure-v1";
+const CACHE_NAME = "word-adventure-v2.0.0";
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
   "./words.js",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", event => {

@@ -591,3 +591,26 @@ const TOTAL_WORDS = VOCAB_CATEGORIES.reduce((sum, category) => sum + category.en
 if (TOTAL_WORDS !== 500) {
   console.error(`Vocabulary count is ${TOTAL_WORDS}; expected 500.`);
 }
+
+
+// Word Adventure V2: offline SVG art engine
+const WORD_ICON_MAP = {
+  dog:"🐶",cat:"🐱",puppy:"🐶",kitten:"🐱",rabbit:"🐰",hamster:"🐹",mouse:"🐭",rat:"🐭",horse:"🐴",pony:"🐴",pig:"🐷",cow:"🐮",sheep:"🐑",goat:"🐐",lion:"🦁",tiger:"🐯",elephant:"🐘",giraffe:"🦒",zebra:"🦓",monkey:"🐒",gorilla:"🦍",panda:"🐼",koala:"🐨",kangaroo:"🦘",wolf:"🐺",fox:"🦊",bear:"🐻",deer:"🦌",camel:"🐫",bat:"🦇",dolphin:"🐬",whale:"🐋",shark:"🦈",octopus:"🐙",squid:"🦑",jellyfish:"🪼",starfish:"⭐",seahorse:"🐠",seal:"🦭",fish:"🐟",lobster:"🦞",crab:"🦀",shrimp:"🦐",eagle:"🦅",owl:"🦉",parrot:"🦜",peacock:"🦚",flamingo:"🦩",penguin:"🐧",duck:"🦆",goose:"🪿",chicken:"🐔",rooster:"🐓",turkey:"🦃",bird:"🐦",butterfly:"🦋",bee:"🐝",ant:"🐜",beetle:"🪲",ladybug:"🐞",dragonfly:"🪰",mosquito:"🦟",fly:"🪰",cockroach:"🪳",caterpillar:"🐛",worm:"🪱",spider:"🕷️",scorpion:"🦂",snail:"🐌",plate:"🍽️",bowl:"🥣",cup:"☕",mug:"☕",glass:"🥛",spoon:"🥄",fork:"🍴",knife:"🔪",pot:"🍲",pan:"🍳",kettle:"🫖",teapot:"🫖",oven:"♨️",microwave:"📻",refrigerator:"🧊",sink:"🚰",apron:"🧑‍🍳",bed:"🛏️",pillow:"🛌",blanket:"🧶",lamp:"💡","alarm clock":"⏰",wardrobe:"🚪",mirror:"🪞",window:"🪟",door:"🚪",book:"📖",toy:"🧸","teddy bear":"🧸",doll:"🪆",fan:"🌀",suitcase:"🧳",backpack:"🎒",passport:"📘",ticket:"🎫",map:"🗺️",camera:"📷",phone:"📱",charger:"🔌","power bank":"🔋",headphones:"🎧",sunglasses:"🕶️",hat:"🎩",cap:"🧢","water bottle":"🧴",umbrella:"☂️",raincoat:"🧥",jacket:"🧥",socks:"🧦",toothbrush:"🪥",soap:"🧼",towel:"🧻",bandage:"🩹",wallet:"👛",cash:"💵",key:"🔑",binoculars:"🔭",bread:"🍞",rice:"🍚",noodles:"🍜",pasta:"🍝",pizza:"🍕",hamburger:"🍔",sandwich:"🥪",salad:"🥗",soup:"🥣",egg:"🥚",cheese:"🧀",milk:"🥛",yogurt:"🥣",butter:"🧈",apple:"🍎",banana:"🍌",orange:"🍊",grape:"🍇",watermelon:"🍉",strawberry:"🍓",mango:"🥭",carrot:"🥕",potato:"🥔",tomato:"🍅",corn:"🌽",cookie:"🍪",cake:"🎂","ice cream":"🍨",juice:"🧃",water:"💧",school:"🏫",classroom:"🏫",teacher:"🧑‍🏫",student:"🧑‍🎓",desk:"🪑",chair:"🪑",blackboard:"⬛",whiteboard:"⬜",notebook:"📓",pencil:"✏️",pen:"🖊️",eraser:"🧽",ruler:"📏",marker:"🖍️",crayon:"🖍️",scissors:"✂️",glue:"🧴",paper:"📄",folder:"📁",calculator:"🧮",globe:"🌍",computer:"💻",tablet:"📱",shirt:"👔","t-shirt":"👕",blouse:"👚",sweater:"🧶",hoodie:"🧥",coat:"🧥",dress:"👗",skirt:"👗",trousers:"👖",shorts:"🩳",jeans:"👖",shoes:"👟",sneakers:"👟",boots:"🥾",sandals:"🩴",scarf:"🧣",gloves:"🧤",belt:"🪢",tie:"👔",pajamas:"👘",uniform:"🥋",swimsuit:"🩱",watch:"⌚",glasses:"👓"
+};
+function makeWordSVG(entry, category) {
+  const key = entry.en.toLowerCase();
+  const icon = WORD_ICON_MAP[key] || category.icon;
+  const label = entry.en.replace(/[&<>"']/g, "");
+  const c1 = category.colors[0], c2 = category.colors[1];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-label="${label}">
+    <defs><linearGradient id="g-${category.id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-opacity=".18"/></filter></defs>
+    <rect x="8" y="8" width="284" height="194" rx="34" fill="url(#g-${category.id})"/>
+    <circle cx="48" cy="42" r="18" fill="#fff" opacity=".26"/><circle cx="260" cy="54" r="28" fill="#fff" opacity=".2"/>
+    <g filter="url(#s)"><circle cx="150" cy="101" r="68" fill="#fff" opacity=".82"/><text x="150" y="127" text-anchor="middle" font-size="82" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">${icon}</text></g>
+    <text x="150" y="190" text-anchor="middle" font-size="13" font-weight="800" fill="#332753" font-family="system-ui,sans-serif" opacity=".72">${label.toUpperCase()}</text>
+  </svg>`;
+}
+VOCAB_CATEGORIES.forEach(category => category.entries.forEach(entry => {
+  entry.icon = WORD_ICON_MAP[entry.en.toLowerCase()] || category.icon;
+  entry.svg = makeWordSVG(entry, category);
+}));
