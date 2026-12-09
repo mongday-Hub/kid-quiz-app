@@ -334,6 +334,21 @@
     @keyframes rewardFly { 0%{opacity:0;transform:translate(-50%,-30%) scale(.6)} 20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)} 100%{opacity:0;transform:translate(-50%,-130%) scale(1)} }
 
 
+
+    .visual-switch { display:inline-grid; grid-template-columns:1fr 1fr; gap:3px; padding:3px; margin-top:5px; background:#ece8f8; border-radius:12px; }
+    .visual-switch button { padding:5px 8px; border:0; border-radius:9px; color:var(--muted); background:transparent; font-size:10px; font-weight:900; }
+    .visual-switch button.active { color:#fff; background:#6d5dfe; box-shadow:0 3px 8px #6d5dfe44; }
+    .art-frame { isolation:isolate; }
+    .art-frame > * { grid-area:1 / 1; }
+    .word-photo, .word-svg, .image-fallback { position:relative; z-index:1; }
+    .word-photo:not(.visible), .word-svg:not(.visible) { display:none !important; }
+    .word-photo.visible { display:block !important; }
+    .word-svg.visible { display:flex !important; }
+    .image-fallback[hidden] { display:none !important; }
+    .word-photo { object-fit:contain !important; object-position:center !important; transform:scale(1.08); transform-origin:center; }
+    .word-svg svg { max-width:100%; max-height:100%; preserveAspectRatio:xMidYMid meet; }
+    .flash-photo { object-fit:contain !important; object-position:center !important; }
+
     /* Quiz viewport and image-fit fix */
     body.quiz-mode { overflow:hidden; background:var(--bg); }
     body.quiz-mode header { display:none; }
@@ -429,6 +444,7 @@ let quiz = null;
 let soundEnabled = true;
 let audioContext = null;
 let combo = 0;
+let visualMode = localStorage.getItem("word-adventure-visual-mode") || "photo";
 
 function loadProgress() {
   try {
@@ -740,40 +756,68 @@ function launchFireworks() {
   animationId = requestAnimationFrame(frame);
 }
 
-function setWordImage(question) {
+function renderQuestionVisual(question, mode = visualMode) {
   const img = document.getElementById("wordPhoto");
   const svgContainer = document.getElementById("svgContainer");
   const fallback = document.getElementById("imageFallback");
   const status = document.getElementById("imageStatus");
   if (!img || !svgContainer || !fallback || !status) return;
 
+  img.onload = null;
+  img.onerror = null;
+  img.removeAttribute("src");
   img.classList.remove("visible");
   svgContainer.classList.remove("visible");
-  svgContainer.innerHTML = "";
-  fallback.hidden = false;
+  svgContainer.replaceChildren();
+  fallback.hidden = true;
 
-  const filename = question.image || `${slugify(question.en)}.webp`;
-  const safeFilename = filename.replace(/\\/g, "/").replace(/\.\.\//g, "");
-  const imageUrl = filename.startsWith("http") ? filename : IMAGE_FOLDER + safeFilename;
-  img.alt = `ภาพ AI สมจริงสำหรับคำศัพท์ ${question.en}`;
-  img.onload = () => {
-    img.classList.add("visible");
-    fallback.hidden = true;
-    status.textContent = `ภาพ AI สมจริง · ${question.en}`;
-  };
-  img.onerror = () => {
-    img.removeAttribute("src");
-    if (typeof question.svg === "string" && question.svg.trim().startsWith("<svg")) {
-      svgContainer.innerHTML = question.svg;
+  const hasSVG = typeof question.svg === "string" && question.svg.trim().startsWith("<svg") && question.svg.includes("</svg>");
+  const showSVG = () => {
+    if (hasSVG) {
+      const template = document.createElement("template");
+      template.innerHTML = question.svg.trim();
+      svgContainer.replaceChildren(template.content.cloneNode(true));
       svgContainer.classList.add("visible");
-      fallback.hidden = true;
-      status.textContent = `SVG สำรอง · ${question.en}`;
+      status.textContent = `SVG Illustration · ${question.en}`;
     } else {
       fallback.hidden = false;
       status.textContent = "แสดงไอคอนสำรอง";
     }
   };
-  img.src = imageUrl;
+
+  if (mode === "svg") {
+    showSVG();
+    updateVisualSwitch("svg");
+    return;
+  }
+
+  const filename = question.image || `${slugify(question.en)}.webp`;
+  const safeFilename = filename.replace(/\\/g, "/").replace(/\.\.\//g, "");
+  img.alt = `ภาพ AI สมจริงแบบเต็มตัวสำหรับคำศัพท์ ${question.en}`;
+  img.onload = () => {
+    svgContainer.classList.remove("visible");
+    fallback.hidden = true;
+    img.classList.add("visible");
+    status.textContent = `ภาพ AI สมจริง · ${question.en}`;
+  };
+  img.onerror = () => {
+    img.classList.remove("visible");
+    showSVG();
+    updateVisualSwitch("svg");
+  };
+  img.src = filename.startsWith("http") ? filename : IMAGE_FOLDER + safeFilename;
+  updateVisualSwitch("photo");
+}
+
+function updateVisualSwitch(mode) {
+  document.querySelectorAll("[data-visual-mode]").forEach(button => {
+    button.classList.toggle("active", button.dataset.visualMode === mode);
+    button.setAttribute("aria-pressed", button.dataset.visualMode === mode ? "true" : "false");
+  });
+}
+
+function setWordImage(question) {
+  renderQuestionVisual(question, visualMode);
 }
 
 function leaveQuizMode() {
@@ -1034,6 +1078,10 @@ function renderQuestion() {
       </div>
       <div class="question-copy">
       <div class="image-status" id="imageStatus">กำลังโหลดภาพที่จับคู่กับคำศัพท์…</div>
+      <div class="visual-switch" aria-label="เลือกรูปแบบภาพ">
+        <button type="button" data-visual-mode="photo">📷 ภาพจริง</button>
+        <button type="button" data-visual-mode="svg">🎨 SVG</button>
+      </div>
       <span class="tag">${escapeHTML(activeCategory.name)}</span>
       <div class="word">${escapeHTML(question.en)}</div>
       <button class="speak" id="speakWord" type="button">🔊 ฟังเสียงภาษาอังกฤษ</button>
@@ -1057,6 +1105,13 @@ function renderQuestion() {
   `;
 
   setWordImage(question);
+  main.querySelectorAll("[data-visual-mode]").forEach(button => {
+    button.addEventListener("click", () => {
+      visualMode = button.dataset.visualMode;
+      localStorage.setItem("word-adventure-visual-mode", visualMode);
+      renderQuestionVisual(question, visualMode);
+    });
+  });
 
   document.getElementById("quitLevel").addEventListener("click", () => {
     renderLevels(activeCategory.id);
