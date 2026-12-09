@@ -1,5 +1,4 @@
 {
-  "id": "./",
   "name": "ผจญภัยเรียนรู้",
   "short_name": "เรียนรู้",
   "description": "เกมฝึกสูตรคูณและคำศัพท์ภาษาอังกฤษสำหรับเด็กอายุ 7–12 ปี",
@@ -15,7 +14,7 @@
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
