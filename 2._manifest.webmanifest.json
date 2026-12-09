@@ -1,0 +1,20 @@
+{
+  "name": "เก่งขึ้นทุกวัน",
+  "short_name": "เก่งทุกวัน",
+  "description": "เว็บแอปฝึกสูตรคูณและคำศัพท์ภาษาอังกฤษสำหรับเด็ก",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f4ff",
+  "theme_color": "#6558d3",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
