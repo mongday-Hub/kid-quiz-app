@@ -421,19 +421,31 @@
 
 
 
-    /* Level transition animation */
-    .level-transition-overlay { position:fixed; inset:0; z-index:10020; display:flex; align-items:center; justify-content:center; pointer-events:none; background:linear-gradient(135deg,#6f56dcdd,#36bfe7e8); animation:levelOverlay 1.05s ease forwards; }
-    .level-transition-card { color:#fff; text-align:center; padding:24px 30px; border:2px solid #ffffff88; border-radius:28px; background:#ffffff22; box-shadow:0 18px 50px #33256c66; backdrop-filter:blur(8px); animation:levelCardPop .85s cubic-bezier(.2,.8,.2,1); }
-    .level-transition-icon { display:block; font-size:54px; animation:levelIconBounce .72s ease; }
-    .level-transition-title { display:block; margin-top:5px; font-size:30px; font-weight:1000; }
-    .level-transition-subtitle { display:block; margin-top:4px; font-size:15px; font-weight:800; opacity:.92; }
-    @keyframes levelOverlay { 0%{opacity:0} 14%,72%{opacity:1} 100%{opacity:0} }
-    @keyframes levelCardPop { 0%{transform:scale(.62) translateY(28px);opacity:0} 45%{transform:scale(1.08) translateY(-4px);opacity:1} 100%{transform:scale(1);opacity:1} }
-    @keyframes levelIconBounce { 0%{transform:scale(.5) rotate(-12deg)} 55%{transform:scale(1.22) rotate(7deg)} 100%{transform:scale(1) rotate(0)} }
-    .screen-level-enter { animation:screenLevelEnter .5s ease both; }
-    @keyframes screenLevelEnter { from{opacity:0;transform:translateX(24px) scale(.985)} to{opacity:1;transform:none} }
-    .exit-toast { position:fixed; left:50%; bottom:26px; z-index:10030; transform:translateX(-50%); padding:11px 17px; color:#fff; background:#29263eea; border-radius:999px; font-size:14px; font-weight:850; box-shadow:0 8px 26px #0004; animation:exitToastIn .2s ease; }
-    @keyframes exitToastIn { from{opacity:0;transform:translate(-50%,10px)} to{opacity:1;transform:translate(-50%,0)} }
+    /* Flash cards: fit inside mobile viewport */
+    body.flash-mode { overflow:hidden; }
+    body.flash-mode header { display:none; }
+    body.flash-mode .app { height:100dvh; min-height:0; padding:6px 10px; }
+    body.flash-mode main { height:100%; min-height:0; }
+    .flash-screen { height:100%; min-height:0; display:grid; grid-template-rows:auto auto auto minmax(0,1fr) auto; gap:5px; overflow:hidden; }
+    .flash-screen .back-row, .flash-screen .flash-toolbar, .flash-screen .note, .flash-screen .progress-track { margin:0; }
+    .flash-screen .flash-wrap { min-height:0; height:100%; margin:0; }
+    .flash-screen .flash-card { min-height:0; height:100%; max-height:none; }
+    .flash-screen .flash-face { padding:8px 10px; overflow:hidden; }
+    .flash-screen .flash-photo { width:min(100%,360px); height:min(34dvh,250px); object-fit:contain; }
+    .flash-screen .flash-word { margin-top:6px; font-size:clamp(27px,7vw,38px); }
+    .flash-screen .flash-thai { font-size:clamp(26px,7vw,36px); }
+    .flash-screen .flash-tip { margin-top:4px; }
+    .flash-screen .flash-controls { margin-top:4px; }
+    .flash-screen .flash-controls button { min-height:48px; }
+    @media (max-height:680px) { .flash-screen .flash-photo { height:min(28dvh,180px); } .flash-screen .flash-word,.flash-screen .flash-thai { font-size:25px; } .flash-screen .note { display:none; } }
+    /* Safe level transition */
+    .level-transition-overlay { position:fixed; inset:0; z-index:10020; display:flex; align-items:center; justify-content:center; pointer-events:none; background:linear-gradient(135deg,#6f56dcdd,#36bfe7e8); animation:levelOverlay 1s ease forwards; }
+    .level-transition-card { color:#fff; text-align:center; padding:22px 28px; border:2px solid #ffffff88; border-radius:28px; background:#ffffff22; box-shadow:0 18px 50px #33256c66; animation:levelCardPop .8s cubic-bezier(.2,.8,.2,1); }
+    .level-transition-icon { display:block; font-size:52px; }
+    .level-transition-title { display:block; font-size:30px; font-weight:1000; }
+    @keyframes levelOverlay { 0%{opacity:0} 15%,72%{opacity:1} 100%{opacity:0} }
+    @keyframes levelCardPop { 0%{transform:scale(.65);opacity:0} 50%{transform:scale(1.08);opacity:1} 100%{transform:scale(1)} }
+    .exit-toast { position:fixed; left:50%; bottom:24px; z-index:10030; transform:translateX(-50%); padding:11px 16px; color:#fff; background:#29263eee; border-radius:999px; font-size:14px; font-weight:850; white-space:nowrap; }
 
     /* Correct-answer celebration */
     .quiz-screen .question-card.correct-celebration { animation:cardCelebrate .72s cubic-bezier(.2,.8,.2,1); }
@@ -484,77 +496,43 @@ let activeCategory = null;
 let activeLevel = 0;
 
 let appView = "home";
-let suppressHistoryPush = false;
 let lastBackPress = 0;
-let exitToastTimer = null;
-
-function showExitToast() {
-  document.querySelector(".exit-toast")?.remove();
-  const toast = document.createElement("div");
-  toast.className = "exit-toast";
-  toast.textContent = "กด Back อีกครั้งเพื่อออกจากแอป";
-  toast.setAttribute("role", "status");
-  document.body.appendChild(toast);
-  clearTimeout(exitToastTimer);
-  exitToastTimer = setTimeout(() => toast.remove(), 2000);
-}
-
-function showLevelTransition(levelIndex, callback) {
-  document.querySelector(".level-transition-overlay")?.remove();
-  const overlay = document.createElement("div");
-  overlay.className = "level-transition-overlay";
-  overlay.setAttribute("aria-hidden", "true");
-  overlay.innerHTML = `<div class="level-transition-card"><span class="level-transition-icon">🚀</span><strong class="level-transition-title">ด่าน ${levelIndex + 1}</strong><span class="level-transition-subtitle">เตรียมพร้อมสำหรับคำศัพท์ชุดใหม่</span></div>`;
-  document.body.appendChild(overlay);
-  setTimeout(() => { overlay.remove(); callback(); }, 900);
-}
-
-function animateLevelChange(levelIndex) {
-  showLevelTransition(levelIndex, () => {
-    startLevel(levelIndex, false);
-    main.querySelector(".quiz-screen")?.classList.add("screen-level-enter");
-  });
-}
+let internalBack = false;
 
 function setAppView(view, push = true) {
   appView = view;
-  if (push && !suppressHistoryPush) {
-    history.pushState({ wordAdventure: true, view }, "", location.href);
-  }
+  if (push && !internalBack) history.pushState({ wordAdventure:true, view }, "", location.href);
 }
-
+function showExitToast() {
+  document.querySelector(".exit-toast")?.remove();
+  const toast=document.createElement("div");
+  toast.className="exit-toast";
+  toast.textContent="กด Back อีกครั้งเพื่อออกจากแอป";
+  document.body.appendChild(toast);
+  setTimeout(()=>toast.remove(),2000);
+}
 function handleAppBack() {
-  if (appView === "quiz" && activeCategory) {
-    renderLevels(activeCategory.id);
-    setAppView("levels", false);
-    lastBackPress = 0;
-    return true;
-  }
-  if (appView === "levels") {
-    renderHome();
-    setAppView("home", false);
-    lastBackPress = 0;
-    return true;
-  }
-  const now = Date.now();
-  if (now - lastBackPress <= 2000) {
-    return false;
-  }
-  lastBackPress = now;
-  showExitToast();
-  return true;
+  internalBack=true;
+  if (appView === "quiz" && activeCategory) { renderLevels(activeCategory.id); appView="levels"; lastBackPress=0; internalBack=false; return true; }
+  if (appView === "flashCard") { document.body.classList.remove("flash-mode"); renderFlashCategories(); appView="flashCategories"; lastBackPress=0; internalBack=false; return true; }
+  if (appView === "levels" || appView === "flashCategories") { renderHome(); appView="home"; lastBackPress=0; internalBack=false; return true; }
+  internalBack=false;
+  const now=Date.now();
+  if (now-lastBackPress>2000) { lastBackPress=now; showExitToast(); return true; }
+  return false;
 }
-
 window.addEventListener("popstate", () => {
-  suppressHistoryPush = true;
-  const handled = handleAppBack();
-  suppressHistoryPush = false;
-  if (handled) {
-    history.pushState({ wordAdventure: true, view: appView }, "", location.href);
-  } else {
-    history.back();
-  }
+  const keepOpen=handleAppBack();
+  if (keepOpen) history.pushState({wordAdventure:true,view:appView},"",location.href);
 });
+function showLevelTransition(levelIndex, callback) {
+  const overlay=document.createElement("div");
+  overlay.className="level-transition-overlay";
+  overlay.innerHTML=`<div class="level-transition-card"><span class="level-transition-icon">🚀</span><strong class="level-transition-title">ด่าน ${levelIndex+1}</strong></div>`;
+  document.body.appendChild(overlay);
+  setTimeout(()=>{ overlay.remove(); callback(); },850);
+}
+function animateLevelChange(levelIndex) { showLevelTransition(levelIndex,()=>startLevel(levelIndex)); }
 
 function loadProgress() {
   try {
@@ -936,6 +914,7 @@ function leaveQuizMode() {
 
 function renderHome() {
   leaveQuizMode();
+  document.body.classList.remove("flash-mode");
   const totalWords = VOCAB_CATEGORIES.reduce((sum, category) => sum + category.entries.length, 0);
   const totalLevels = VOCAB_CATEGORIES.reduce((sum, category) => sum + Math.ceil(category.entries.length / 10), 0);
 
@@ -1018,6 +997,8 @@ let flashCategory = null;
 
 function renderFlashCategories() {
   leaveQuizMode();
+  document.body.classList.remove("flash-mode");
+  setAppView("flashCategories");
   main.innerHTML = `
     <div class="back-row"><button class="back" id="flashHome" aria-label="กลับ">‹</button><h2>🃏 Flash Cards</h2></div>
     <p class="note">เลือกหมวดแล้วแตะการ์ดเพื่อดูคำแปล ระบบจะบันทึกคำที่เปิดดูหรือฟังเสียงไว้ในเครื่องนี้โดยอัตโนมัติ</p>
@@ -1052,6 +1033,7 @@ function renderFlashCard() {
   const entry = flashDeck[flashIndex];
   const image = `${IMAGE_FOLDER}${entry.image}`;
   main.innerHTML = `
+    <section class="flash-screen">
     <div class="back-row"><button class="back" id="flashBack" aria-label="กลับ">‹</button><h2>${flashCategory.icon} ${escapeHTML(flashCategory.name)}</h2></div>
     <div class="flash-toolbar">
       <span><span class="pill">ใบที่ ${flashIndex + 1} / ${flashDeck.length}</span><span class="practiced-badge" id="practiceBadge">○ ยังไม่ได้ฝึก</span></span>
@@ -1078,7 +1060,8 @@ function renderFlashCard() {
       <button class="flash-nav" id="prevFlash" type="button" aria-label="คำก่อนหน้า">‹</button>
       <button class="flash-action" id="speakFlash" type="button">🔊 ฟังเสียงภาษาอังกฤษ</button>
       <button class="flash-nav" id="nextFlash" type="button" aria-label="คำถัดไป">›</button>
-    </div>`;
+    </div>
+    </section>`;
 
   const card = document.getElementById("flashCard");
   card.addEventListener("click", () => {
@@ -1098,6 +1081,7 @@ function renderFlashCard() {
 
 function renderLevels(categoryId) {
   leaveQuizMode();
+  document.body.classList.remove("flash-mode");
   setAppView("levels");
   activeCategory = VOCAB_CATEGORIES.find(category => category.id === categoryId);
   if (!activeCategory) return;
@@ -1132,9 +1116,9 @@ function renderLevels(categoryId) {
   });
 }
 
-function startLevel(levelIndex, trackHistory = true) {
+function startLevel(levelIndex) {
   activeLevel = levelIndex;
-  setAppView("quiz", trackHistory);
+  setAppView("quiz");
   combo = 0;
   const questions = activeCategory.entries.slice(levelIndex * 10, levelIndex * 10 + 10);
 
@@ -1425,7 +1409,7 @@ if (typeof VOCAB_CATEGORIES === "undefined" || !Array.isArray(VOCAB_CATEGORIES))
       และมีตัวแปร <code>VOCAB_CATEGORIES</code></p>
     </section>`;
 } else {
-  history.replaceState({ wordAdventure: true, view: "home-root" }, "", location.href);
+  history.replaceState({ wordAdventure: true, view: "root" }, "", location.href);
   history.pushState({ wordAdventure: true, view: "home" }, "", location.href);
   appView = "home";
   renderHome();
