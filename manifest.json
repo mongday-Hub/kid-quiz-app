@@ -1,6 +1,6 @@
 {
-  "name": "kid-quiz",
-  "short_name": "kid-quiz",
+  "name": "Kid quiz",
+  "short_name": "Kid quiz",
   "description": "เว็บแอปฝึกสูตรคูณและคำศัพท์ภาษาอังกฤษสำหรับเด็ก",
   "lang": "th",
   "start_url": "./",
