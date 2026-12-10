@@ -548,7 +548,7 @@
       *, *::before, *::after { animation: none !important; }
     }
 
-    /* CSS สำหรับฟีเจอร์ที่อัปเกรดเพิ่มเติม */
+    /* CSS สำหรับฟีเจอร์ที่อัปเกกวดเพิ่มเติม */
     .badge-display {
       display: inline-flex;
       align-items: center;
@@ -798,32 +798,9 @@ let isDailyChallenge = false;
 let currentDictFilter = "all";
 let dictSearchQuery = "";
 
-// สถานะหน้าจอปัจจุบันสำหรับควบคุมการกดปุ่ม Back ทีละ Step
+// แทร็กหน้าจอปัจจุบันและประวัติการย้อนกลับ
 let currentScreen = "home";
 let lastHomeBackPress = 0;
-let isHandlingPopState = false;
-
-function setScreen(screenName) {
-  const prevScreen = currentScreen;
-  currentScreen = screenName;
-  if (screenName !== "home") {
-    lastHomeBackPress = 0;
-  }
-  // เมื่อเปลี่ยนหน้าไปข้างหน้าจากการกดของผู้ใช้ ให้แน่ใจว่ามี history guard รองรับการกด Back เสมอ
-  if (!isHandlingPopState && prevScreen !== screenName) {
-    ensureHistoryGuard();
-  }
-}
-
-function ensureHistoryGuard() {
-  try {
-    if (!history.state || !history.state.waGuard) {
-      history.pushState({ waGuard: true, screen: currentScreen }, "");
-    }
-  } catch (e) {
-    console.warn("History guard unavailable", e);
-  }
-}
 
 function loadProgress() {
   try {
@@ -865,7 +842,6 @@ function escapeHTML(value) {
   }[char]));
 }
 
-// แทร็กและกู้คืนระดับความสับสน
 function shuffle(items) {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
@@ -927,7 +903,6 @@ function playFlipSound() {
   const ctx = getAudioContext();
   if (!ctx) return;
   const now = ctx.currentTime;
-  // เสียงกระดาษพลิก (เสียงต่ำสั้นสลับสองจังหวะคล้าย Double click)
   playNote(380, now, 0.04, 0.04, "triangle");
   playNote(220, now + 0.04, 0.06, 0.03, "sine");
 }
@@ -1249,10 +1224,32 @@ function leaveQuizMode() {
   document.body.classList.remove("quiz-mode");
 }
 
-function renderHome() {
+// -------------------------------------------------------------
+// ระบบนำทาง SPA Routing ด้วย HTML5 History API (Flawless Navigation)
+// -------------------------------------------------------------
+function navigateTo(screen, data = {}, replace = false) {
+  currentScreen = screen;
+  const state = { screen, ...data };
+  try {
+    if (replace) {
+      history.replaceState(state, "");
+    } else {
+      history.pushState(state, "");
+    }
+  } catch (e) {
+    console.warn("History navigation failed", e);
+  }
+}
+
+function renderHome(pushHistory = true) {
   leaveQuizMode();
   document.body.classList.remove("flash-fit");
-  setScreen("home");
+  if (pushHistory) {
+    navigateTo("home");
+  } else {
+    currentScreen = "home";
+  }
+
   const totalWords = VOCAB_CATEGORIES.reduce((sum, category) => sum + category.entries.length, 0);
   const totalLevels = VOCAB_CATEGORIES.reduce((sum, category) => sum + Math.ceil(category.entries.length / 10), 0);
 
@@ -1306,13 +1303,13 @@ function renderHome() {
     <p class="note">แตะคำศัพท์เพื่อฟังเสียงอังกฤษ แตะตัวเลือกเพื่อฟังคำแปลไทย แล้วแตะตัวเลือกเดิมอีกครั้งเพื่อตอบ</p>
   `;
 
-  document.getElementById("flashMode").addEventListener("click", renderFlashCategories);
+  document.getElementById("flashMode").addEventListener("click", () => renderFlashCategories(true));
   document.getElementById("quizMode").addEventListener("click", () => main.querySelector(".section-title")?.scrollIntoView({ behavior: "smooth" }));
   document.getElementById("dailyChallengeBtn").addEventListener("click", startDailyChallenge);
-  document.getElementById("dictionaryBtn").addEventListener("click", renderDictionary);
+  document.getElementById("dictionaryBtn").addEventListener("click", () => renderDictionary(true));
 
   main.querySelectorAll("[data-category]").forEach(button => {
-    button.addEventListener("click", () => renderLevels(button.dataset.category));
+    button.addEventListener("click", () => renderLevels(button.dataset.category, true));
   });
 }
 
@@ -1321,7 +1318,6 @@ function renderHome() {
 // -------------------------------------------------------------
 function startDailyChallenge() {
   isDailyChallenge = true;
-  // ดึงคำศัพท์ทั้งหมดจากทุกหมวด
   let allEntries = [];
   VOCAB_CATEGORIES.forEach(cat => {
     cat.entries.forEach(word => {
@@ -1335,7 +1331,6 @@ function startDailyChallenge() {
     });
   });
 
-  // สุ่มมา 10 คำ
   if (allEntries.length === 0) return;
   const selectedWords = shuffle(allEntries).slice(0, 10);
 
@@ -1347,20 +1342,27 @@ function startDailyChallenge() {
     entries: selectedWords
   };
 
-  activeLevel = -1; // -1 บ่งบอกถึงโหมด Challenge
+  activeLevel = -1; 
   combo = 0;
   quiz = { questions: selectedWords, index: 0, locked: false };
-  renderQuestion();
+  
+  // ตั้งค่า History State สำหรับควิซประจำวัน
+  navigateTo("quiz", { isDailyChallenge: true, categoryId: "daily-challenge" });
+  renderQuestion(false);
 }
 
 
 // -------------------------------------------------------------
 // คลังสะสมคำศัพท์ (Vocabulary Dictionary Gallery)
 // -------------------------------------------------------------
-function renderDictionary() {
+function renderDictionary(pushHistory = true) {
   leaveQuizMode();
   document.body.classList.remove("flash-fit");
-  setScreen("dict");
+  if (pushHistory) {
+    navigateTo("dict");
+  } else {
+    currentScreen = "dict";
+  }
 
   // รวบรวมคำศัพท์ทั้งหมด
   let allWords = [];
@@ -1377,7 +1379,6 @@ function renderDictionary() {
 
   // ทำการกรองและค้นหาคำศัพท์
   let filtered = allWords.filter(word => {
-    // กรองตามโหมดความจำ/การเรียนรู้
     if (currentDictFilter === "cleared") {
       return progress.unlocked?.[`${word.catId}:${word.en}`];
     } else if (currentDictFilter === "practiced") {
@@ -1442,14 +1443,13 @@ function renderDictionary() {
   document.getElementById("dictHome").addEventListener("click", () => {
     dictSearchQuery = "";
     currentDictFilter = "all";
-    renderHome();
+    history.back();
   });
 
   const searchInput = document.getElementById("dictSearchInput");
   searchInput.addEventListener("input", (e) => {
     dictSearchQuery = e.target.value;
-    renderDictionary();
-    // โฟกัสกลับไปที่ท้ายสุดของข้อความค้นหา
+    renderDictionary(false);
     const input = document.getElementById("dictSearchInput");
     input.focus();
     input.setSelectionRange(input.value.length, input.value.length);
@@ -1458,16 +1458,14 @@ function renderDictionary() {
   main.querySelectorAll("[data-filter]").forEach(btn => {
     btn.addEventListener("click", (e) => {
       currentDictFilter = e.target.dataset.filter;
-      renderDictionary();
+      renderDictionary(false);
     });
   });
 
   main.querySelectorAll(".dict-card").forEach(card => {
     card.addEventListener("click", () => {
       const en = card.dataset.en;
-      const th = card.dataset.th;
       speakEnglish(en);
-      // ไฮไลต์การกดชั่วคราว
       card.classList.add("active");
       setTimeout(() => card.classList.remove("active"), 300);
     });
@@ -1518,10 +1516,14 @@ let flashDeck = [];
 let flashIndex = 0;
 let flashCategory = null;
 
-function renderFlashCategories() {
+function renderFlashCategories(pushHistory = true) {
   leaveQuizMode();
   document.body.classList.remove("flash-fit");
-  setScreen("flash-categories");
+  if (pushHistory) {
+    navigateTo("flash-categories");
+  } else {
+    currentScreen = "flash-categories";
+  }
   const totalWords = typeof TOTAL_WORDS === "number" && TOTAL_WORDS > 0
     ? TOTAL_WORDS
     : VOCAB_CATEGORIES.reduce((sum, category) => sum + category.entries.length, 0);
@@ -1541,7 +1543,7 @@ function renderFlashCategories() {
           <span class="cat-right">เริ่ม ›</span>
         </button>`).join("")}
     </div>`;
-  document.getElementById("flashHome").addEventListener("click", () => navigateBackStep());
+  document.getElementById("flashHome").addEventListener("click", () => history.back());
   main.querySelectorAll("[data-flash-category]").forEach(button => {
     button.addEventListener("click", () => startFlashCards(button.dataset.flashCategory));
   });
@@ -1552,27 +1554,20 @@ function startFlashCards(categoryId, shuffleDeck = false) {
   if (!flashCategory) return;
   flashDeck = shuffleDeck ? shuffle(flashCategory.entries) : [...flashCategory.entries];
   flashIndex = 0;
-  renderFlashCard();
+  
+  // นำทางและบันทึกประวัติการเปลี่ยนการ์ดใบแรก
+  navigateTo("flash-card", { categoryId: flashCategory.id, flashIndex: 0 });
+  renderFlashCard(false);
 }
 
-function goNextFlashCard() {
-  if (!flashDeck.length) return;
-  flashIndex = (flashIndex + 1) % flashDeck.length;
-  playSwipeSound();
-  renderFlashCard();
-}
-
-function goPrevFlashCard() {
-  if (!flashDeck.length) return;
-  flashIndex = (flashIndex - 1 + flashDeck.length) % flashDeck.length;
-  playSwipeSound();
-  renderFlashCard();
-}
-
-function renderFlashCard() {
+function renderFlashCard(pushHistory = true) {
   leaveQuizMode();
   document.body.classList.add("flash-fit");
-  setScreen("flash-card");
+  if (pushHistory) {
+    navigateTo("flash-card", { categoryId: flashCategory.id, flashIndex });
+  } else {
+    currentScreen = "flash-card";
+  }
   window.scrollTo(0, 0);
 
   const entry = flashDeck[flashIndex];
@@ -1667,12 +1662,27 @@ function renderFlashCard() {
       // ปัดจากขวาไปซ้าย -> คำถัดไป (Next)
       didSwipe = true;
       card.classList.add("swipe-left");
-      window.setTimeout(() => goNextFlashCard(), 150);
+      window.setTimeout(() => {
+        // อัปเดตข้อมูลบนหน้าเดิมโดยตรง (ไม่ผลัก entry ประวัติใหม่สะสมจนปุ่ม Back เสีย)
+        flashIndex = (flashIndex + 1) % flashDeck.length;
+        playSwipeSound();
+        try {
+          history.replaceState({ screen: "flash-card", categoryId: flashCategory.id, flashIndex }, "");
+        } catch(e){}
+        renderFlashCard(false);
+      }, 150);
     } else if (deltaX >= SWIPE_THRESHOLD) {
       // ปัดจากซ้ายไปขวา -> คำก่อนหน้า (Prev)
       didSwipe = true;
       card.classList.add("swipe-right");
-      window.setTimeout(() => goPrevFlashCard(), 150);
+      window.setTimeout(() => {
+        flashIndex = (flashIndex - 1 + flashDeck.length) % flashDeck.length;
+        playSwipeSound();
+        try {
+          history.replaceState({ screen: "flash-card", categoryId: flashCategory.id, flashIndex }, "");
+        } catch(e){}
+        renderFlashCard(false);
+      }, 150);
     }
     deltaX = 0;
   }
@@ -1722,14 +1732,30 @@ function renderFlashCard() {
     speakEnglish(entry.en);
     markFlashPracticed(entry);
   });
-  document.getElementById("flashBack").addEventListener("click", () => navigateBackStep());
-  document.getElementById("shuffleFlash").addEventListener("click", () => startFlashCards(flashCategory.id, true));
-  document.getElementById("prevFlash").addEventListener("click", goPrevFlashCard);
-  document.getElementById("nextFlash").addEventListener("click", goNextFlashCard);
+  document.getElementById("flashBack").addEventListener("click", () => history.back());
+  document.getElementById("shuffleFlash").addEventListener("click", () => {
+    startFlashCards(flashCategory.id, true);
+  });
+  document.getElementById("prevFlash").addEventListener("click", () => {
+    flashIndex = (flashIndex - 1 + flashDeck.length) % flashDeck.length;
+    playSwipeSound();
+    try {
+      history.replaceState({ screen: "flash-card", categoryId: flashCategory.id, flashIndex }, "");
+    } catch(e){}
+    renderFlashCard(false);
+  });
+  document.getElementById("nextFlash").addEventListener("click", () => {
+    flashIndex = (flashIndex + 1) % flashDeck.length;
+    playSwipeSound();
+    try {
+      history.replaceState({ screen: "flash-card", categoryId: flashCategory.id, flashIndex }, "");
+    } catch(e){}
+    renderFlashCard(false);
+  });
   updateFlashPracticeUI();
 }
 
-function renderLevels(categoryId) {
+function renderLevels(categoryId, pushHistory = true) {
   leaveQuizMode();
   document.body.classList.remove("flash-fit");
   activeCategory = VOCAB_CATEGORIES.find(category => category.id === categoryId);
@@ -1737,7 +1763,11 @@ function renderLevels(categoryId) {
     renderHome();
     return;
   }
-  setScreen("levels");
+  if (pushHistory) {
+    navigateTo("levels", { categoryId });
+  } else {
+    currentScreen = "levels";
+  }
 
   const cleared = clearedLevels(categoryId);
   const count = Math.ceil(activeCategory.entries.length / 10);
@@ -1764,7 +1794,7 @@ function renderLevels(categoryId) {
     </div>
   `;
 
-  document.getElementById("goHome").addEventListener("click", () => navigateBackStep());
+  document.getElementById("goHome").addEventListener("click", () => history.back());
   const levelList = main.querySelector(".level-list");
   levelList?.addEventListener("click", event => {
     const button = event.target.closest("[data-level]");
@@ -1783,7 +1813,7 @@ function startLevel(levelIndex) {
   }
   const totalLevels = Math.ceil(activeCategory.entries.length / 10);
   if (!Number.isInteger(levelIndex) || levelIndex < 0 || levelIndex >= totalLevels) {
-    renderLevels(activeCategory.id);
+    renderLevels(activeCategory.id, false);
     return;
   }
   activeLevel = levelIndex;
@@ -1791,12 +1821,13 @@ function startLevel(levelIndex) {
   const questions = activeCategory.entries.slice(levelIndex * 10, levelIndex * 10 + 10).filter(entry => entry && entry.en && entry.th);
 
   if (questions.length === 0) {
-    renderLevels(activeCategory.id);
+    renderLevels(activeCategory.id, false);
     return;
   }
 
   quiz = { questions, index: 0, locked: false };
-  renderQuestion();
+  navigateTo("quiz", { categoryId: activeCategory.id, levelIndex });
+  renderQuestion(false);
 }
 
 function getChoices(question) {
@@ -1811,10 +1842,14 @@ function getChoices(question) {
   return shuffle([question.th, ...shuffle([...new Set(alternatives)]).slice(0, 3)]);
 }
 
-function renderQuestion() {
+function renderQuestion(pushHistory = true) {
   document.body.classList.remove("flash-fit");
   document.body.classList.add("quiz-mode");
-  setScreen("quiz");
+  if (pushHistory) {
+    navigateTo("quiz", { categoryId: activeCategory.id, levelIndex: activeLevel, isDailyChallenge });
+  } else {
+    currentScreen = "quiz";
+  }
   window.scrollTo(0, 0);
   const question = quiz.questions[quiz.index];
   const choices = getChoices(question);
@@ -1889,7 +1924,7 @@ function renderQuestion() {
   });
 
   document.getElementById("quitLevel").addEventListener("click", () => {
-    navigateBackStep();
+    history.back();
   });
 
   document.getElementById("speakWord").addEventListener("click", () => {
@@ -1908,7 +1943,6 @@ function renderQuestion() {
 function handleAnswerTap(button, question, choices) {
   if (quiz.locked) return;
 
-  // แตะครั้งแรก: อ่านคำแปลของตัวเลือกนั้น
   if (button.dataset.heard !== "true") {
     button.dataset.heard = "true";
     const selectedTranslation = choices[Number(button.dataset.answer)];
@@ -1923,7 +1957,6 @@ function handleAnswerTap(button, question, choices) {
     return;
   }
 
-  // แตะตัวเลือกเดิมครั้งที่สอง: ตรวจคำตอบ
   chooseAnswer(button, question, choices);
 }
 
@@ -1952,7 +1985,6 @@ function chooseAnswer(button, question, choices) {
     progress.xp += xpGained;
     progress.bestCombo = Math.max(progress.bestCombo, combo);
     
-    // ปลดล็อกคำศัพท์ในคลังสะสม
     const catId = question.categoryId || activeCategory.id;
     progress.unlocked[`${catId}:${question.en}`] = true;
     saveProgress();
@@ -1996,22 +2028,29 @@ function advanceQuestion() {
   if (quiz.index < quiz.questions.length - 1) {
     quiz.index++;
     quiz.locked = false;
-    renderQuestion();
+    renderQuestion(false);
   } else {
-    finishLevel();
+    finishLevel(true);
   }
 }
 
-function finishLevel() {
+function finishLevel(pushHistory = true) {
   leaveQuizMode();
   document.body.classList.remove("flash-fit");
-  setScreen("finish");
+  
+  if (pushHistory) {
+    // ใช้วิธี replaceState แทน push เพื่อไม่ให้ผู้ใช้กดย้อนกลับแล้วเข้ามาเจอหน้าเล่นซ้ำอีกรอบ
+    // พอย้อนกลับจากหน้า Finish จะได้กลับไปที่หน้าเลือกด่าน (levels) ได้อย่างสมบูรณ์แบบ
+    navigateTo("finish", { categoryId: activeCategory.id, levelIndex: activeLevel, isDailyChallenge }, true);
+  } else {
+    currentScreen = "finish";
+  }
 
   let xpReward = 100;
   let summaryText = "";
 
   if (isDailyChallenge) {
-    xpReward = 200; // ให้โบนัส XP สองเท่าในโหมด Daily Challenge
+    xpReward = 200; 
     progress.xp += xpReward;
     saveProgress();
     summaryText = `ควิซสุ่มประจำวันสำเร็จ! รับโบนัสคูณสอง <b>+${xpReward} XP</b>`;
@@ -2047,45 +2086,24 @@ function finishLevel() {
   document.getElementById("nextLevel").addEventListener("click", () => {
     if (isDailyChallenge) {
       isDailyChallenge = false;
-      renderHome();
+      renderHome(true);
     } else if (hasNext) {
       startLevel(activeLevel + 1);
     } else {
-      renderHome();
+      renderHome(true);
     }
   });
 
   if (!isDailyChallenge) {
     document.getElementById("levelMenu").addEventListener("click", () => {
-      renderLevels(activeCategory.id);
+      renderLevels(activeCategory.id, true);
     });
   }
 }
 
-// ฟังก์ชันย้อนกลับทีละ 1 Step ตามลำดับหน้าจอ
-function navigateBackStep() {
-  if (currentScreen === "quiz" || currentScreen === "finish") {
-    if (isDailyChallenge) {
-      isDailyChallenge = false;
-      renderHome();
-    } else if (activeCategory) {
-      renderLevels(activeCategory.id);
-    } else {
-      renderHome();
-    }
-    return true;
-  }
-  if (currentScreen === "flash-card") {
-    renderFlashCategories();
-    return true;
-  }
-  if (currentScreen === "levels" || currentScreen === "flash-categories" || currentScreen === "dict") {
-    renderHome();
-    return true;
-  }
-  return false;
-}
-
+// -------------------------------------------------------------
+// ระบบจัดการปุ่ม Back ของเครื่องและเบราว์เซอร์อย่างแม่นยำ
+// -------------------------------------------------------------
 function showExitPrompt() {
   document.getElementById("exitBackPrompt")?.remove();
   const toast = document.createElement("div");
@@ -2096,42 +2114,82 @@ function showExitPrompt() {
   window.setTimeout(() => toast.remove(), 1900);
 }
 
-// จัดการ Hardware / Browser Back Button
+// ตั้งค่า Root Guard และหน้าแรกเมื่อโหลดเว็บ
 try {
-  history.replaceState({ waRoot: true }, "");
-  history.pushState({ waGuard: true, screen: "home" }, "");
+  history.replaceState({ screen: "exit-guard" }, "");
+  history.pushState({ screen: "home" }, "");
 } catch (e) {
-  console.warn("History guard unavailable", e);
+  console.warn("History setup failed", e);
 }
 
-window.addEventListener("popstate", () => {
-  isHandlingPopState = true;
-  try {
-    // หากไม่ได้อยู่ที่หน้า Home ให้ย้อนกลับทีละ 1 Step เสมอ
-    if (currentScreen !== "home") {
-      navigateBackStep();
-      try {
-        history.pushState({ waGuard: true, screen: currentScreen }, "");
-      } catch (e) {}
-      return;
-    }
+window.addEventListener("popstate", (event) => {
+  const state = event.state;
+  if (!state) {
+    renderHome(false);
+    return;
+  }
 
-    // หากอยู่ที่หน้า Home ต้องกด Back 2 ครั้งภายใน 2 วินาทีจึงจะออกจากแอป
+  // จัดการกรณีเมื่อกดย้อนกลับจากหน้าหลัก (Home) ➔ เข้า Exit-guard
+  if (state.screen === "exit-guard") {
     const now = Date.now();
     if (now - lastHomeBackPress > 2000) {
       lastHomeBackPress = now;
       showExitPrompt();
+      // ยัดหน้า Home กลับเข้ามาในคิวเพื่อไม่ให้ออกจากเว็บทันที
       try {
-        history.pushState({ waGuard: true, screen: "home" }, "");
+        history.pushState({ screen: "home" }, "");
       } catch (e) {}
+      renderHome(false);
     } else {
-      // กดครั้งที่ 2 ภายในเวลาที่กำหนด -> ยอมให้ออกจากแอป
+      // ได้กดย้อนกลับครั้งที่สองแล้ว ยอมให้ออกจากเว็บ/ปิดเบราว์เซอร์ไปจริงๆ
       try {
         history.back();
       } catch (e) {}
     }
-  } finally {
-    isHandlingPopState = false;
+    return;
+  }
+
+  // นำทางเรนเดอร์ตามข้อมูลประวัติของ State
+  currentScreen = state.screen;
+  switch (state.screen) {
+    case "home":
+      renderHome(false);
+      break;
+    case "levels":
+      activeCategory = VOCAB_CATEGORIES.find(c => c.id === state.categoryId);
+      renderLevels(state.categoryId, false);
+      break;
+    case "quiz":
+      activeCategory = VOCAB_CATEGORIES.find(c => c.id === state.categoryId);
+      activeLevel = state.levelIndex;
+      isDailyChallenge = state.isDailyChallenge || false;
+      // เริ่มด่านใหม่โดยไม่ต้อง push ประวัติซ้ำ
+      if (isDailyChallenge) {
+        startDailyChallenge();
+      } else {
+        startLevel(state.levelIndex);
+      }
+      break;
+    case "finish":
+      activeCategory = VOCAB_CATEGORIES.find(c => c.id === state.categoryId);
+      activeLevel = state.levelIndex;
+      isDailyChallenge = state.isDailyChallenge || false;
+      finishLevel(false);
+      break;
+    case "flash-categories":
+      renderFlashCategories(false);
+      break;
+    case "flash-card":
+      flashCategory = VOCAB_CATEGORIES.find(c => c.id === state.categoryId);
+      flashIndex = state.flashIndex;
+      flashDeck = [...flashCategory.entries];
+      renderFlashCard(false);
+      break;
+    case "dict":
+      renderDictionary(false);
+      break;
+    default:
+      renderHome(false);
   }
 });
 
@@ -2152,7 +2210,7 @@ if (typeof VOCAB_CATEGORIES === "undefined" || !Array.isArray(VOCAB_CATEGORIES))
       และมีตัวแปร <code>VOCAB_CATEGORIES</code></p>
     </section>`;
 } else {
-  renderHome();
+  renderHome(false);
 }
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
