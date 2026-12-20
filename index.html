@@ -21,6 +21,10 @@
 
     * { box-sizing: border-box; }
 
+    html, body, button, input, .app {
+      touch-action: manipulation;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -702,6 +706,158 @@
       color: var(--muted);
       font-weight: 700;
     }
+
+    /* Tablet Layout: รูปและตัวหนังสือใหญ่ขึ้น ลดช่องว่างต่างๆ ลง */
+    @media (min-width: 768px) {
+      .app {
+        width: min(100%, 960px);
+        padding-bottom: 14px;
+      }
+      header {
+        padding: 14px 20px;
+        border-radius: 0 0 24px 24px;
+      }
+      .hero { margin-top: 10px; }
+      .hero h1 { font-size: 32px; }
+      .hero p { font-size: 17px; }
+      .mascot { width: 80px; height: 80px; font-size: 46px; }
+      main { padding: 12px 14px; }
+
+      .stats { gap: 8px; margin-bottom: 12px; }
+      .stat, .card { padding: 12px 14px; border-radius: 18px; }
+      .stat-label { font-size: 15px; }
+      .stat-value { font-size: 28px; }
+      .badge-display { font-size: 15px; padding: 5px 12px; }
+      .section-title { margin: 12px 2px 8px; font-size: 22px; }
+
+      .extra-modes-grid, .mode-grid { gap: 8px; margin-bottom: 12px; }
+      .extra-btn { padding: 12px; font-size: 17px; }
+      .mode-card { padding: 14px; font-size: 19px; }
+      .mode-icon { font-size: 38px; margin-bottom: 3px; }
+      .mode-sub { font-size: 14px; }
+
+      .category-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .category { padding: 12px; gap: 12px; }
+      .cat-icon { width: 68px; height: 68px; font-size: 38px; }
+      .cat-name { font-size: 19px; }
+      .cat-info, .cat-right { font-size: 14px; }
+
+      .back-row { gap: 10px; margin: 0 0 10px; }
+      .back-row h2 { font-size: 24px; }
+      .back { width: 46px; height: 46px; font-size: 26px; }
+
+      .level-list { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .level { min-height: 112px; padding: 12px 8px; }
+      .level-icon { font-size: 36px; }
+      .level-name { font-size: 18px; }
+      .level-status { font-size: 13px; }
+
+      /* Quiz Mode on Tablet */
+      body.quiz-mode main { padding: 8px 14px max(8px, env(safe-area-inset-bottom)); }
+      .quiz-screen { gap: 6px; }
+      .quiz-screen .back-row { min-height: 44px; }
+      .quiz-screen .back { width: 44px; height: 44px; font-size: 24px; }
+      .quiz-screen .back-row h2 { font-size: 22px; }
+      .quiz-screen .quiz-meta { font-size: 16px; margin: 0 2px 4px; }
+      .quiz-screen .question-card {
+        padding: 12px 16px;
+        gap: 14px;
+        grid-template-columns: minmax(260px, 48%) minmax(0, 1fr);
+      }
+      .quiz-screen .art-stage { max-height: 360px; }
+      .quiz-screen .art-frame { max-width: 400px; max-height: 330px; border-radius: 24px; padding: 6px; }
+      .quiz-screen .image-fallback { font-size: 110px; }
+      .quiz-screen .tag { font-size: 14px; padding: 4px 12px; }
+      .quiz-screen .word { font-size: clamp(36px, 5vw, 48px); margin: 8px 0 4px; }
+      .quiz-screen .speak { font-size: 17px; padding: 10px 18px; margin-top: 6px; }
+      .quiz-screen .hint { font-size: 14px; margin-top: 6px; }
+      .quiz-screen .answers { gap: 8px; }
+      .quiz-screen .answer { min-height: 66px; font-size: 20px; padding: 10px; border-radius: 16px; }
+      .quiz-screen .feedback { font-size: 17px; min-height: 24px; }
+      .quiz-screen #continueBtn { font-size: 18px; padding: 12px; min-height: 48px; }
+
+      /* Flashcard Mode on Tablet */
+      body.flash-fit main { padding: 8px 14px max(8px, env(safe-area-inset-bottom)); }
+      body.flash-fit .back-row { min-height: 44px; }
+      body.flash-fit .back { width: 44px; height: 44px; font-size: 24px; }
+      body.flash-fit .back-row h2 { font-size: 22px; }
+      .flash-screen { gap: 6px; }
+      .flash-face { padding: 14px 18px; gap: 6px; }
+      .flash-media { padding: 10px; }
+      .flash-fallback-icon { font-size: clamp(96px, 22vh, 160px); }
+      .flash-word { font-size: clamp(34px, 5.5vh, 48px); }
+      .flash-thai { font-size: clamp(34px, 5.5vh, 48px); }
+      .flash-tip { font-size: 14px; }
+      .flash-head-meta { font-size: 14px; }
+      .flash-controls { grid-template-columns: 64px 1fr 64px; gap: 10px; }
+      .flash-controls button { min-height: 54px; font-size: 18px; }
+      .flash-nav { font-size: 28px; }
+
+      /* Dictionary on Tablet */
+      .dict-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .dict-card { padding: 12px; }
+      .dict-icon { font-size: 42px; }
+      .dict-en { font-size: 20px; }
+      .dict-th { font-size: 17px; }
+      .dict-search { font-size: 17px; padding: 12px 16px; }
+      .dict-filter-btn { font-size: 14px; padding: 8px 14px; }
+    }
+
+    /* Desktop / Large Screen Layout: ปรับปรุงการวางคอลัมน์กว้างขึ้นและขยายเลย์เอาต์ให้สวยพรีเมียม */
+    @media (min-width: 1024px) {
+      .app {
+        width: min(100%, 1150px);
+        padding-bottom: 24px;
+      }
+      .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .level-list {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .dict-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .quiz-screen .question-card {
+        grid-template-columns: minmax(320px, 45%) minmax(0, 1fr);
+        gap: 20px;
+        padding: 20px;
+      }
+      .quiz-screen .art-frame {
+        max-width: 440px;
+        max-height: 360px;
+      }
+      .quiz-screen .word {
+        font-size: 44px;
+      }
+      .quiz-screen .answer {
+        min-height: 72px;
+        font-size: 22px;
+      }
+    }
+
+    /* Extremely Small Screen Layout: ปรับขนาดฟอนต์และช่องว่างให้กระชับ ป้องกันการล้นจอ */
+    @media (max-width: 360px) {
+      .brand { font-size: 13px; }
+      .hero h1 { font-size: 22px; }
+      .hero p { font-size: 12px; }
+      .mascot { width: 56px; height: 56px; font-size: 32px; }
+      .stat-value { font-size: 19px; }
+      .stat { padding: 10px; }
+      .category { padding: 10px; gap: 8px; }
+      .cat-icon { width: 44px; height: 44px; font-size: 24px; }
+      .cat-name { font-size: 14px; }
+      .level { min-height: 90px; padding: 8px 4px; }
+      .level-icon { font-size: 22px; }
+      .level-name { font-size: 14px; }
+      .quiz-screen .word { font-size: 24px; }
+      .quiz-screen .answer { min-height: 40px; font-size: 12px; padding: 4px; }
+      .dict-grid { grid-template-columns: 1fr; }
+      .extra-modes-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 
@@ -823,7 +979,7 @@ function saveProgress() {
 
 // คำนวณเลเวลและตราเกียรติยศจาก XP
 function getPlayerLevel(xp) {
-  return Math.floor(xp / 300) + 1; // เลเวลอัปทุก 300 XP เพื่อความท้าทายที่น่ารักสำหรับเด็ก
+  return Math.floor(xp / 300) + 1;
 }
 
 function getPlayerBadge(level) {
@@ -897,7 +1053,6 @@ function playNote(frequency, start, duration, volume = 0.1, type = "triangle") {
   oscillator.stop(start + duration + 0.03);
 }
 
-// พัฒนาเอฟเฟกต์เสียงตอบรับเพิ่มเติม (Interactive Sound Effects)
 function playFlipSound() {
   if (!soundEnabled) return;
   const ctx = getAudioContext();
@@ -1253,7 +1408,6 @@ function renderHome(pushHistory = true) {
   const totalWords = VOCAB_CATEGORIES.reduce((sum, category) => sum + category.entries.length, 0);
   const totalLevels = VOCAB_CATEGORIES.reduce((sum, category) => sum + Math.ceil(category.entries.length / 10), 0);
 
-  // คำนวณ Level และตราสัญลักษณ์ปัจจุบัน
   const level = getPlayerLevel(progress.xp);
   const badge = getPlayerBadge(level);
   const xpInCurrentLevel = progress.xp % 300;
@@ -1274,13 +1428,12 @@ function renderHome(pushHistory = true) {
       <div class="stat"><div class="stat-label">🔥 Combo</div><div class="stat-value">${progress.bestCombo}</div><div class="xo">สถิติสูงสุด</div></div>
     </div>
 
-    <!-- แถบเมนูพิเศษ: Daily Challenge & Dictionary -->
     <div class="extra-modes-grid">
       <button class="extra-btn challenge" id="dailyChallengeBtn">🌟 ควิซสุ่มประจำวัน</button>
       <button class="extra-btn dict" id="dictionaryBtn">📖 คลังคำศัพท์สะสม</button>
     </div>
 
-    <div class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:16px;background:linear-gradient(135deg,#fff,#f1edff)"><span style="font-size:35px">🗺️</span><div><b>เส้นทางนักผจญภัย</b><div class="note">ผ่านแล้ว ${totalCleared()} จาก ${totalLevels} ด่าน · ${Math.round(totalCleared()/Math.max(1,totalLevels)*100)}%</div></div></div>
+    <div class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:12px;background:linear-gradient(135deg,#fff,#f1edff)"><span style="font-size:35px">🗺️</span><div><b>เส้นทางนักผจญภัย</b><div class="note">ผ่านแล้ว ${totalCleared()} จาก ${totalLevels} ด่าน · ${Math.round(totalCleared()/Math.max(1,totalLevels)*100)}%</div></div></div>
     <div class="mode-grid">
       <button class="mode-card quiz" id="quizMode"><span class="mode-icon">🎯</span>Adventure Quiz<span class="mode-sub">ตอบคำถาม สะสม XP และถ้วย</span></button>
       <button class="mode-card flash" id="flashMode"><span class="mode-icon">🃏</span>Flash Cards<span class="mode-sub">ดูภาพ พลิกการ์ด และฟังเสียง</span></button>
@@ -1313,9 +1466,6 @@ function renderHome(pushHistory = true) {
   });
 }
 
-// -------------------------------------------------------------
-// ระบบ Daily Challenge (ควิซพิเศษท้าทายประจำวัน)
-// -------------------------------------------------------------
 function startDailyChallenge() {
   isDailyChallenge = true;
   let allEntries = [];
@@ -1342,19 +1492,14 @@ function startDailyChallenge() {
     entries: selectedWords
   };
 
-  activeLevel = -1; 
+  activeLevel = -1;
   combo = 0;
   quiz = { questions: selectedWords, index: 0, locked: false };
-  
-  // ตั้งค่า History State สำหรับควิซประจำวัน
+
   navigateTo("quiz", { isDailyChallenge: true, categoryId: "daily-challenge" });
   renderQuestion(false);
 }
 
-
-// -------------------------------------------------------------
-// คลังสะสมคำศัพท์ (Vocabulary Dictionary Gallery)
-// -------------------------------------------------------------
 function renderDictionary(pushHistory = true) {
   leaveQuizMode();
   document.body.classList.remove("flash-fit");
@@ -1364,7 +1509,6 @@ function renderDictionary(pushHistory = true) {
     currentScreen = "dict";
   }
 
-  // รวบรวมคำศัพท์ทั้งหมด
   let allWords = [];
   VOCAB_CATEGORIES.forEach(cat => {
     cat.entries.forEach(entry => {
@@ -1377,7 +1521,6 @@ function renderDictionary(pushHistory = true) {
     });
   });
 
-  // ทำการกรองและค้นหาคำศัพท์
   let filtered = allWords.filter(word => {
     if (currentDictFilter === "cleared") {
       return progress.unlocked?.[`${word.catId}:${word.en}`];
@@ -1400,12 +1543,10 @@ function renderDictionary(pushHistory = true) {
       <h2>📖 คลังสะสมคำศัพท์</h2>
     </div>
 
-    <!-- กล่องค้นหาคำศัพท์ -->
     <div class="dict-search-wrapper">
       <input type="text" class="dict-search" id="dictSearchInput" placeholder="🔍 ค้นหาคำศัพท์อังกฤษ หรือ ไทย..." value="${escapeHTML(dictSearchQuery)}">
     </div>
 
-    <!-- แถบตัวเลือกตัวกรอง -->
     <div class="dict-filter-bar">
       <button class="dict-filter-btn ${currentDictFilter === 'all' ? 'active' : ''}" data-filter="all">ทั้งหมด (${allWords.length})</button>
       <button class="dict-filter-btn ${currentDictFilter === 'cleared' ? 'active' : ''}" data-filter="cleared">ผ่านควิซแล้ว 🏆</button>
@@ -1413,7 +1554,6 @@ function renderDictionary(pushHistory = true) {
       <button class="dict-filter-btn ${currentDictFilter === 'unpracticed' ? 'active' : ''}" data-filter="unpracticed">ยังไม่เคยฝึก 🦊</button>
     </div>
 
-    <!-- กริดคำศัพท์สะสม -->
     <div class="dict-grid">
       ${filtered.length === 0 ? `
         <div class="dict-no-results">
@@ -1439,7 +1579,6 @@ function renderDictionary(pushHistory = true) {
     </div>
   `;
 
-  // บันทึกและดักจับเหตุการณ์คลิกเลือกคำศัพท์ใน Dictionary
   document.getElementById("dictHome").addEventListener("click", () => {
     dictSearchQuery = "";
     currentDictFilter = "all";
@@ -1471,7 +1610,6 @@ function renderDictionary(pushHistory = true) {
     });
   });
 }
-
 
 function flashKey(categoryId, word) {
   return `${categoryId}:${String(word).toLowerCase()}`;
@@ -1554,8 +1692,7 @@ function startFlashCards(categoryId, shuffleDeck = false) {
   if (!flashCategory) return;
   flashDeck = shuffleDeck ? shuffle(flashCategory.entries) : [...flashCategory.entries];
   flashIndex = 0;
-  
-  // นำทางและบันทึกประวัติการเปลี่ยนการ์ดใบแรก
+
   navigateTo("flash-card", { categoryId: flashCategory.id, flashIndex: 0 });
   renderFlashCard(false);
 }
@@ -1659,11 +1796,9 @@ function renderFlashCard(pushHistory = true) {
     isTracking = false;
     const SWIPE_THRESHOLD = 45;
     if (deltaX <= -SWIPE_THRESHOLD) {
-      // ปัดจากขวาไปซ้าย -> คำถัดไป (Next)
       didSwipe = true;
       card.classList.add("swipe-left");
       window.setTimeout(() => {
-        // อัปเดตข้อมูลบนหน้าเดิมโดยตรง (ไม่ผลัก entry ประวัติใหม่สะสมจนปุ่ม Back เสีย)
         flashIndex = (flashIndex + 1) % flashDeck.length;
         playSwipeSound();
         try {
@@ -1672,7 +1807,6 @@ function renderFlashCard(pushHistory = true) {
         renderFlashCard(false);
       }, 150);
     } else if (deltaX >= SWIPE_THRESHOLD) {
-      // ปัดจากซ้ายไปขวา -> คำก่อนหน้า (Prev)
       didSwipe = true;
       card.classList.add("swipe-right");
       window.setTimeout(() => {
@@ -1703,7 +1837,6 @@ function renderFlashCard(pushHistory = true) {
     onTouchEnd();
   });
 
-  // รองรับการลากด้วยเมาส์บนคอมพิวเตอร์ด้วย
   card.addEventListener("mousedown", e => {
     onTouchStart(e.clientX, e.clientY);
   });
@@ -1831,7 +1964,6 @@ function startLevel(levelIndex) {
 }
 
 function getChoices(question) {
-  // ดึงตัวเลือกคำแปลจากคำทั้งหมดในระบบ
   let allWords = [];
   VOCAB_CATEGORIES.forEach(cat => {
     cat.entries.forEach(entry => {
@@ -1984,11 +2116,11 @@ function chooseAnswer(button, question, choices) {
     const xpGained = 10 + Math.min(combo, 10) * 2;
     progress.xp += xpGained;
     progress.bestCombo = Math.max(progress.bestCombo, combo);
-    
+
     const catId = question.categoryId || activeCategory.id;
     progress.unlocked[`${catId}:${question.en}`] = true;
     saveProgress();
-    
+
     showReward(`+${xpGained} XP ${combo >= 3 ? `· COMBO x${combo}` : ""}`);
     playCorrectSound();
     document.getElementById("continueBtn").classList.remove("hidden");
@@ -2037,10 +2169,8 @@ function advanceQuestion() {
 function finishLevel(pushHistory = true) {
   leaveQuizMode();
   document.body.classList.remove("flash-fit");
-  
+
   if (pushHistory) {
-    // ใช้วิธี replaceState แทน push เพื่อไม่ให้ผู้ใช้กดย้อนกลับแล้วเข้ามาเจอหน้าเล่นซ้ำอีกรอบ
-    // พอย้อนกลับจากหน้า Finish จะได้กลับไปที่หน้าเลือกด่าน (levels) ได้อย่างสมบูรณ์แบบ
     navigateTo("finish", { categoryId: activeCategory.id, levelIndex: activeLevel, isDailyChallenge }, true);
   } else {
     currentScreen = "finish";
@@ -2050,7 +2180,7 @@ function finishLevel(pushHistory = true) {
   let summaryText = "";
 
   if (isDailyChallenge) {
-    xpReward = 200; 
+    xpReward = 200;
     progress.xp += xpReward;
     saveProgress();
     summaryText = `ควิซสุ่มประจำวันสำเร็จ! รับโบนัสคูณสอง <b>+${xpReward} XP</b>`;
@@ -2102,6 +2232,49 @@ function finishLevel(pushHistory = true) {
 }
 
 // -------------------------------------------------------------
+// ระบบปัดหน้าจอ (Swipe) เพื่อเลื่อนหน้าถัดไปหรือย้อนกลับ (ยังคงปุ่มเดิมไว้)
+// -------------------------------------------------------------
+(function setupGlobalSwipe() {
+  let swipeStartX = 0;
+  let swipeStartY = 0;
+  let swipeTracking = false;
+
+  main.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+    if (e.target.closest(".flash-card") || e.target.closest(".dict-filter-bar")) {
+      swipeTracking = false;
+      return;
+    }
+    swipeStartX = e.touches[0].clientX;
+    swipeStartY = e.touches[0].clientY;
+    swipeTracking = true;
+  }, { passive: true });
+
+  main.addEventListener("touchend", (e) => {
+    if (!swipeTracking || e.changedTouches.length !== 1) return;
+    swipeTracking = false;
+    const dx = e.changedTouches[0].clientX - swipeStartX;
+    const dy = e.changedTouches[0].clientY - swipeStartY;
+    const SWIPE_THRESHOLD = 65;
+
+    if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+
+    if (dx > 0) {
+      // ปัดซ้ายไปขวา -> ย้อนกลับ
+      if (currentScreen !== "home" && document.querySelector(".back")) {
+        history.back();
+      }
+    } else {
+      // ปัดขวาไปซ้าย -> หน้าถัดไป (ในหน้า Quiz เมื่อตอบถูกแล้ว)
+      const continueBtn = document.getElementById("continueBtn");
+      if (currentScreen === "quiz" && continueBtn && !continueBtn.classList.contains("hidden")) {
+        advanceQuestion();
+      }
+    }
+  }, { passive: true });
+})();
+
+// -------------------------------------------------------------
 // ระบบจัดการปุ่ม Back ของเครื่องและเบราว์เซอร์อย่างแม่นยำ
 // -------------------------------------------------------------
 function showExitPrompt() {
@@ -2114,7 +2287,6 @@ function showExitPrompt() {
   window.setTimeout(() => toast.remove(), 1900);
 }
 
-// ตั้งค่า Root Guard และหน้าแรกเมื่อโหลดเว็บ
 try {
   history.replaceState({ screen: "exit-guard" }, "");
   history.pushState({ screen: "home" }, "");
@@ -2129,19 +2301,16 @@ window.addEventListener("popstate", (event) => {
     return;
   }
 
-  // จัดการกรณีเมื่อกดย้อนกลับจากหน้าหลัก (Home) ➔ เข้า Exit-guard
   if (state.screen === "exit-guard") {
     const now = Date.now();
     if (now - lastHomeBackPress > 2000) {
       lastHomeBackPress = now;
       showExitPrompt();
-      // ยัดหน้า Home กลับเข้ามาในคิวเพื่อไม่ให้ออกจากเว็บทันที
       try {
         history.pushState({ screen: "home" }, "");
       } catch (e) {}
       renderHome(false);
     } else {
-      // ได้กดย้อนกลับครั้งที่สองแล้ว ยอมให้ออกจากเว็บ/ปิดเบราว์เซอร์ไปจริงๆ
       try {
         history.back();
       } catch (e) {}
@@ -2149,7 +2318,6 @@ window.addEventListener("popstate", (event) => {
     return;
   }
 
-  // นำทางเรนเดอร์ตามข้อมูลประวัติของ State
   currentScreen = state.screen;
   switch (state.screen) {
     case "home":
@@ -2163,7 +2331,6 @@ window.addEventListener("popstate", (event) => {
       activeCategory = VOCAB_CATEGORIES.find(c => c.id === state.categoryId);
       activeLevel = state.levelIndex;
       isDailyChallenge = state.isDailyChallenge || false;
-      // เริ่มด่านใหม่โดยไม่ต้อง push ประวัติซ้ำ
       if (isDailyChallenge) {
         startDailyChallenge();
       } else {
