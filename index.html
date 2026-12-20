@@ -7,7 +7,7 @@
   <meta name="description" content="เกมควิซคำศัพท์ภาษาอังกฤษสำหรับเด็ก 7–12 ปี">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <title>Word Adventure V2 — ผจญภัยคำศัพท์</title>
+  <title>Word Adventure — ผจญภัยคำศัพท์</title>
 
   <style>
     :root {
@@ -26,166 +26,149 @@
       min-height: 100vh;
       color: var(--ink);
       background:
-        radial-gradient(circle at 6% 24%, #ffd24d38 0 34px, transparent 35px),
-        radial-gradient(circle at 95% 38%, #ff73a92b 0 42px, transparent 43px),
+        radial-gradient(circle at 3% 35%, #ffd24d38 0 90px, transparent 92px),
+        radial-gradient(circle at 98% 78%, #67d3ef30 0 100px, transparent 102px),
         var(--bg);
     }
 
     button { font: inherit; cursor: pointer; }
-    .app { width: min(100%, 600px); min-height: 100vh; margin: auto; padding-bottom: 30px; }
+    .app { width: min(100%, 620px); min-height: 100vh; margin: auto; padding-bottom: 24px; }
 
     header {
-      padding: 20px;
+      padding: 16px 18px;
       color: white;
       background: linear-gradient(135deg, #9875fa, #6449d4);
-      border-radius: 0 0 30px 30px;
-      box-shadow: 0 10px 24px #6045cc32;
+      border-radius: 0 0 26px 26px;
+      box-shadow: 0 8px 20px #6045cc32;
     }
 
     .topbar, .hero { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .brand { font-size: 15px; font-weight: 900; }
-    .hero { margin-top: 18px; }
-    .hero h1 { margin: 0 0 5px; font-size: 26px; }
+    .hero { margin-top: 12px; }
+    .hero h1 { margin: 0 0 4px; font-size: 24px; line-height: 1.2; }
     .hero p { margin: 0; color: #f2eeff; font-size: 14px; }
+    .mascot { display: grid; place-items: center; width: 60px; height: 60px; flex: none; background: #ffffff2b; border: 2px solid #ffffff66; border-radius: 21px; font-size: 35px; }
 
     .sound-toggle {
-      padding: 9px 12px;
+      padding: 8px 11px;
       color: white;
       background: #ffffff24;
       border: 1px solid #ffffff66;
-      border-radius: 14px;
+      border-radius: 13px;
       font-weight: 700;
     }
 
-    .mascot {
-      display: grid;
-      place-items: center;
-      width: 70px;
-      height: 70px;
-      flex: none;
-      background: #ffffff2b;
-      border: 2px solid #ffffff66;
-      border-radius: 24px;
-      font-size: 40px;
-    }
+    main { padding: 14px 14px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 14px; }
+    .stat, .card { padding: 13px; background: white; border-radius: 18px; box-shadow: 0 5px 16px #35256c10; }
+    .stat:first-child { background: linear-gradient(135deg, #fff6d9, white); }
+    .stat:nth-child(2) { background: linear-gradient(135deg, #e8f6ff, white); }
+    .stat-label { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .stat-value { margin-top: 3px; font-size: 21px; font-weight: 900; }
+    .section-title { margin: 16px 2px 10px; font-size: 18px; }
 
-    main { padding: 18px 15px; }
-    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 20px; }
-    .stat, .card { padding: 16px; background: white; border-radius: 21px; box-shadow: 0 6px 20px #35256c10; }
-    .stat:first-child { background: linear-gradient(135deg, #fff6d9, #fff); }
-    .stat:nth-child(2) { background: linear-gradient(135deg, #e8f6ff, #fff); }
-    .stat-label { color: var(--muted); font-size: 13px; font-weight: 700; }
-    .stat-value { margin-top: 4px; font-size: 23px; font-weight: 900; }
-    .section-title { margin: 20px 2px 12px; font-size: 19px; }
-
-    .category-grid { display: grid; gap: 11px; }
+    .category-grid { display: grid; gap: 9px; }
     .category {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 11px;
       width: 100%;
-      padding: 14px;
+      padding: 11px;
       color: var(--ink);
       text-align: left;
       background: white;
       border: 2px solid transparent;
-      border-radius: 21px;
-      box-shadow: 0 6px 20px #35256c10;
+      border-radius: 18px;
+      box-shadow: 0 5px 15px #35256c10;
     }
     .category:hover { border-color: #ded6ff; }
-    .cat-icon {
-      display: grid;
-      place-items: center;
-      width: 56px;
-      height: 56px;
-      flex: none;
-      border-radius: 19px;
-      font-size: 30px;
-    }
-    .cat-name { font-size: 16px; font-weight: 850; }
-    .cat-info { margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .cat-icon { display: grid; place-items: center; width: 50px; height: 50px; flex: none; border-radius: 17px; font-size: 27px; }
+    .cat-name { font-size: 15px; font-weight: 850; }
+    .cat-info { margin-top: 2px; color: var(--muted); font-size: 12px; }
     .cat-right { margin-left: auto; color: var(--muted); text-align: right; font-size: 12px; }
 
-    .back-row { display: flex; align-items: center; gap: 10px; margin: 2px 0 16px; }
-    .back-row h2 { margin: 0; font-size: 20px; }
+    .back-row { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; }
+    .back-row h2 { margin: 0; font-size: 19px; }
     .back {
       width: 42px;
       height: 42px;
+      flex: none;
       color: var(--ink);
       background: white;
       border: 0;
       border-radius: 14px;
-      font-size: 22px;
+      font-size: 23px;
       box-shadow: 0 4px 12px #35256c10;
     }
 
-    .level-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .level-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     .level {
-      min-height: 100px;
-      padding: 14px 10px;
+      min-height: 90px;
+      padding: 11px 8px;
       color: var(--ink);
       text-align: center;
       background: white;
       border: 2px solid #eeeaf8;
-      border-radius: 19px;
-      box-shadow: 0 5px 15px #35256c0c;
+      border-radius: 17px;
+      box-shadow: 0 4px 12px #35256c0c;
     }
     .level.unlocked { border-color: #a895ff; }
     .level.done { background: #e8fff3; border-color: #65c894; }
     .level:disabled { opacity: .53; cursor: not-allowed; }
-    .level-icon { display: block; font-size: 28px; }
-    .level-name { display: block; margin-top: 4px; font-weight: 850; }
-    .level-status { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .level-icon { display: block; font-size: 25px; }
+    .level-name { display: block; margin-top: 3px; font-weight: 850; }
+    .level-status { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
 
-    .quiz-meta { display: flex; justify-content: space-between; gap: 8px; margin: 3px 2px 10px; color: var(--muted); font-size: 13px; font-weight: 750; }
+    .quiz-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 2px 8px; color: var(--muted); font-size: 14px; font-weight: 750; }
     .pill, .tag { padding: 5px 10px; color: #6248cc; background: #eeeaff; border-radius: 99px; }
-    .progress-track { height: 10px; overflow: hidden; background: #eae6f6; border-radius: 99px; }
+    .progress-track { height: 9px; overflow: hidden; background: #eae6f6; border-radius: 99px; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, #ffc94d, #ff7eae, #8063ee); border-radius: inherit; }
 
-    .question-card { margin-top: 15px; padding: 16px; text-align: center; background: linear-gradient(145deg, white, #f9f5ff 70%, #fff6e5); }
-    .art-stage { display: grid; place-items: center; min-height: 190px; margin-bottom: 8px; }
+    .question-card {
+      height: auto !important;
+      min-height: 0 !important;
+      margin-top: 12px;
+      padding: 13px;
+      text-align: center;
+      background: linear-gradient(145deg, white, #f9f5ff 70%, #fff6e5);
+      touch-action: pan-y pinch-zoom;
+    }
+
+    .art-stage { display: grid; place-items: center; min-height: 150px; margin-bottom: 5px; }
     .art-frame {
       display: grid;
       place-items: center;
-      width: min(100%, 250px);
-      height: 180px;
+      width: min(100%, 260px);
+      height: clamp(155px, 27vh, 230px);
       overflow: hidden;
       background: linear-gradient(145deg, var(--c1), var(--c2));
-      border: 5px solid white;
-      border-radius: 28px;
-      box-shadow: 0 10px 25px #49377725;
+      border: 4px solid white;
+      border-radius: 23px;
+      box-shadow: 0 8px 20px #49377722;
     }
     .word-photo { display: none; width: 100%; height: 100%; object-fit: contain; background: white; }
     .word-photo.visible { display: block; }
-    .image-fallback { font-size: 76px; }
-    .image-status { min-height: 18px; margin-top: 5px; color: var(--muted); font-size: 11px; }
+    .image-fallback { font-size: 68px; }
+    .image-status { min-height: 16px; margin: 3px 0; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
     .tag { display: inline-block; font-size: 12px; font-weight: 850; }
-    .word { margin: 9px 0 2px; font-size: 31px; font-weight: 950; overflow-wrap: anywhere; }
+    .word { margin: 6px 0 2px; font-size: 30px; font-weight: 950; overflow-wrap: anywhere; }
+    .speak { margin-top: 5px; padding: 9px 12px; color: #6048c7; background: #f0ecff; border: 0; border-radius: 13px; font-weight: 800; }
+    .hint { margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .swipe-hint { margin: 6px 0 0; color: #756f89; text-align: center; font-size: 11px; }
 
-    .speak {
-      margin-top: 5px;
-      padding: 9px 13px;
-      color: #6048c7;
-      background: #f0ecff;
-      border: 0;
-      border-radius: 13px;
-      font-weight: 800;
-    }
-
-    .hint { margin-top: 7px; color: var(--muted); font-size: 13px; }
-    .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 13px; }
+    .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .answer {
       position: relative;
-      min-height: 59px;
+      min-height: 54px;
       overflow: hidden;
       padding: 8px;
       color: var(--ink);
       background: white;
       border: 2px solid #eeeaf8;
       border-bottom-width: 4px;
-      border-radius: 17px;
+      border-radius: 15px;
       font-weight: 800;
-      box-shadow: 0 4px 12px #35256c0a;
+      box-shadow: 0 4px 10px #35256c0a;
     }
     .answer:nth-child(4n+1) { border-bottom-color: #ff9fbd; }
     .answer:nth-child(4n+2) { border-bottom-color: #7ed5a2; }
@@ -201,42 +184,35 @@
       place-items: center;
       color: #d92842;
       background: #fff0f1e8;
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 1000;
       animation: pop .38s ease-out;
     }
     .answer:disabled { cursor: default; }
 
-    .feedback { min-height: 25px; margin: 12px 0 2px; text-align: center; font-weight: 850; }
+    .feedback { min-height: 23px; margin: 9px 0 2px; text-align: center; font-weight: 850; }
     .feedback.good { color: var(--green); }
     .feedback.bad { color: var(--red); }
-
-    .primary, .secondary {
-      width: 100%;
-      margin-top: 12px;
-      padding: 14px;
-      border-radius: 16px;
-      font-weight: 850;
-    }
-    .primary { color: white; background: linear-gradient(100deg, #805be9, #6046d3); border: 0; box-shadow: 0 7px 15px #6558d344; }
+    .primary, .secondary { width: 100%; margin-top: 9px; padding: 12px; border-radius: 15px; font-weight: 850; }
+    .primary { color: white; background: linear-gradient(100deg, #805be9, #6046d3); border: 0; box-shadow: 0 6px 13px #6558d344; }
     .secondary { color: var(--ink); background: white; border: 1px solid #e8e3f4; }
     .hidden { display: none !important; }
-    .note { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .note { color: var(--muted); font-size: 12px; line-height: 1.4; }
 
-    .finish { padding: 25px 17px; text-align: center; background: linear-gradient(145deg, #fff9df, white, #f3edff); }
-    .finish h2 { margin: 6px 0; }
+    .finish { padding: 22px 15px; text-align: center; background: linear-gradient(145deg, #fff9df, white, #f3edff); }
+    .finish h2 { margin: 5px 0; }
     .finish p { color: var(--muted); }
     .trophy {
       display: grid;
       place-items: center;
-      width: 112px;
-      height: 112px;
-      margin: 5px auto 12px;
+      width: 96px;
+      height: 96px;
+      margin: 5px auto 10px;
       background: linear-gradient(145deg, #fff1a8, #ffbf43);
       border: 5px solid white;
-      border-radius: 35px;
-      box-shadow: 0 10px 25px #e9a82555;
-      font-size: 67px;
+      border-radius: 30px;
+      box-shadow: 0 9px 20px #e9a82555;
+      font-size: 58px;
       animation: bounce .7s ease-in-out infinite alternate;
     }
 
@@ -256,461 +232,90 @@
     }
     @keyframes bounce {
       from { transform: translateY(0) rotate(-5deg); }
-      to { transform: translateY(-9px) rotate(5deg); }
+      to { transform: translateY(-8px) rotate(5deg); }
     }
 
-    .practice-summary { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0 16px; }
-    .practice-box { padding:13px; border-radius:17px; background:white; box-shadow:0 5px 16px #35256c10; }
-    .practice-box strong { display:block; font-size:22px; }
-    .practiced-badge { display:inline-flex; align-items:center; gap:4px; margin-left:6px; padding:5px 9px; border-radius:99px; color:#147148; background:#e6fff1; font-size:11px; font-weight:900; }
-    .practice-mark { color:#147148; background:#e9fff2; border:1px solid #78d5a5; }
-    .practice-reset { color:#a73443; }
+    /* แท็บเล็ตแนวนอน: ภาพใหญ่ด้านซ้าย เนื้อหาด้านขวา */
+    @media (min-width: 768px) and (orientation: landscape) {
+      .app { width: min(100%, 1200px); }
+      header { padding: 15px 24px; }
+      .hero { margin-top: 8px; }
+      main { padding: 14px 24px; }
 
-    .mode-grid { display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-bottom:18px; }
-    .mode-card { padding:15px 12px; border:0; border-radius:20px; color:var(--ink); background:white; box-shadow:0 6px 20px #35256c12; text-align:left; font-weight:900; transition:transform .18s ease; }
-    .mode-card:active { transform:scale(.97); }
-    .mode-card.flash { background:linear-gradient(135deg,#fff1ad,#ffd0df); }
-    .mode-card.quiz { background:linear-gradient(135deg,#dff7ff,#e9e1ff); }
-    .mode-icon { display:block; font-size:31px; margin-bottom:5px; }
-    .mode-sub { display:block; margin-top:3px; color:var(--muted); font-size:11px; font-weight:700; }
+      .question-card {
+        display: grid;
+        grid-template-columns: minmax(300px, 1fr) minmax(300px, 1fr);
+        grid-template-areas:
+          "art status"
+          "art tag"
+          "art word"
+          "art speak"
+          "art hint"
+          "art swipe";
+        align-items: center;
+        gap: 5px 24px;
+        padding: 16px;
+      }
 
-    /* Single-screen Flashcard Layout & Swipe */
-    .flash-screen {
-      height: 100%;
-      min-height: 0;
-      display: grid;
-      grid-template-rows: auto auto auto minmax(0, 1fr) auto;
-      gap: 6px;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    .flash-head-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .flash-wrap {
-      perspective: 1200px;
-      min-height: 0;
-      height: 100%;
-      width: 100%;
-      display: flex;
-      align-items: stretch;
-      justify-content: center;
-      touch-action: pan-y;
-    }
-    .flash-card {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      transform-style: preserve-3d;
-      transition: transform .48s cubic-bezier(.2,.8,.2,1), opacity .22s ease;
-      touch-action: pan-y;
-      cursor: grab;
-    }
-    .flash-card:active { cursor: grabbing; }
-    .flash-card.flipped { transform: rotateY(180deg); }
-    .flash-card.swipe-left {
-      transform: translateX(-64px) rotate(-5deg);
-      opacity: .35;
-    }
-    .flash-card.swipe-right {
-      transform: translateX(64px) rotate(5deg);
-      opacity: .35;
-    }
-    .flash-face {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      grid-template-rows: minmax(0, 1fr) auto auto;
-      align-items: center;
-      justify-items: center;
-      gap: 6px;
-      padding: 12px 14px;
-      border-radius: 26px;
-      background: linear-gradient(145deg,#fff,#f8f4ff);
-      box-shadow: 0 12px 30px #4937771f;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      overflow: hidden;
-    }
-    .flash-back {
-      grid-template-rows: auto auto auto auto;
-      align-content: center;
-      gap: 8px;
-      transform: rotateY(180deg);
-      background: linear-gradient(145deg,#fff9df,#fff,#ece7ff);
-    }
-    .flash-media {
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border-radius: 20px;
-      background: white;
-      box-shadow: 0 6px 18px #49377714;
-      padding: 8px;
-    }
-    .flash-photo {
-      width: 100%;
-      height: 100%;
-      max-height: 100%;
-      min-height: 0;
-      object-fit: contain !important;
-      object-position: center !important;
-      border-radius: 16px;
-      background: white;
-      pointer-events: none;
-    }
-    .flash-fallback-icon {
-      font-size: clamp(64px, 16vh, 110px);
-      line-height: 1;
-    }
-    .flash-word {
-      margin: 2px 0 0;
-      font-size: clamp(24px, 4.5vh, 34px);
-      line-height: 1.08;
-      font-weight: 950;
-      overflow-wrap: anywhere;
-      text-align: center;
-    }
-    .flash-thai {
-      font-size: clamp(24px, 4.5vh, 34px);
-      font-weight: 950;
-      color: #6046d3;
-      text-align: center;
-    }
-    .flash-tip {
-      margin: 0;
-      color: var(--muted);
-      font-size: 11px;
-      text-align: center;
-    }
-    .flash-controls {
-      display: grid;
-      grid-template-columns: 48px 1fr 48px;
-      gap: 9px;
-      margin: 0;
-    }
-    .flash-controls button {
-      min-height: 46px;
-      border: 0;
-      border-radius: 15px;
-      font-weight: 900;
-    }
-    .flash-nav { background:white; color:var(--ink); box-shadow:0 5px 15px #35256c12; font-size:23px; }
-    .flash-action { color:white; background:linear-gradient(100deg,#805be9,#6046d3); font-size:14px; }
-    .flash-toolbar { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:0; }
-    .mini-btn { padding:6px 10px; border:1px solid #e8e3f4; border-radius:11px; background:white; color:var(--ink); font-size:12px; font-weight:800; }
-
-    /* Single-screen flashcard viewport fit */
-    body.flash-fit { overflow: hidden; background: var(--bg); }
-    body.flash-fit header { display: none; }
-    body.flash-fit .app { height: 100dvh; min-height: 0; padding: 0; overflow: hidden; }
-    body.flash-fit main {
-      height: 100dvh;
-      min-height: 0;
-      padding: 8px 12px max(10px, env(safe-area-inset-bottom));
-      overflow: hidden;
-    }
-    body.flash-fit .back-row { margin: 0; min-height: 36px; }
-    body.flash-fit .back { width: 36px; height: 36px; font-size: 20px; }
-    body.flash-fit .back-row h2 { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    body.flash-fit .progress-track { height: 8px; margin: 0; }
-
-    @media (max-height: 640px) {
-      .flash-screen { gap: 4px; }
-      body.flash-fit .back-row { min-height: 32px; }
-      body.flash-fit .back { width: 32px; height: 32px; font-size: 18px; }
-      .flash-face { padding: 8px 10px; gap: 4px; }
-      .flash-controls button { min-height: 40px; }
+      .art-stage { grid-area: art; min-height: 0; height: clamp(250px, 40vh, 400px); margin: 0; }
+      .art-frame { width: 100%; max-width: 460px; height: 100%; border-radius: 25px; }
+      .image-status { grid-area: status; font-size: 14px; }
+      .question-card .tag { grid-area: tag; justify-self: center; font-size: 15px; }
+      .question-card .word { grid-area: word; margin: 0; font-size: clamp(40px, 5vw, 66px); }
+      .question-card #speakWord { grid-area: speak; justify-self: center; padding: 11px 16px; font-size: 17px; }
+      .question-card .hint { grid-area: hint; margin: 0; font-size: 14px; }
+      .question-card .swipe-hint { grid-area: swipe; font-size: 12px; }
+      .quiz-meta { font-size: 16px; }
+      .pill { font-size: 15px; }
+      .answers { gap: 11px; margin-top: 10px; }
+      .answer { min-height: 62px; padding: 10px; font-size: 17px; }
+      .back-row h2 { font-size: 23px; }
+      .back { width: 48px; height: 48px; font-size: 27px; }
     }
 
-    /* Word Adventure V2 */
-    body::before, body::after { content:""; position:fixed; z-index:-1; border-radius:50%; filter:blur(2px); opacity:.45; animation:orbFloat 9s ease-in-out infinite alternate; }
-    body::before { width:180px; height:180px; top:12%; left:-75px; background:#ffd166; }
-    body::after { width:220px; height:220px; right:-105px; bottom:8%; background:#74c8ec; animation-delay:-3s; }
-    header { position:relative; overflow:hidden; isolation:isolate; }
-    header::after { content:""; position:absolute; width:260px; height:260px; right:-100px; top:-145px; border-radius:50%; background:#ffffff18; z-index:-1; animation:headerGlow 5s ease-in-out infinite alternate; }
-    .mascot { animation:mascotDance 2.4s ease-in-out infinite; transform-origin:50% 100%; }
-    .category { transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease; animation:cardIn .46s both; }
-    .category:nth-child(2n) { animation-delay:.04s; } .category:nth-child(3n) { animation-delay:.08s; }
-    .category:active { transform:scale(.97); }
-    .cat-icon { animation:iconBob 2.8s ease-in-out infinite; }
-    .stat { animation:cardIn .5s both; }
-    .v2-stats { grid-template-columns:repeat(3,1fr); }
-    .xo { font-size:11px; color:var(--muted); margin-top:3px; }
-    .xp-track { height:9px; margin-top:8px; background:#ece8f8; border-radius:99px; overflow:hidden; }
-    .xp-fill { height:100%; background:linear-gradient(90deg,#ffd166,#ff8fb1,#6d5dfe); animation:shimmer 2s linear infinite; background-size:200% 100%; }
-    .word-svg { display:none; width:100%; height:100%; align-items:center; justify-content:center; }
-    .word-svg.visible { display:flex; }
-    .word-svg svg { width:100%; height:100%; padding:7px; filter:drop-shadow(0 8px 10px #38245a25); animation:artFloat 2.8s ease-in-out infinite; }
-    .question-card { animation:questionPop .45s cubic-bezier(.2,.8,.2,1) both; }
-    .combo { display:inline-flex; align-items:center; gap:5px; padding:5px 10px; color:#b64b00; background:#fff0c7; border-radius:99px; font-size:12px; font-weight:900; animation:comboPop .35s ease; }
-    .answer { transition:transform .16s ease, border-color .16s ease, background .16s ease; }
-    .answer:not(:disabled):active { transform:scale(.96); }
-    .answer.correct { animation:correctPulse .55s ease; }
-    .level.unlocked:not(:disabled) { transition:transform .2s ease; } .level.unlocked:not(:disabled):active { transform:scale(.96); }
-    .floaters { position:fixed; inset:0; pointer-events:none; z-index:-1; overflow:hidden; }
-    .floater { position:absolute; bottom:-50px; opacity:.2; font-size:28px; animation:rise 12s linear infinite; }
-    .reward-pop { position:fixed; z-index:9998; left:50%; top:42%; transform:translate(-50%,-50%); padding:12px 18px; border-radius:18px; color:white; background:linear-gradient(135deg,#ff8fb1,#6d5dfe); font-weight:950; box-shadow:0 12px 35px #6046d355; animation:rewardFly .9s ease forwards; pointer-events:none; }
-    @keyframes orbFloat { to { transform:translateY(50px) scale(1.12); } }
-    @keyframes headerGlow { to { transform:scale(1.2) translate(-15px,18px); } }
-    @keyframes mascotDance { 0%,100%{transform:rotate(-4deg) translateY(0)} 50%{transform:rotate(5deg) translateY(-7px)} }
-    @keyframes iconBob { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-5px) rotate(3deg)} }
-    @keyframes cardIn { from{opacity:0;transform:translateY(16px) scale(.97)} to{opacity:1;transform:none} }
-    @keyframes questionPop { from{opacity:0;transform:translateY(18px) scale(.94)} to{opacity:1;transform:none} }
-    @keyframes artFloat { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-7px) rotate(1deg)} }
-    @keyframes correctPulse { 50%{transform:scale(1.04);box-shadow:0 0 0 8px #61d99b25} }
-    @keyframes comboPop { from{transform:scale(.55) rotate(-8deg)} to{transform:none} }
-    @keyframes shimmer { to{background-position:-200% 0} }
-    @keyframes rise { from{transform:translateY(0) rotate(0)} to{transform:translateY(-115vh) rotate(360deg)} }
-    @keyframes rewardFly { 0%{opacity:0;transform:translate(-50%,-30%) scale(.6)} 20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)} 100%{opacity:0;transform:translate(-50%,-130%) scale(1)} }
+    /* แท็บเล็ตแนวตั้ง: ภาพด้านบน ข้อความด้านล่าง */
+    @media (min-width: 768px) and (orientation: portrait) {
+      .app { width: min(100%, 900px); }
+      header { padding: 18px 24px; }
+      main { padding: 16px 22px; }
 
-    .visual-switch { display:inline-grid; grid-template-columns:1fr 1fr; gap:3px; padding:3px; margin-top:5px; background:#ece8f8; border-radius:12px; }
-    .visual-switch button { padding:5px 8px; border:0; border-radius:9px; color:var(--muted); background:transparent; font-size:10px; font-weight:900; }
-    .visual-switch button.active { color:#fff; background:#6d5dfe; box-shadow:0 3px 8px #6d5dfe44; }
-    .art-frame { isolation:isolate; }
-    .art-frame > * { grid-area:1 / 1; }
-    .word-photo, .word-svg, .image-fallback { position:relative; z-index:1; }
-    .word-photo:not(.visible), .word-svg:not(.visible) { display:none !important; }
-    .word-photo.visible { display:block !important; }
-    .word-svg.visible { display:flex !important; }
-    .image-fallback[hidden] { display:none !important; }
-    .word-photo { object-fit:contain !important; object-position:center !important; transform:scale(1.08); transform-origin:center; }
-    .word-svg svg { max-width:100%; max-height:100%; preserveAspectRatio:xMidYMid meet; }
+      .question-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+          "art art"
+          "status status"
+          "tag tag"
+          "word word"
+          "speak speak"
+          "hint hint"
+          "swipe swipe";
+        gap: 6px;
+        padding: 16px;
+      }
 
-    /* Quiz viewport and image-fit fix */
-    body.quiz-mode { overflow:hidden; background:var(--bg); }
-    body.quiz-mode header { display:none; }
-    body.quiz-mode .app { height:100dvh; min-height:0; padding:0; overflow:hidden; }
-    body.quiz-mode main { height:100dvh; padding:8px 12px max(8px, env(safe-area-inset-bottom)); overflow:hidden; }
-    .quiz-screen { height:100%; min-height:0; display:grid; grid-template-rows:auto auto minmax(0,1fr) auto auto; gap:7px; }
-    .quiz-screen .back-row { margin:0; min-height:38px; }
-    .quiz-screen .back { width:38px; height:38px; }
-    .quiz-screen .back-row h2 { font-size:17px; }
-    .quiz-screen .quiz-head { min-height:0; }
-    .quiz-screen .quiz-meta { margin:0 2px 6px; }
-    .quiz-screen .question-card { min-height:0; margin:0; padding:8px 10px; display:grid; grid-template-columns:minmax(105px,42%) minmax(0,1fr); grid-template-rows:1fr; align-items:center; gap:10px; overflow:hidden; }
-    .quiz-screen .question-copy { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-    .quiz-screen .art-stage { min-height:0; height:100%; max-height:220px; margin:0; }
-    .quiz-screen .art-frame { width:100%; height:100%; max-width:280px; max-height:210px; aspect-ratio:4/3; border-width:3px; border-radius:20px; padding:4px; background:white; }
-    .quiz-screen .word-photo { display:none; width:100%; height:100%; min-width:0; min-height:0; object-fit:contain; object-position:center; background:#fff; border-radius:14px; }
-    .quiz-screen .word-photo.visible { display:block; }
-    .quiz-screen .word-svg { width:100%; height:100%; overflow:hidden; }
-    .quiz-screen .word-svg svg { width:100%; height:100%; padding:0; object-fit:contain; }
-    .quiz-screen .image-fallback { font-size:clamp(48px,12vw,76px); line-height:1; }
-    .quiz-screen .image-status { min-height:0; margin:3px 0 0; font-size:9px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-    .quiz-screen .tag { padding:3px 8px; font-size:10px; }
-    .quiz-screen .word { margin:5px 0 1px; font-size:clamp(23px,6vw,31px); line-height:1.04; }
-    .quiz-screen .speak { margin-top:4px; padding:7px 9px; font-size:12px; }
-    .quiz-screen .hint { margin-top:4px; font-size:10px; line-height:1.25; }
-    .quiz-screen .answers { margin:0; gap:7px; }
-    .quiz-screen .answer { min-height:46px; padding:6px; border-radius:14px; font-size:13px; line-height:1.15; }
-    .quiz-screen .quiz-bottom { min-height:42px; display:grid; grid-template-columns:1fr; align-items:center; }
-    .quiz-screen .feedback { min-height:20px; margin:0; font-size:12px; line-height:1.2; }
-    .quiz-screen #continueBtn { margin:0; padding:10px; min-height:40px; }
-    @media (max-width:420px) {
-      .quiz-screen .question-card { grid-template-columns:minmax(100px,40%) minmax(0,1fr); gap:7px; }
-      .quiz-screen .hint { display:none; }
-    }
-    @media (max-height:680px) {
-      .quiz-screen { gap:4px; }
-      .quiz-screen .back-row { min-height:32px; }
-      .quiz-screen .back { width:32px; height:32px; font-size:18px; }
-      .quiz-screen .question-card { max-height:190px; padding:6px 8px; }
-      .quiz-screen .art-stage { max-height:165px; }
-      .quiz-screen .image-status, .quiz-screen .hint { display:none; }
-      .quiz-screen .word { font-size:21px; }
-      .quiz-screen .answer { min-height:40px; }
-      .quiz-screen .feedback { min-height:17px; font-size:11px; }
-    }
-    @media (orientation:landscape) and (max-height:520px) {
-      body.quiz-mode main { padding:5px 10px; }
-      .quiz-screen { grid-template-columns:40% 60%; grid-template-rows:auto minmax(0,1fr) auto; gap:5px 8px; }
-      .quiz-screen .back-row, .quiz-screen .quiz-head { grid-column:1 / -1; }
-      .quiz-screen .question-card { grid-column:1; grid-row:2 / 4; grid-template-columns:1fr; max-height:none; }
-      .quiz-screen .answers { grid-column:2; grid-row:2; align-self:center; }
-      .quiz-screen .quiz-bottom { grid-column:2; grid-row:3; }
-      .quiz-screen .art-stage { max-height:150px; }
+      .art-stage { grid-area: art; height: clamp(240px, 29vh, 380px); min-height: 0; margin: 0; }
+      .art-frame { width: min(100%, 480px); height: 100%; }
+      .image-status { grid-area: status; font-size: 14px; }
+      .question-card .tag { grid-area: tag; justify-self: center; font-size: 15px; }
+      .question-card .word { grid-area: word; margin: 0; font-size: clamp(40px, 6vw, 64px); }
+      .question-card #speakWord { grid-area: speak; justify-self: center; font-size: 17px; }
+      .question-card .hint { grid-area: hint; font-size: 14px; }
+      .question-card .swipe-hint { grid-area: swipe; font-size: 12px; }
+      .answer { min-height: 64px; font-size: 18px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; }
     }
-
-    /* CSS สำหรับฟีเจอร์ที่อัปเกกวดเพิ่มเติม */
-    .badge-display {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: linear-gradient(135deg, #fff0c7, #ffe4d9);
-      padding: 5px 12px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 850;
-      color: #a76600;
-      margin-top: 6px;
-      box-shadow: 0 4px 10px #ffe4d988;
-    }
-    .level-badge-home {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      margin-top: 5px;
-    }
-    .extra-modes-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 11px;
-      margin-bottom: 20px;
-    }
-    .extra-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 14px 10px;
-      border: 1px solid #e8e3f4;
-      border-radius: 18px;
-      background: white;
-      color: var(--ink);
-      font-weight: 850;
-      font-size: 14px;
-      box-shadow: 0 5px 15px #35256c0a;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .extra-btn:active {
-      transform: scale(0.97);
-    }
-    .extra-btn.challenge {
-      background: linear-gradient(135deg, #ffd3e2, #fff0f5);
-      border-color: #ffb6c1;
-      color: #b01e51;
-    }
-    .extra-btn.dict {
-      background: linear-gradient(135deg, #e1f5fe, #f0faff);
-      border-color: #b3e5fc;
-      color: #0277bd;
-    }
-    /* Dictionary Layout */
-    .dict-search-wrapper {
-      position: relative;
-      margin-bottom: 12px;
-    }
-    .dict-search {
-      width: 100%;
-      padding: 12px 15px;
-      border: 2px solid #eeeaf8;
-      border-radius: 15px;
-      font-size: 15px;
-      color: var(--ink);
-      outline: none;
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
-      transition: border-color 0.2s;
-    }
-    .dict-search:focus {
-      border-color: #9875fa;
-    }
-    .dict-filter-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      overflow-x: auto;
-      padding-bottom: 5px;
-    }
-    .dict-filter-btn {
-      padding: 7px 12px;
-      border: 1px solid #e8e3f4;
-      border-radius: 99px;
-      background: white;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .dict-filter-btn.active {
-      background: #6d5dfe;
-      color: white;
-      border-color: #6d5dfe;
-      box-shadow: 0 4px 10px #6d5dfe33;
-    }
-    .dict-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 11px;
-    }
-    .dict-card {
-      background: white;
-      border: 2px solid #eeeaf8;
-      border-radius: 20px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      position: relative;
-      box-shadow: 0 6px 18px #35256c06;
-      cursor: pointer;
-      transition: transform 0.18s, border-color 0.18s;
-    }
-    .dict-card:active {
-      transform: scale(0.96);
-    }
-    .dict-card.active {
-      border-color: #9875fa;
-      background: #faf9ff;
-    }
-    .dict-badges {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      display: flex;
-      gap: 3px;
-    }
-    .dict-badge {
-      font-size: 13px;
-    }
-    .dict-icon {
-      font-size: 32px;
-      margin-bottom: 5px;
-    }
-    .dict-en {
-      font-weight: 950;
-      font-size: 17px;
-      color: var(--ink);
-    }
-    .dict-th {
-      font-weight: 800;
-      font-size: 14px;
-      color: #6046d3;
-      margin-top: 2px;
-    }
-    .dict-no-results {
-      grid-column: 1 / -1;
-      padding: 40px 15px;
-      text-align: center;
-      color: var(--muted);
-      font-weight: 700;
-    }
   </style>
 </head>
 
 <body>
-<div class="floaters" aria-hidden="true"><span class="floater" style="left:8%;animation-delay:-2s">⭐</span><span class="floater" style="left:28%;animation-delay:-7s">✨</span><span class="floater" style="left:55%;animation-delay:-4s">🌈</span><span class="floater" style="left:82%;animation-delay:-9s">💫</span></div>
 <div class="app">
   <header>
     <div class="topbar">
-      <div class="brand">🌈 WORD ADVENTURE <small style="opacity:.75">V2</small></div>
+      <div class="brand">🌈 WORD ADVENTURE</div>
       <button class="sound-toggle" id="soundToggle" type="button">🔊 เสียงเปิด</button>
     </div>
     <div class="hero">
@@ -728,55 +333,9 @@
 <script>
 "use strict";
 
-// ข้อมูลสำรองกรณีรันเดี่ยวโดยไม่มีไฟล์ words.js
-if (typeof window.VOCAB_CATEGORIES === "undefined" || !Array.isArray(window.VOCAB_CATEGORIES)) {
-  window.VOCAB_CATEGORIES = [
-    {
-      id: "animals",
-      name: "สัตว์น่ารัก (Animals)",
-      icon: "🦁",
-      bg: "#fff0d6",
-      colors: ["#ffe4b5", "#ffd1dc"],
-      entries: [
-        { en: "Elephant", th: "ช้าง", icon: "🐘", image: "elephant.webp" },
-        { en: "Tiger", th: "เสือ", icon: "🐯", image: "tiger.webp" },
-        { en: "Dolphin", th: "โลมา", icon: "🐬", image: "dolphin.webp" },
-        { en: "Penguin", th: "เพนกวิน", icon: "🐧", image: "penguin.webp" },
-        { en: "Giraffe", th: "ยีราฟ", icon: "🦒", image: "giraffe.webp" },
-        { en: "Rabbit", th: "กระต่าย", icon: "🐰", image: "rabbit.webp" },
-        { en: "Monkey", th: "ลิง", icon: "🐵", image: "monkey.webp" },
-        { en: "Zebra", th: "ม้าลาย", icon: "🦓", image: "zebra.webp" },
-        { en: "Kangaroo", th: "จิงโจ้", icon: "🦘", image: "kangaroo.webp" },
-        { en: "Panda", th: "แพนด้า", icon: "🐼", image: "panda.webp" }
-      ]
-    },
-    {
-      id: "fruits",
-      name: "ผลไม้แสนอร่อย (Fruits)",
-      icon: "🍓",
-      bg: "#ffe6ee",
-      colors: ["#ffd6e7", "#fff1b8"],
-      entries: [
-        { en: "Apple", th: "แอปเปิล", icon: "🍎", image: "apple.webp" },
-        { en: "Banana", th: "กล้วย", icon: "🍌", image: "banana.webp" },
-        { en: "Watermelon", th: "แตงโม", icon: "🍉", image: "watermelon.webp" },
-        { en: "Strawberry", th: "สตรอว์เบอร์รี", icon: "🍓", image: "strawberry.webp" },
-        { en: "Pineapple", th: "สับปะรด", icon: "🍍", image: "pineapple.webp" },
-        { en: "Mango", th: "มะม่วง", icon: "🥭", image: "mango.webp" },
-        { en: "Orange", th: "ส้ม", icon: "🍊", image: "orange.webp" },
-        { en: "Grapes", th: "องุ่น", icon: "🍇", image: "grapes.webp" },
-        { en: "Peach", th: "พีช", icon: "🍑", image: "peach.webp" },
-        { en: "Cherry", th: "เชอร์รี", icon: "🍒", image: "cherry.webp" }
-      ]
-    }
-  ];
-}
-if (typeof window.TOTAL_WORDS === "undefined") {
-  window.TOTAL_WORDS = window.VOCAB_CATEGORIES.reduce((sum, cat) => sum + (Array.isArray(cat.entries) ? cat.entries.length : 0), 0);
-}
-
-const SAVE_KEY = "word-adventure-progress-v2";
+const SAVE_KEY = "word-adventure-progress-v1";
 const IMAGE_FOLDER = "./images/";
+const IMAGE_EXTENSIONS = new Set(["webp", "png", "jpg", "jpeg"]);
 const main = document.getElementById("main");
 
 let progress = loadProgress();
@@ -785,31 +344,15 @@ let activeLevel = 0;
 let quiz = null;
 let soundEnabled = true;
 let audioContext = null;
-let combo = 0;
-let visualMode = "photo";
-try {
-  visualMode = localStorage.getItem("word-adventure-visual-mode") || "photo";
-} catch (e) {}
-
-// สถานะการสุ่มเล่น Challenge ประจำวัน
-let isDailyChallenge = false;
-
-// ตัวกรองของ Dictionary
-let currentDictFilter = "all";
-let dictSearchQuery = "";
-
-// แทร็กหน้าจอปัจจุบันและประวัติการย้อนกลับ
-let currentScreen = "home";
-let lastHomeBackPress = 0;
 
 function loadProgress() {
   try {
     const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
     return saved && typeof saved === "object"
-      ? { cleared: saved.cleared || {}, stars: Number(saved.stars) || 0, xp: Number(saved.xp) || 0, bestCombo: Number(saved.bestCombo) || 0, unlocked: saved.unlocked || {}, practiced: saved.practiced || {} }
-      : { cleared: {}, stars: 0, xp: 0, bestCombo: 0, unlocked: {}, practiced: {} };
+      ? { cleared: saved.cleared || {}, stars: Number(saved.stars) || 0 }
+      : { cleared: {}, stars: 0 };
   } catch {
-    return { cleared: {}, stars: 0, xp: 0, bestCombo: 0, unlocked: {}, practiced: {} };
+    return { cleared: {}, stars: 0 };
   }
 }
 
@@ -819,21 +362,6 @@ function saveProgress() {
   } catch (error) {
     console.warn("บันทึกความคืบหน้าไม่ได้", error);
   }
-}
-
-// คำนวณเลเวลและตราเกียรติยศจาก XP
-function getPlayerLevel(xp) {
-  return Math.floor(xp / 300) + 1; // เลเวลอัปทุก 300 XP เพื่อความท้าทายที่น่ารักสำหรับเด็ก
-}
-
-function getPlayerBadge(level) {
-  if (level >= 10) return { icon: "👑", name: "ราชาผู้รอบรู้สูงสุด" };
-  if (level >= 7) return { icon: "🧙‍♂️", name: "มหาจอมเวทคำศัพท์" };
-  if (level >= 5) return { icon: "👑", name: "ราชาคำศัพท์" };
-  if (level >= 4) return { icon: "🦅", name: "อัศวินคำศัพท์" };
-  if (level >= 3) return { icon: "🐯", name: "นักล่าคำศัพท์" };
-  if (level >= 2) return { icon: "🐨", name: "ผู้ฝึกฝนคำศัพท์" };
-  return { icon: "🦊", name: "นักเดินทางฝึกหัด" };
 }
 
 function escapeHTML(value) {
@@ -897,35 +425,6 @@ function playNote(frequency, start, duration, volume = 0.1, type = "triangle") {
   oscillator.stop(start + duration + 0.03);
 }
 
-// พัฒนาเอฟเฟกต์เสียงตอบรับเพิ่มเติม (Interactive Sound Effects)
-function playFlipSound() {
-  if (!soundEnabled) return;
-  const ctx = getAudioContext();
-  if (!ctx) return;
-  const now = ctx.currentTime;
-  playNote(380, now, 0.04, 0.04, "triangle");
-  playNote(220, now + 0.04, 0.06, 0.03, "sine");
-}
-
-function playSwipeSound() {
-  if (!soundEnabled) return;
-  const ctx = getAudioContext();
-  if (!ctx) return;
-  const now = ctx.currentTime;
-  const duration = 0.14;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(550, now);
-  osc.frequency.exponentialRampToValueAtTime(120, now + duration);
-  gain.gain.setValueAtTime(0.06, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + duration + 0.02);
-}
-
 function playApplause() {
   if (!soundEnabled) return;
   const ctx = getAudioContext();
@@ -986,7 +485,7 @@ function playWrongSound() {
     const oscillator = ctx.createOscillator();
     const gain = ctx.createGain();
 
-    oscillator.type = "sawtooth";
+    oscillator.type = "triangle";
     oscillator.frequency.setValueAtTime(index === 0 ? 620 : 520, start);
     oscillator.frequency.exponentialRampToValueAtTime(210, start + 0.18);
     gain.gain.setValueAtTime(0.001, start);
@@ -997,7 +496,7 @@ function playWrongSound() {
     gain.connect(ctx.destination);
     oscillator.start(start);
     oscillator.stop(start + 0.22);
-  });
+  }
 }
 
 function playLevelSound() {
@@ -1012,14 +511,6 @@ function playLevelSound() {
   window.setTimeout(playApplause, 350);
 }
 
-function speakEnglish(word) {
-  return speak(word, "en-US", 0.78);
-}
-
-function speakThai(text) {
-  return speak(text, "th-TH", 0.85);
-}
-
 function speak(text, language, rate) {
   if (!("speechSynthesis" in window)) return false;
 
@@ -1031,6 +522,77 @@ function speak(text, language, rate) {
   utterance.volume = soundEnabled ? 1 : 0;
   window.speechSynthesis.speak(utterance);
   return true;
+}
+
+function speakEnglish(word) {
+  return speak(word, "en-US", 0.78);
+}
+
+function speakThai(text) {
+  return speak(text, "th-TH", 0.85);
+}
+
+/*
+  แสดงภาพเฉพาะเมื่อ:
+  1) ระบุ image ใน words.js
+  2) ระบุ imageReviewed: true หลังตรวจภาพด้วยคนแล้ว
+  3) ชื่อไฟล์ตรงกับคำศัพท์ เช่น guinea pig → guinea-pig.webp
+  4) ไฟล์ภาพโหลดได้จริง
+*/
+function getReviewedImage(question) {
+  if (question.imageReviewed !== true || typeof question.image !== "string") {
+    return { ok: false, reason: "คำนี้ยังไม่มีภาพที่ตรวจสอบและอนุมัติแล้ว" };
+  }
+
+  const filename = question.image.split(/[\\/]/).pop();
+  const parts = filename.split(".");
+  const extension = parts.pop()?.toLowerCase();
+  const filenameStem = parts.join(".").toLowerCase();
+
+  if (!filename || !IMAGE_EXTENSIONS.has(extension)) {
+    return { ok: false, reason: "ชนิดหรือชื่อไฟล์ภาพไม่ถูกต้อง" };
+  }
+
+  if (filenameStem !== slugify(question.en)) {
+    return { ok: false, reason: `ชื่อภาพไม่ตรงกับคำศัพท์ ${question.en}` };
+  }
+
+  return { ok: true, url: IMAGE_FOLDER + filename };
+}
+
+function setWordImage(question) {
+  const img = document.getElementById("wordPhoto");
+  const fallback = document.getElementById("imageFallback");
+  const status = document.getElementById("imageStatus");
+  if (!img || !fallback || !status) return;
+
+  const checked = getReviewedImage(question);
+
+  img.classList.remove("visible");
+  fallback.hidden = false;
+  img.removeAttribute("src");
+
+  if (!checked.ok) {
+    status.textContent = "ใช้ไอคอนสำรอง: " + checked.reason;
+    return;
+  }
+
+  img.alt = `ภาพที่ตรวจแล้วสำหรับคำศัพท์ ${question.en}`;
+
+  img.onload = () => {
+    img.classList.add("visible");
+    fallback.hidden = true;
+    status.textContent = `ภาพที่ตรวจแล้ว: ${question.en}`;
+  };
+
+  img.onerror = () => {
+    img.removeAttribute("src");
+    img.classList.remove("visible");
+    fallback.hidden = false;
+    status.textContent = `ไม่พบไฟล์ภาพ ${question.image} — ใช้ไอคอนสำรอง`;
+  };
+
+  img.src = checked.url;
 }
 
 function launchFireworks() {
@@ -1077,9 +639,8 @@ function launchFireworks() {
   }
 
   function burst(rocket) {
-    const count = 58;
-    for (let i = 0; i < count; i++) {
-      const angle = Math.PI * 2 * i / count;
+    for (let i = 0; i < 58; i++) {
+      const angle = Math.PI * 2 * i / 58;
       const speed = 1.5 + Math.random() * 5.2;
       particles.push({
         x: rocket.x,
@@ -1156,134 +717,14 @@ function launchFireworks() {
   animationId = requestAnimationFrame(frame);
 }
 
-function renderQuestionVisual(question, mode = visualMode) {
-  const img = document.getElementById("wordPhoto");
-  const svgContainer = document.getElementById("svgContainer");
-  const fallback = document.getElementById("imageFallback");
-  const status = document.getElementById("imageStatus");
-  if (!img || !svgContainer || !fallback || !status) return;
-
-  img.onload = null;
-  img.onerror = null;
-  img.removeAttribute("src");
-  img.classList.remove("visible");
-  svgContainer.classList.remove("visible");
-  svgContainer.replaceChildren();
-  fallback.hidden = true;
-
-  const hasSVG = typeof question.svg === "string" && question.svg.trim().startsWith("<svg") && question.svg.includes("</svg>");
-  const showSVG = () => {
-    if (hasSVG) {
-      const template = document.createElement("template");
-      template.innerHTML = question.svg.trim();
-      svgContainer.replaceChildren(template.content.cloneNode(true));
-      svgContainer.classList.add("visible");
-      status.textContent = `SVG Illustration · ${question.en}`;
-    } else {
-      fallback.hidden = false;
-      status.textContent = "แสดงไอคอนสำรอง";
-    }
-  };
-
-  if (mode === "svg") {
-    showSVG();
-    updateVisualSwitch("svg");
-    return;
-  }
-
-  const filename = question.image || `${slugify(question.en)}.webp`;
-  const safeFilename = filename.replace(/\\/g, "/").replace(/\.\.\//g, "");
-  img.alt = `ภาพ AI สมจริงแบบเต็มตัวสำหรับคำศัพท์ ${question.en}`;
-  img.onload = () => {
-    svgContainer.classList.remove("visible");
-    fallback.hidden = true;
-    img.classList.add("visible");
-    status.textContent = `ภาพ AI สมจริง · ${question.en}`;
-  };
-  img.onerror = () => {
-    img.classList.remove("visible");
-    showSVG();
-    updateVisualSwitch("svg");
-  };
-  img.src = filename.startsWith("http") ? filename : IMAGE_FOLDER + safeFilename;
-  updateVisualSwitch("photo");
-}
-
-function updateVisualSwitch(mode) {
-  document.querySelectorAll("[data-visual-mode]").forEach(button => {
-    button.classList.toggle("active", button.dataset.visualMode === mode);
-    button.setAttribute("aria-pressed", button.dataset.visualMode === mode ? "true" : "false");
-  });
-}
-
-function setWordImage(question) {
-  renderQuestionVisual(question, visualMode);
-}
-
-function leaveQuizMode() {
-  document.body.classList.remove("quiz-mode");
-}
-
-// -------------------------------------------------------------
-// ระบบนำทาง SPA Routing ด้วย HTML5 History API (Flawless Navigation)
-// -------------------------------------------------------------
-function navigateTo(screen, data = {}, replace = false) {
-  currentScreen = screen;
-  const state = { screen, ...data };
-  try {
-    if (replace) {
-      history.replaceState(state, "");
-    } else {
-      history.pushState(state, "");
-    }
-  } catch (e) {
-    console.warn("History navigation failed", e);
-  }
-}
-
-function renderHome(pushHistory = true) {
-  leaveQuizMode();
-  document.body.classList.remove("flash-fit");
-  if (pushHistory) {
-    navigateTo("home");
-  } else {
-    currentScreen = "home";
-  }
-
+function renderHome() {
   const totalWords = VOCAB_CATEGORIES.reduce((sum, category) => sum + category.entries.length, 0);
   const totalLevels = VOCAB_CATEGORIES.reduce((sum, category) => sum + Math.ceil(category.entries.length / 10), 0);
 
-  // คำนวณ Level และตราสัญลักษณ์ปัจจุบัน
-  const level = getPlayerLevel(progress.xp);
-  const badge = getPlayerBadge(level);
-  const xpInCurrentLevel = progress.xp % 300;
-  const xpPercent = Math.min(Math.round((xpInCurrentLevel / 300) * 100), 100);
-
   main.innerHTML = `
-    <div class="stats v2-stats">
-      <div class="stat">
-        <div class="stat-label">⭐ XP รวม</div>
-        <div class="stat-value">${progress.xp}</div>
-        <div class="level-badge-home">
-          <span class="badge-display">${badge.icon} ${badge.name}</span>
-          <div class="xp-track" style="width: 100%;"><div class="xp-fill" style="width:${xpPercent}%"></div></div>
-          <div style="font-size:10px; color:var(--muted); margin-top:3px;">Lv. ${level} (${xpInCurrentLevel}/300)</div>
-        </div>
-      </div>
-      <div class="stat"><div class="stat-label">🏆 ถ้วย</div><div class="stat-value">${progress.stars}</div><div class="xo">Adventure wins</div></div>
-      <div class="stat"><div class="stat-label">🔥 Combo</div><div class="stat-value">${progress.bestCombo}</div><div class="xo">สถิติสูงสุด</div></div>
-    </div>
-
-    <!-- แถบเมนูพิเศษ: Daily Challenge & Dictionary -->
-    <div class="extra-modes-grid">
-      <button class="extra-btn challenge" id="dailyChallengeBtn">🌟 ควิซสุ่มประจำวัน</button>
-      <button class="extra-btn dict" id="dictionaryBtn">📖 คลังคำศัพท์สะสม</button>
-    </div>
-
-    <div class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:16px;background:linear-gradient(135deg,#fff,#f1edff)"><span style="font-size:35px">🗺️</span><div><b>เส้นทางนักผจญภัย</b><div class="note">ผ่านแล้ว ${totalCleared()} จาก ${totalLevels} ด่าน · ${Math.round(totalCleared()/Math.max(1,totalLevels)*100)}%</div></div></div>
-    <div class="mode-grid">
-      <button class="mode-card quiz" id="quizMode"><span class="mode-icon">🎯</span>Adventure Quiz<span class="mode-sub">ตอบคำถาม สะสม XP และถ้วย</span></button>
-      <button class="mode-card flash" id="flashMode"><span class="mode-icon">🃏</span>Flash Cards<span class="mode-sub">ดูภาพ พลิกการ์ด และฟังเสียง</span></button>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">🏆 ถ้วยสะสม</div><div class="stat-value">${progress.stars}</div></div>
+      <div class="stat"><div class="stat-label">✅ ด่านผ่าน</div><div class="stat-value">${totalCleared()} / ${totalLevels}</div></div>
     </div>
     <h2 class="section-title">เลือกหมวดหมู่ · ${totalWords} คำ</h2>
     <div class="category-grid">
@@ -1300,474 +741,17 @@ function renderHome(pushHistory = true) {
           </button>`;
       }).join("")}
     </div>
-    <p class="note">แตะคำศัพท์เพื่อฟังเสียงอังกฤษ แตะตัวเลือกเพื่อฟังคำแปลไทย แล้วแตะตัวเลือกเดิมอีกครั้งเพื่อตอบ</p>
+    <p class="note">แตะตัวเลือกครั้งแรกเพื่อฟังคำแปลไทย แตะซ้ำเพื่อตอบ</p>
   `;
-
-  document.getElementById("flashMode").addEventListener("click", () => renderFlashCategories(true));
-  document.getElementById("quizMode").addEventListener("click", () => main.querySelector(".section-title")?.scrollIntoView({ behavior: "smooth" }));
-  document.getElementById("dailyChallengeBtn").addEventListener("click", startDailyChallenge);
-  document.getElementById("dictionaryBtn").addEventListener("click", () => renderDictionary(true));
 
   main.querySelectorAll("[data-category]").forEach(button => {
-    button.addEventListener("click", () => renderLevels(button.dataset.category, true));
+    button.addEventListener("click", () => renderLevels(button.dataset.category));
   });
 }
 
-// -------------------------------------------------------------
-// ระบบ Daily Challenge (ควิซพิเศษท้าทายประจำวัน)
-// -------------------------------------------------------------
-function startDailyChallenge() {
-  isDailyChallenge = true;
-  let allEntries = [];
-  VOCAB_CATEGORIES.forEach(cat => {
-    cat.entries.forEach(word => {
-      allEntries.push({
-        ...word,
-        categoryColors: cat.colors,
-        categoryIcon: cat.icon,
-        categoryName: cat.name,
-        categoryId: cat.id
-      });
-    });
-  });
-
-  if (allEntries.length === 0) return;
-  const selectedWords = shuffle(allEntries).slice(0, 10);
-
-  activeCategory = {
-    id: "daily-challenge",
-    name: "ควิซสุ่มประจำวัน",
-    icon: "🌟",
-    colors: ["#ffd3e2", "#f0faff"],
-    entries: selectedWords
-  };
-
-  activeLevel = -1; 
-  combo = 0;
-  quiz = { questions: selectedWords, index: 0, locked: false };
-  
-  // ตั้งค่า History State สำหรับควิซประจำวัน
-  navigateTo("quiz", { isDailyChallenge: true, categoryId: "daily-challenge" });
-  renderQuestion(false);
-}
-
-
-// -------------------------------------------------------------
-// คลังสะสมคำศัพท์ (Vocabulary Dictionary Gallery)
-// -------------------------------------------------------------
-function renderDictionary(pushHistory = true) {
-  leaveQuizMode();
-  document.body.classList.remove("flash-fit");
-  if (pushHistory) {
-    navigateTo("dict");
-  } else {
-    currentScreen = "dict";
-  }
-
-  // รวบรวมคำศัพท์ทั้งหมด
-  let allWords = [];
-  VOCAB_CATEGORIES.forEach(cat => {
-    cat.entries.forEach(entry => {
-      allWords.push({
-        ...entry,
-        catId: cat.id,
-        catIcon: cat.icon,
-        catName: cat.name
-      });
-    });
-  });
-
-  // ทำการกรองและค้นหาคำศัพท์
-  let filtered = allWords.filter(word => {
-    if (currentDictFilter === "cleared") {
-      return progress.unlocked?.[`${word.catId}:${word.en}`];
-    } else if (currentDictFilter === "practiced") {
-      return progress.practiced?.[`${word.catId}:${word.en.toLowerCase()}`];
-    } else if (currentDictFilter === "unpracticed") {
-      return !progress.practiced?.[`${word.catId}:${word.en.toLowerCase()}`] && !progress.unlocked?.[`${word.catId}:${word.en}`];
-    }
-    return true;
-  });
-
-  if (dictSearchQuery.trim() !== "") {
-    const q = dictSearchQuery.toLowerCase().trim();
-    filtered = filtered.filter(w => w.en.toLowerCase().includes(q) || w.th.includes(q));
-  }
-
-  main.innerHTML = `
-    <div class="back-row">
-      <button class="back" id="dictHome" aria-label="กลับ">‹</button>
-      <h2>📖 คลังสะสมคำศัพท์</h2>
-    </div>
-
-    <!-- กล่องค้นหาคำศัพท์ -->
-    <div class="dict-search-wrapper">
-      <input type="text" class="dict-search" id="dictSearchInput" placeholder="🔍 ค้นหาคำศัพท์อังกฤษ หรือ ไทย..." value="${escapeHTML(dictSearchQuery)}">
-    </div>
-
-    <!-- แถบตัวเลือกตัวกรอง -->
-    <div class="dict-filter-bar">
-      <button class="dict-filter-btn ${currentDictFilter === 'all' ? 'active' : ''}" data-filter="all">ทั้งหมด (${allWords.length})</button>
-      <button class="dict-filter-btn ${currentDictFilter === 'cleared' ? 'active' : ''}" data-filter="cleared">ผ่านควิซแล้ว 🏆</button>
-      <button class="dict-filter-btn ${currentDictFilter === 'practiced' ? 'active' : ''}" data-filter="practiced">เคยเล่น Flash Cards 🃏</button>
-      <button class="dict-filter-btn ${currentDictFilter === 'unpracticed' ? 'active' : ''}" data-filter="unpracticed">ยังไม่เคยฝึก 🦊</button>
-    </div>
-
-    <!-- กริดคำศัพท์สะสม -->
-    <div class="dict-grid">
-      ${filtered.length === 0 ? `
-        <div class="dict-no-results">
-          <span style="font-size:35px">🔍</span>
-          <div style="margin-top:10px">ไม่พบคำศัพท์ที่ค้นหา</div>
-        </div>
-      ` : filtered.map(word => {
-        const isQuizCleared = progress.unlocked?.[`${word.catId}:${word.en}`];
-        const isCardPracticed = progress.practiced?.[`${word.catId}:${word.en.toLowerCase()}`];
-        return `
-          <div class="dict-card" data-en="${escapeHTML(word.en)}" data-th="${escapeHTML(word.th)}">
-            <div class="dict-badges">
-              ${isQuizCleared ? '<span class="dict-badge" title="ผ่านควิซแล้ว">🏆</span>' : ''}
-              ${isCardPracticed ? '<span class="dict-badge" title="เคยเล่น Flash Cards">🃏</span>' : ''}
-            </div>
-            <div class="dict-icon">${word.icon || word.catIcon}</div>
-            <div class="dict-en">${escapeHTML(word.en)}</div>
-            <div class="dict-th">${escapeHTML(word.th)}</div>
-            <div style="font-size:10px; color:var(--muted); margin-top:5px;">หมวด ${escapeHTML(word.catName)}</div>
-          </div>
-        `;
-      }).join("")}
-    </div>
-  `;
-
-  // บันทึกและดักจับเหตุการณ์คลิกเลือกคำศัพท์ใน Dictionary
-  document.getElementById("dictHome").addEventListener("click", () => {
-    dictSearchQuery = "";
-    currentDictFilter = "all";
-    history.back();
-  });
-
-  const searchInput = document.getElementById("dictSearchInput");
-  searchInput.addEventListener("input", (e) => {
-    dictSearchQuery = e.target.value;
-    renderDictionary(false);
-    const input = document.getElementById("dictSearchInput");
-    input.focus();
-    input.setSelectionRange(input.value.length, input.value.length);
-  });
-
-  main.querySelectorAll("[data-filter]").forEach(btn => {
-    btn.addEventListener("click", (e) => {
-      currentDictFilter = e.target.dataset.filter;
-      renderDictionary(false);
-    });
-  });
-
-  main.querySelectorAll(".dict-card").forEach(card => {
-    card.addEventListener("click", () => {
-      const en = card.dataset.en;
-      speakEnglish(en);
-      card.classList.add("active");
-      setTimeout(() => card.classList.remove("active"), 300);
-    });
-  });
-}
-
-
-function flashKey(categoryId, word) {
-  return `${categoryId}:${String(word).toLowerCase()}`;
-}
-
-function isPracticed(categoryId, word) {
-  return Boolean(progress.practiced?.[flashKey(categoryId, word)]);
-}
-
-function markFlashPracticed(entry) {
-  if (!progress.practiced) progress.practiced = {};
-  const key = flashKey(flashCategory.id, entry.en);
-  if (!progress.practiced[key]) {
-    progress.practiced[key] = Date.now();
-    saveProgress();
-  }
-  updateFlashPracticeUI();
-}
-
-function practicedCount(categoryId = null) {
-  if (!progress.practiced) return 0;
-  return Object.keys(progress.practiced).filter(key => !categoryId || key.startsWith(`${categoryId}:`)).length;
-}
-
-function updateFlashPracticeUI() {
-  if (!flashCategory || !flashDeck.length) return;
-  const entry = flashDeck[flashIndex];
-  const badge = document.getElementById("practiceBadge");
-  const counter = document.getElementById("practiceCounter");
-  const fill = document.getElementById("flashProgressFill");
-  if (badge) {
-    const done = isPracticed(flashCategory.id, entry.en);
-    badge.textContent = done ? "✅ ฝึกแล้ว" : "○ ยังไม่ได้ฝึก";
-    badge.classList.toggle("practice-mark", done);
-  }
-  const count = practicedCount(flashCategory.id);
-  if (counter) counter.textContent = `ฝึกแล้ว ${count} / ${flashCategory.entries.length} คำ`;
-  if (fill) fill.style.width = `${(count / Math.max(1, flashCategory.entries.length)) * 100}%`;
-}
-
-let flashDeck = [];
-let flashIndex = 0;
-let flashCategory = null;
-
-function renderFlashCategories(pushHistory = true) {
-  leaveQuizMode();
-  document.body.classList.remove("flash-fit");
-  if (pushHistory) {
-    navigateTo("flash-categories");
-  } else {
-    currentScreen = "flash-categories";
-  }
-  const totalWords = typeof TOTAL_WORDS === "number" && TOTAL_WORDS > 0
-    ? TOTAL_WORDS
-    : VOCAB_CATEGORIES.reduce((sum, category) => sum + category.entries.length, 0);
-
-  main.innerHTML = `
-    <div class="back-row"><button class="back" id="flashHome" aria-label="กลับ">‹</button><h2>🃏 Flash Cards</h2></div>
-    <p class="note">เลือกหมวดแล้วแตะการ์ดเพื่อดูคำแปล ปัดซ้ายเพื่อไปคำถัดไป ปัดขวาเพื่อย้อนกลับ</p>
-    <div class="practice-summary">
-      <div class="practice-box"><span class="stat-label">✅ ฝึกแล้วทั้งหมด</span><strong>${practicedCount()} / ${totalWords}</strong></div>
-      <div class="practice-box"><span class="stat-label">📈 ความคืบหน้า</span><strong>${Math.round(practicedCount() / Math.max(1, totalWords) * 100)}%</strong></div>
-    </div>
-    <div class="category-grid">
-      ${VOCAB_CATEGORIES.map(category => `
-        <button class="category" data-flash-category="${escapeHTML(category.id)}">
-          <span class="cat-icon" style="background:${category.bg}">${category.icon}</span>
-          <span><span class="cat-name">${escapeHTML(category.name)}</span><span class="cat-info">${practicedCount(category.id)} / ${category.entries.length} คำฝึกแล้ว</span></span>
-          <span class="cat-right">เริ่ม ›</span>
-        </button>`).join("")}
-    </div>`;
-  document.getElementById("flashHome").addEventListener("click", () => history.back());
-  main.querySelectorAll("[data-flash-category]").forEach(button => {
-    button.addEventListener("click", () => startFlashCards(button.dataset.flashCategory));
-  });
-}
-
-function startFlashCards(categoryId, shuffleDeck = false) {
-  flashCategory = VOCAB_CATEGORIES.find(category => category.id === categoryId);
-  if (!flashCategory) return;
-  flashDeck = shuffleDeck ? shuffle(flashCategory.entries) : [...flashCategory.entries];
-  flashIndex = 0;
-  
-  // นำทางและบันทึกประวัติการเปลี่ยนการ์ดใบแรก
-  navigateTo("flash-card", { categoryId: flashCategory.id, flashIndex: 0 });
-  renderFlashCard(false);
-}
-
-function renderFlashCard(pushHistory = true) {
-  leaveQuizMode();
-  document.body.classList.add("flash-fit");
-  if (pushHistory) {
-    navigateTo("flash-card", { categoryId: flashCategory.id, flashIndex });
-  } else {
-    currentScreen = "flash-card";
-  }
-  window.scrollTo(0, 0);
-
-  const entry = flashDeck[flashIndex];
-  const filename = entry.image || `${slugify(entry.en)}.webp`;
-  const image = filename.startsWith("http") ? filename : `${IMAGE_FOLDER}${filename}`;
-
-  main.innerHTML = `
-    <div class="flash-screen">
-      <div class="back-row">
-        <button class="back" id="flashBack" aria-label="กลับ">‹</button>
-        <h2>${flashCategory.icon} ${escapeHTML(flashCategory.name)}</h2>
-      </div>
-      <div class="flash-toolbar">
-        <span>
-          <span class="pill">ใบที่ ${flashIndex + 1} / ${flashDeck.length}</span>
-          <span class="practiced-badge" id="practiceBadge">○ ยังไม่ได้ฝึก</span>
-        </span>
-        <button class="mini-btn" id="shuffleFlash" type="button">🔀 สุ่มใหม่</button>
-      </div>
-      <div>
-        <div class="flash-head-meta">
-          <span id="practiceCounter">ฝึกแล้ว ${practicedCount(flashCategory.id)} / ${flashCategory.entries.length} คำ</span>
-          <span>👈 ปัดขวาไปซ้าย เพื่อไปคำถัดไป</span>
-        </div>
-        <div class="progress-track" style="margin-top:4px">
-          <div class="progress-fill" id="flashProgressFill" style="width:${(practicedCount(flashCategory.id) / Math.max(1, flashCategory.entries.length)) * 100}%"></div>
-        </div>
-      </div>
-      <div class="flash-wrap" id="flashWrap">
-        <button class="flash-card" id="flashCard" type="button" aria-label="แตะเพื่อพลิกการ์ด หรือปัดซ้าย-ขวาเพื่อเปลี่ยนคำ">
-          <span class="flash-face flash-front">
-            <span class="flash-media">
-              <img class="flash-photo" id="flashPhotoImg" src="${escapeHTML(image)}" alt="ภาพ AI สมจริงสำหรับ ${escapeHTML(entry.en)}">
-              <span class="flash-fallback-icon" id="flashFallbackIcon" hidden>${entry.icon || flashCategory.icon}</span>
-            </span>
-            <span class="flash-word">${escapeHTML(entry.en)}</span>
-            <span class="flash-tip">แตะการ์ดเพื่อพลิกดูคำแปล · ปัดซ้ายไปคำถัดไป</span>
-          </span>
-          <span class="flash-face flash-back">
-            <span style="font-size:clamp(54px,12vh,76px);line-height:1">${entry.icon || flashCategory.icon}</span>
-            <span class="flash-thai">${escapeHTML(entry.th)}</span>
-            <span class="flash-word" style="font-size:clamp(20px,3.5vh,26px)">${escapeHTML(entry.en)}</span>
-            <span class="flash-tip">แตะอีกครั้งเพื่อกลับด้านหน้า · ปัดซ้ายไปคำถัดไป</span>
-          </span>
-        </button>
-      </div>
-      <div class="flash-controls">
-        <button class="flash-nav" id="prevFlash" type="button" aria-label="คำก่อนหน้า">‹</button>
-        <button class="flash-action" id="speakFlash" type="button">🔊 ฟังเสียงภาษาอังกฤษ</button>
-        <button class="flash-nav" id="nextFlash" type="button" aria-label="คำถัดไป">›</button>
-      </div>
-    </div>`;
-
-  const flashPhotoImg = document.getElementById("flashPhotoImg");
-  const flashFallbackIcon = document.getElementById("flashFallbackIcon");
-  if (flashPhotoImg && flashFallbackIcon) {
-    flashPhotoImg.onerror = () => {
-      flashPhotoImg.hidden = true;
-      flashFallbackIcon.hidden = false;
-    };
-  }
-
-  const card = document.getElementById("flashCard");
-  let startX = 0;
-  let startY = 0;
-  let deltaX = 0;
-  let isTracking = false;
-  let didSwipe = false;
-
-  function onTouchStart(clientX, clientY) {
-    startX = clientX;
-    startY = clientY;
-    deltaX = 0;
-    isTracking = true;
-    didSwipe = false;
-  }
-
-  function onTouchMove(clientX, clientY) {
-    if (!isTracking) return;
-    const dx = clientX - startX;
-    const dy = clientY - startY;
-    if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
-      deltaX = dx;
-    }
-  }
-
-  function onTouchEnd() {
-    if (!isTracking) return;
-    isTracking = false;
-    const SWIPE_THRESHOLD = 45;
-    if (deltaX <= -SWIPE_THRESHOLD) {
-      // ปัดจากขวาไปซ้าย -> คำถัดไป (Next)
-      didSwipe = true;
-      card.classList.add("swipe-left");
-      window.setTimeout(() => {
-        // อัปเดตข้อมูลบนหน้าเดิมโดยตรง (ไม่ผลัก entry ประวัติใหม่สะสมจนปุ่ม Back เสีย)
-        flashIndex = (flashIndex + 1) % flashDeck.length;
-        playSwipeSound();
-        try {
-          history.replaceState({ screen: "flash-card", categoryId: flashCategory.id, flashIndex }, "");
-        } catch(e){}
-        renderFlashCard(false);
-      }, 150);
-    } else if (deltaX >= SWIPE_THRESHOLD) {
-      // ปัดจากซ้ายไปขวา -> คำก่อนหน้า (Prev)
-      didSwipe = true;
-      card.classList.add("swipe-right");
-      window.setTimeout(() => {
-        flashIndex = (flashIndex - 1 + flashDeck.length) % flashDeck.length;
-        playSwipeSound();
-        try {
-          history.replaceState({ screen: "flash-card", categoryId: flashCategory.id, flashIndex }, "");
-        } catch(e){}
-        renderFlashCard(false);
-      }, 150);
-    }
-    deltaX = 0;
-  }
-
-  card.addEventListener("touchstart", e => {
-    if (e.touches.length === 1) {
-      onTouchStart(e.touches[0].clientX, e.touches[0].clientY);
-    }
-  }, { passive: true });
-
-  card.addEventListener("touchmove", e => {
-    if (e.touches.length === 1) {
-      onTouchMove(e.touches[0].clientX, e.touches[0].clientY);
-    }
-  }, { passive: true });
-
-  card.addEventListener("touchend", () => {
-    onTouchEnd();
-  });
-
-  // รองรับการลากด้วยเมาส์บนคอมพิวเตอร์ด้วย
-  card.addEventListener("mousedown", e => {
-    onTouchStart(e.clientX, e.clientY);
-  });
-  card.addEventListener("mousemove", e => {
-    onTouchMove(e.clientX, e.clientY);
-  });
-  card.addEventListener("mouseup", () => {
-    onTouchEnd();
-  });
-  card.addEventListener("mouseleave", () => {
-    isTracking = false;
-    deltaX = 0;
-  });
-
-  card.addEventListener("click", () => {
-    if (didSwipe) {
-      didSwipe = false;
-      return;
-    }
-    playFlipSound();
-    card.classList.toggle("flipped");
-    markFlashPracticed(entry);
-  });
-
-  document.getElementById("speakFlash").addEventListener("click", () => {
-    speakEnglish(entry.en);
-    markFlashPracticed(entry);
-  });
-  document.getElementById("flashBack").addEventListener("click", () => history.back());
-  document.getElementById("shuffleFlash").addEventListener("click", () => {
-    startFlashCards(flashCategory.id, true);
-  });
-  document.getElementById("prevFlash").addEventListener("click", () => {
-    flashIndex = (flashIndex - 1 + flashDeck.length) % flashDeck.length;
-    playSwipeSound();
-    try {
-      history.replaceState({ screen: "flash-card", categoryId: flashCategory.id, flashIndex }, "");
-    } catch(e){}
-    renderFlashCard(false);
-  });
-  document.getElementById("nextFlash").addEventListener("click", () => {
-    flashIndex = (flashIndex + 1) % flashDeck.length;
-    playSwipeSound();
-    try {
-      history.replaceState({ screen: "flash-card", categoryId: flashCategory.id, flashIndex }, "");
-    } catch(e){}
-    renderFlashCard(false);
-  });
-  updateFlashPracticeUI();
-}
-
-function renderLevels(categoryId, pushHistory = true) {
-  leaveQuizMode();
-  document.body.classList.remove("flash-fit");
+function renderLevels(categoryId) {
   activeCategory = VOCAB_CATEGORIES.find(category => category.id === categoryId);
-  if (!activeCategory) {
-    renderHome();
-    return;
-  }
-  if (pushHistory) {
-    navigateTo("levels", { categoryId });
-  } else {
-    currentScreen = "levels";
-  }
+  if (!activeCategory) return;
 
   const cleared = clearedLevels(categoryId);
   const count = Math.ceil(activeCategory.entries.length / 10);
@@ -1777,124 +761,125 @@ function renderLevels(categoryId, pushHistory = true) {
       <button class="back" id="goHome" aria-label="กลับ">‹</button>
       <h2>${activeCategory.icon} ${escapeHTML(activeCategory.name)}</h2>
     </div>
-    <p class="note">ตอบคำถามในแต่ละด่านให้ครบเพื่อรับถ้วยและปลดล็อกด่านถัดไป</p>
+    <p class="note">ตอบถูกครบ 10 ข้อเพื่อรับถ้วยและปลดล็อกด่านถัดไป</p>
     <div class="level-list">
       ${Array.from({ length: count }, (_, index) => {
         const unlocked = index === 0 || cleared.includes(index - 1);
         const done = cleared.includes(index);
-        const wordCount = Math.min(10, Math.max(0, activeCategory.entries.length - index * 10));
         return `
           <button class="level ${unlocked ? "unlocked" : ""} ${done ? "done" : ""}"
             data-level="${index}" ${unlocked ? "" : "disabled"}>
             <span class="level-icon">${done ? "🏆" : unlocked ? "🔓" : "🔒"}</span>
             <span class="level-name">ด่าน ${index + 1}</span>
-            <span class="level-status">${done ? `ผ่านแล้ว · ${wordCount} คำ` : unlocked ? `${wordCount} คำศัพท์` : "ผ่านด่านก่อนหน้า"}</span>
+            <span class="level-status">${done ? "ผ่านแล้ว" : unlocked ? "10 คำศัพท์" : "ผ่านด่านก่อนหน้า"}</span>
           </button>`;
       }).join("")}
     </div>
   `;
 
-  document.getElementById("goHome").addEventListener("click", () => history.back());
-  const levelList = main.querySelector(".level-list");
-  levelList?.addEventListener("click", event => {
-    const button = event.target.closest("[data-level]");
-    if (!button || button.disabled) return;
-    const levelIndex = Number(button.dataset.level);
-    if (!Number.isInteger(levelIndex)) return;
-    startLevel(levelIndex);
+  document.getElementById("goHome").addEventListener("click", renderHome);
+  main.querySelectorAll("[data-level]:not(:disabled)").forEach(button => {
+    button.addEventListener("click", () => startLevel(Number(button.dataset.level)));
   });
 }
 
 function startLevel(levelIndex) {
-  isDailyChallenge = false;
-  if (!activeCategory || !Array.isArray(activeCategory.entries)) {
-    renderHome();
-    return;
-  }
-  const totalLevels = Math.ceil(activeCategory.entries.length / 10);
-  if (!Number.isInteger(levelIndex) || levelIndex < 0 || levelIndex >= totalLevels) {
-    renderLevels(activeCategory.id, false);
-    return;
-  }
   activeLevel = levelIndex;
-  combo = 0;
-  const questions = activeCategory.entries.slice(levelIndex * 10, levelIndex * 10 + 10).filter(entry => entry && entry.en && entry.th);
+  const questions = activeCategory.entries.slice(levelIndex * 10, levelIndex * 10 + 10);
 
-  if (questions.length === 0) {
-    renderLevels(activeCategory.id, false);
+  if (questions.length !== 10) {
+    alert("ด่านนี้มีคำศัพท์ไม่ครบ 10 คำ กรุณาตรวจข้อมูลใน words.js");
+    renderLevels(activeCategory.id);
     return;
   }
 
-  quiz = { questions, index: 0, locked: false };
-  navigateTo("quiz", { categoryId: activeCategory.id, levelIndex });
-  renderQuestion(false);
+  quiz = { questions, index: 0, locked: false, lastAnswerCorrect: false };
+  renderQuestion();
 }
 
 function getChoices(question) {
-  // ดึงตัวเลือกคำแปลจากคำทั้งหมดในระบบ
-  let allWords = [];
-  VOCAB_CATEGORIES.forEach(cat => {
-    cat.entries.forEach(entry => {
-      allWords.push(entry.th);
-    });
-  });
-  const alternatives = allWords.filter(answer => answer !== question.th);
+  const alternatives = activeCategory.entries
+    .map(entry => entry.th)
+    .filter(answer => answer !== question.th);
+
   return shuffle([question.th, ...shuffle([...new Set(alternatives)]).slice(0, 3)]);
 }
 
-function renderQuestion(pushHistory = true) {
-  document.body.classList.remove("flash-fit");
-  document.body.classList.add("quiz-mode");
-  if (pushHistory) {
-    navigateTo("quiz", { categoryId: activeCategory.id, levelIndex: activeLevel, isDailyChallenge });
-  } else {
-    currentScreen = "quiz";
-  }
-  window.scrollTo(0, 0);
+function setupQuestionSwipe() {
+  const area = document.querySelector(".question-card");
+  if (!area) return;
+
+  let startX = 0;
+  let startY = 0;
+
+  area.addEventListener("pointerdown", event => {
+    if (event.target.closest("button")) return;
+    startX = event.clientX;
+    startY = event.clientY;
+  });
+
+  area.addEventListener("pointerup", event => {
+    if (startX === 0 && startY === 0) return;
+
+    const deltaX = event.clientX - startX;
+    const deltaY = event.clientY - startY;
+    startX = 0;
+    startY = 0;
+
+    if (Math.abs(deltaX) < 65 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+
+    if (deltaX < 0) {
+      if (quiz?.lastAnswerCorrect) {
+        advanceQuestion();
+      } else {
+        const feedback = document.getElementById("feedback");
+        if (feedback) feedback.textContent = "ตอบให้ถูกก่อน แล้วค่อยปัดไปข้อต่อไปนะ";
+      }
+      return;
+    }
+
+    if (quiz && quiz.index > 0) {
+      quiz.index--;
+      quiz.locked = false;
+      quiz.lastAnswerCorrect = false;
+      renderQuestion();
+    } else {
+      const feedback = document.getElementById("feedback");
+      if (feedback) feedback.textContent = "นี่เป็นข้อแรกแล้ว";
+    }
+  });
+}
+
+function renderQuestion() {
   const question = quiz.questions[quiz.index];
   const choices = getChoices(question);
   const percent = Math.round(quiz.index / 10 * 100);
 
-  const levelColorOne = activeCategory.colors ? activeCategory.colors[0] : "#ffd3e2";
-  const levelColorTwo = activeCategory.colors ? activeCategory.colors[1] : "#f0faff";
-
   main.innerHTML = `
-    <div class="quiz-screen">
     <div class="back-row">
       <button class="back" id="quitLevel" aria-label="กลับ">‹</button>
-      <h2>${activeCategory.icon} ${isDailyChallenge ? "ควิซสุ่มประจำวัน" : "ด่าน " + (activeLevel + 1)}</h2>
+      <h2>${activeCategory.icon} ด่าน ${activeLevel + 1}</h2>
     </div>
 
-    <div class="quiz-head">
     <div class="quiz-meta">
       <span>ข้อ ${quiz.index + 1} / 10</span>
-      <span>${combo > 1 ? `<span class="combo">🔥 COMBO x${combo}</span>` : `<span class="pill">${escapeHTML(activeCategory.name)}</span>`}</span>
+      <span class="pill">${escapeHTML(activeCategory.name)}</span>
     </div>
-
-    <div class="progress-track">
-      <div class="progress-fill" style="width:${percent}%"></div>
-    </div>
-    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
 
     <section class="card question-card">
       <div class="art-stage">
-        <div class="art-frame" style="--c1:${levelColorOne};--c2:${levelColorTwo}">
+        <div class="art-frame" style="--c1:${activeCategory.colors[0]};--c2:${activeCategory.colors[1]}">
           <span class="image-fallback" id="imageFallback">${question.icon || activeCategory.icon}</span>
-          <div class="word-svg" id="svgContainer"></div>
           <img class="word-photo" id="wordPhoto" alt="">
         </div>
       </div>
-      <div class="question-copy">
-      <div class="image-status" id="imageStatus">กำลังโหลดภาพที่จับคู่กับคำศัพท์…</div>
-      <div class="visual-switch" aria-label="เลือกรูปแบบภาพ">
-        <button type="button" data-visual-mode="photo">📷 ภาพจริง</button>
-        <button type="button" data-visual-mode="svg">🎨 SVG</button>
-      </div>
-      <span class="tag">${escapeHTML(question.categoryName || activeCategory.name)}</span>
+      <div class="image-status" id="imageStatus"></div>
+      <span class="tag">${escapeHTML(activeCategory.name)}</span>
       <div class="word">${escapeHTML(question.en)}</div>
       <button class="speak" id="speakWord" type="button">🔊 ฟังเสียงภาษาอังกฤษ</button>
       <div class="hint">แตะตัวเลือกเพื่อฟังคำแปลไทย แล้วแตะตัวเลือกเดิมอีกครั้งเพื่อตอบ</div>
-      </div>
+      <p class="swipe-hint">ปัดซ้ายไปข้อต่อไปหลังตอบถูก · ปัดขวากลับข้อก่อนหน้า</p>
     </section>
 
     <div class="answers">
@@ -1903,30 +888,15 @@ function renderQuestion(pushHistory = true) {
       ).join("")}
     </div>
 
-    <div class="quiz-bottom">
     <div class="feedback" id="feedback" aria-live="polite"></div>
     <button class="primary hidden" id="continueBtn">
-      ${quiz.index === quiz.questions.length - 1 ? "จบด่าน 🎉" : "ข้อต่อไป ➜"}
+      ${quiz.index === 9 ? "จบด่าน 🎉" : "ข้อต่อไป ➜"}
     </button>
-    </div>
-    </div>
   `;
 
   setWordImage(question);
-  main.querySelectorAll("[data-visual-mode]").forEach(button => {
-    button.addEventListener("click", () => {
-      visualMode = button.dataset.visualMode;
-      try {
-        localStorage.setItem("word-adventure-visual-mode", visualMode);
-      } catch (e) {}
-      renderQuestionVisual(question, visualMode);
-    });
-  });
 
-  document.getElementById("quitLevel").addEventListener("click", () => {
-    history.back();
-  });
-
+  document.getElementById("quitLevel").addEventListener("click", () => renderLevels(activeCategory.id));
   document.getElementById("speakWord").addEventListener("click", () => {
     if (!speakEnglish(question.en)) {
       document.getElementById("feedback").textContent = "เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน";
@@ -1938,6 +908,7 @@ function renderQuestion(pushHistory = true) {
   });
 
   document.getElementById("continueBtn").addEventListener("click", advanceQuestion);
+  setupQuestionSwipe();
 }
 
 function handleAnswerTap(button, question, choices) {
@@ -1945,15 +916,12 @@ function handleAnswerTap(button, question, choices) {
 
   if (button.dataset.heard !== "true") {
     button.dataset.heard = "true";
-    const selectedTranslation = choices[Number(button.dataset.answer)];
+    const translation = choices[Number(button.dataset.answer)];
+    speakThai(translation);
+
     const feedback = document.getElementById("feedback");
-    const didSpeak = speakThai(selectedTranslation);
-
     feedback.className = "feedback";
-    feedback.textContent = didSpeak
-      ? `🔊 คำแปลคือ “${selectedTranslation}” — แตะตัวเลือกเดิมอีกครั้งเพื่อตอบ`
-      : `คำแปลคือ “${selectedTranslation}” — แตะตัวเลือกเดิมอีกครั้งเพื่อตอบ`;
-
+    feedback.textContent = `🔊 “${translation}” — แตะตัวเลือกเดิมอีกครั้งเพื่อตอบ`;
     return;
   }
 
@@ -1967,43 +935,31 @@ function chooseAnswer(button, question, choices) {
 
   if (selected === question.th) {
     quiz.locked = true;
+    quiz.lastAnswerCorrect = true;
 
     main.querySelectorAll(".answer").forEach(answerButton => {
       answerButton.disabled = true;
       answerButton.classList.remove("wrong");
-      if (answerButton.textContent === question.th) {
-        answerButton.classList.add("correct");
-      }
+      if (answerButton.textContent === question.th) answerButton.classList.add("correct");
     });
 
     const feedback = document.getElementById("feedback");
     feedback.className = "feedback good";
     feedback.textContent = "ถูกต้อง! เก่งมาก 👏🎉";
 
-    combo++;
-    const xpGained = 10 + Math.min(combo, 10) * 2;
-    progress.xp += xpGained;
-    progress.bestCombo = Math.max(progress.bestCombo, combo);
-    
-    const catId = question.categoryId || activeCategory.id;
-    progress.unlocked[`${catId}:${question.en}`] = true;
-    saveProgress();
-    
-    showReward(`+${xpGained} XP ${combo >= 3 ? `· COMBO x${combo}` : ""}`);
     playCorrectSound();
     document.getElementById("continueBtn").classList.remove("hidden");
     return;
   }
 
   quiz.locked = true;
-  combo = 0;
+  quiz.lastAnswerCorrect = false;
   button.classList.add("wrong");
   button.disabled = true;
 
   const feedback = document.getElementById("feedback");
   feedback.className = "feedback bad";
   feedback.textContent = "ยังไม่ใช่ ลองใหม่ได้เลย ✖";
-
   playWrongSound();
 
   window.setTimeout(() => {
@@ -2012,71 +968,44 @@ function chooseAnswer(button, question, choices) {
     button.disabled = false;
     button.dataset.heard = "false";
     quiz.locked = false;
-    feedback.textContent = "แตะตัวเลือกเพื่อฟังคำแปล แล้วแตะอีกครั้งเพื่อตอบ 💪";
+    feedback.textContent = "แตะตัวเลือกเพื่อฟังคำแปล แล้วแตะซ้ำเพื่อตอบ 💪";
   }, 650);
 }
 
-function showReward(text) {
-  const pop = document.createElement("div");
-  pop.className = "reward-pop";
-  pop.textContent = text;
-  document.body.appendChild(pop);
-  window.setTimeout(() => pop.remove(), 950);
-}
-
 function advanceQuestion() {
-  if (quiz.index < quiz.questions.length - 1) {
+  if (!quiz.lastAnswerCorrect) return;
+
+  if (quiz.index < 9) {
     quiz.index++;
     quiz.locked = false;
-    renderQuestion(false);
+    quiz.lastAnswerCorrect = false;
+    renderQuestion();
   } else {
-    finishLevel(true);
+    finishLevel();
   }
 }
 
-function finishLevel(pushHistory = true) {
-  leaveQuizMode();
-  document.body.classList.remove("flash-fit");
-  
-  if (pushHistory) {
-    // ใช้วิธี replaceState แทน push เพื่อไม่ให้ผู้ใช้กดย้อนกลับแล้วเข้ามาเจอหน้าเล่นซ้ำอีกรอบ
-    // พอย้อนกลับจากหน้า Finish จะได้กลับไปที่หน้าเลือกด่าน (levels) ได้อย่างสมบูรณ์แบบ
-    navigateTo("finish", { categoryId: activeCategory.id, levelIndex: activeLevel, isDailyChallenge }, true);
-  } else {
-    currentScreen = "finish";
-  }
+function finishLevel() {
+  const cleared = clearedLevels(activeCategory.id);
 
-  let xpReward = 100;
-  let summaryText = "";
-
-  if (isDailyChallenge) {
-    xpReward = 200; 
-    progress.xp += xpReward;
+  if (!cleared.includes(activeLevel)) {
+    cleared.push(activeLevel);
+    cleared.sort((a, b) => a - b);
+    progress.cleared[activeCategory.id] = cleared;
+    progress.stars++;
     saveProgress();
-    summaryText = `ควิซสุ่มประจำวันสำเร็จ! รับโบนัสคูณสอง <b>+${xpReward} XP</b>`;
-  } else {
-    const cleared = clearedLevels(activeCategory.id);
-    if (!cleared.includes(activeLevel)) {
-      cleared.push(activeLevel);
-      cleared.sort((a, b) => a - b);
-      progress.cleared[activeCategory.id] = cleared;
-      progress.stars++;
-      progress.xp += xpReward;
-      saveProgress();
-    }
-    summaryText = `ตอบถูกครบทุกข้อ รับถ้วยรางวัลและโบนัส <b>+${xpReward} XP</b>`;
   }
 
-  const hasNext = !isDailyChallenge && (activeLevel + 1) * 10 < activeCategory.entries.length;
+  const hasNext = (activeLevel + 1) * 10 < activeCategory.entries.length;
 
   main.innerHTML = `
     <section class="card finish">
       <div class="trophy" aria-label="ถ้วยรางวัล">🏆</div>
       <h2>ผ่านด่านแล้ว!</h2>
-      <p>${summaryText}</p>
-      <p>${isDailyChallenge ? "กลับมาท้าทายใหม่ได้ทุกวันนะ!" : hasNext ? "ด่านถัดไปปลดล็อกแล้ว!" : "ผ่านครบทุกด่านในหมวดนี้ เก่งมาก!"}</p>
-      <button class="primary" id="nextLevel">${isDailyChallenge ? "กลับหน้าแรก" : hasNext ? "ไปด่านถัดไป 🚀" : "กลับไปเลือกหมวด"}</button>
-      ${isDailyChallenge ? "" : '<button class="secondary" id="levelMenu">ดูรายการด่าน</button>'}
+      <p>ตอบถูกครบ 10 ข้อ รับถ้วยรางวัลแล้ว</p>
+      <p>${hasNext ? "ด่านถัดไปปลดล็อกแล้ว!" : "ผ่านครบทุกด่านในหมวดนี้ เก่งมาก!"}</p>
+      <button class="primary" id="nextLevel">${hasNext ? "ไปด่านถัดไป 🚀" : "กลับไปเลือกหมวด"}</button>
+      <button class="secondary" id="levelMenu">ดูรายการด่าน</button>
     </section>
   `;
 
@@ -2084,114 +1013,12 @@ function finishLevel(pushHistory = true) {
   launchFireworks();
 
   document.getElementById("nextLevel").addEventListener("click", () => {
-    if (isDailyChallenge) {
-      isDailyChallenge = false;
-      renderHome(true);
-    } else if (hasNext) {
-      startLevel(activeLevel + 1);
-    } else {
-      renderHome(true);
-    }
+    if (hasNext) startLevel(activeLevel + 1);
+    else renderHome();
   });
 
-  if (!isDailyChallenge) {
-    document.getElementById("levelMenu").addEventListener("click", () => {
-      renderLevels(activeCategory.id, true);
-    });
-  }
+  document.getElementById("levelMenu").addEventListener("click", () => renderLevels(activeCategory.id));
 }
-
-// -------------------------------------------------------------
-// ระบบจัดการปุ่ม Back ของเครื่องและเบราว์เซอร์อย่างแม่นยำ
-// -------------------------------------------------------------
-function showExitPrompt() {
-  document.getElementById("exitBackPrompt")?.remove();
-  const toast = document.createElement("div");
-  toast.id = "exitBackPrompt";
-  toast.textContent = "กด Back อีกครั้งเพื่อออกจากแอป";
-  toast.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#29263eee;color:#fff;padding:11px 16px;border-radius:999px;font-weight:800;white-space:nowrap;box-shadow:0 8px 20px #00000035";
-  document.body.appendChild(toast);
-  window.setTimeout(() => toast.remove(), 1900);
-}
-
-// ตั้งค่า Root Guard และหน้าแรกเมื่อโหลดเว็บ
-try {
-  history.replaceState({ screen: "exit-guard" }, "");
-  history.pushState({ screen: "home" }, "");
-} catch (e) {
-  console.warn("History setup failed", e);
-}
-
-window.addEventListener("popstate", (event) => {
-  const state = event.state;
-  if (!state) {
-    renderHome(false);
-    return;
-  }
-
-  // จัดการกรณีเมื่อกดย้อนกลับจากหน้าหลัก (Home) ➔ เข้า Exit-guard
-  if (state.screen === "exit-guard") {
-    const now = Date.now();
-    if (now - lastHomeBackPress > 2000) {
-      lastHomeBackPress = now;
-      showExitPrompt();
-      // ยัดหน้า Home กลับเข้ามาในคิวเพื่อไม่ให้ออกจากเว็บทันที
-      try {
-        history.pushState({ screen: "home" }, "");
-      } catch (e) {}
-      renderHome(false);
-    } else {
-      // ได้กดย้อนกลับครั้งที่สองแล้ว ยอมให้ออกจากเว็บ/ปิดเบราว์เซอร์ไปจริงๆ
-      try {
-        history.back();
-      } catch (e) {}
-    }
-    return;
-  }
-
-  // นำทางเรนเดอร์ตามข้อมูลประวัติของ State
-  currentScreen = state.screen;
-  switch (state.screen) {
-    case "home":
-      renderHome(false);
-      break;
-    case "levels":
-      activeCategory = VOCAB_CATEGORIES.find(c => c.id === state.categoryId);
-      renderLevels(state.categoryId, false);
-      break;
-    case "quiz":
-      activeCategory = VOCAB_CATEGORIES.find(c => c.id === state.categoryId);
-      activeLevel = state.levelIndex;
-      isDailyChallenge = state.isDailyChallenge || false;
-      // เริ่มด่านใหม่โดยไม่ต้อง push ประวัติซ้ำ
-      if (isDailyChallenge) {
-        startDailyChallenge();
-      } else {
-        startLevel(state.levelIndex);
-      }
-      break;
-    case "finish":
-      activeCategory = VOCAB_CATEGORIES.find(c => c.id === state.categoryId);
-      activeLevel = state.levelIndex;
-      isDailyChallenge = state.isDailyChallenge || false;
-      finishLevel(false);
-      break;
-    case "flash-categories":
-      renderFlashCategories(false);
-      break;
-    case "flash-card":
-      flashCategory = VOCAB_CATEGORIES.find(c => c.id === state.categoryId);
-      flashIndex = state.flashIndex;
-      flashDeck = [...flashCategory.entries];
-      renderFlashCard(false);
-      break;
-    case "dict":
-      renderDictionary(false);
-      break;
-    default:
-      renderHome(false);
-  }
-});
 
 document.getElementById("soundToggle").addEventListener("click", event => {
   soundEnabled = !soundEnabled;
@@ -2206,11 +1033,10 @@ if (typeof VOCAB_CATEGORIES === "undefined" || !Array.isArray(VOCAB_CATEGORIES))
   main.innerHTML = `
     <section class="card">
       <h2>โหลดชุดคำศัพท์ไม่ได้</h2>
-      <p>ตรวจว่าไฟล์ <code>words.js</code> อยู่ระดับเดียวกับ <code>index.html</code>
-      และมีตัวแปร <code>VOCAB_CATEGORIES</code></p>
+      <p>ตรวจว่าไฟล์ <code>words.js</code> อยู่โฟลเดอร์เดียวกับ <code>index.html</code></p>
     </section>`;
 } else {
-  renderHome(false);
+  renderHome();
 }
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
