@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "word-adventure-v3.1-real-images";
+const CACHE_NAME = "word-adventure-v3.2-real-images";
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
