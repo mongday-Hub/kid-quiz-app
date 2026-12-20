@@ -480,6 +480,22 @@
     @keyframes rise { from{transform:translateY(0) rotate(0)} to{transform:translateY(-115vh) rotate(360deg)} }
     @keyframes rewardFly { 0%{opacity:0;transform:translate(-50%,-30%) scale(.6)} 20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)} 100%{opacity:0;transform:translate(-50%,-130%) scale(1)} }
 
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+        filter: blur(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+    .view-fade-in {
+      animation: viewFadeIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
     .visual-switch { display:inline-grid; grid-template-columns:1fr 1fr; gap:3px; padding:3px; margin-top:5px; background:#ece8f8; border-radius:12px; }
     .visual-switch button { padding:5px 8px; border:0; border-radius:9px; color:var(--muted); background:transparent; font-size:10px; font-weight:900; }
     .visual-switch button.active { color:#fff; background:#6d5dfe; box-shadow:0 3px 8px #6d5dfe44; }
@@ -934,6 +950,17 @@ if (typeof window.TOTAL_WORDS === "undefined") {
 const SAVE_KEY = "word-adventure-progress-v2";
 const IMAGE_FOLDER = "./images/";
 const main = document.getElementById("main");
+
+function updateView(html, animate = true) {
+  if (animate) {
+    main.classList.remove("view-fade-in");
+    void main.offsetWidth; // Force reflow
+    main.innerHTML = html;
+    main.classList.add("view-fade-in");
+  } else {
+    main.innerHTML = html;
+  }
+}
 
 let progress = loadProgress();
 let activeCategory = null;
@@ -1413,7 +1440,7 @@ function renderHome(pushHistory = true) {
   const xpInCurrentLevel = progress.xp % 300;
   const xpPercent = Math.min(Math.round((xpInCurrentLevel / 300) * 100), 100);
 
-  main.innerHTML = `
+  updateView(`
     <div class="stats v2-stats">
       <div class="stat">
         <div class="stat-label">⭐ XP รวม</div>
@@ -1454,7 +1481,7 @@ function renderHome(pushHistory = true) {
       }).join("")}
     </div>
     <p class="note">แตะคำศัพท์เพื่อฟังเสียงอังกฤษ แตะตัวเลือกเพื่อฟังคำแปลไทย แล้วแตะตัวเลือกเดิมอีกครั้งเพื่อตอบ</p>
-  `;
+  `);
 
   document.getElementById("flashMode").addEventListener("click", () => renderFlashCategories(true));
   document.getElementById("quizMode").addEventListener("click", () => main.querySelector(".section-title")?.scrollIntoView({ behavior: "smooth" }));
@@ -1500,7 +1527,7 @@ function startDailyChallenge() {
   renderQuestion(false);
 }
 
-function renderDictionary(pushHistory = true) {
+function renderDictionary(pushHistory = true, animate = true) {
   leaveQuizMode();
   document.body.classList.remove("flash-fit");
   if (pushHistory) {
@@ -1537,7 +1564,7 @@ function renderDictionary(pushHistory = true) {
     filtered = filtered.filter(w => w.en.toLowerCase().includes(q) || w.th.includes(q));
   }
 
-  main.innerHTML = `
+  updateView(`
     <div class="back-row">
       <button class="back" id="dictHome" aria-label="กลับ">‹</button>
       <h2>📖 คลังสะสมคำศัพท์</h2>
@@ -1577,7 +1604,7 @@ function renderDictionary(pushHistory = true) {
         `;
       }).join("")}
     </div>
-  `;
+  `, animate);
 
   document.getElementById("dictHome").addEventListener("click", () => {
     dictSearchQuery = "";
@@ -1588,7 +1615,7 @@ function renderDictionary(pushHistory = true) {
   const searchInput = document.getElementById("dictSearchInput");
   searchInput.addEventListener("input", (e) => {
     dictSearchQuery = e.target.value;
-    renderDictionary(false);
+    renderDictionary(false, false);
     const input = document.getElementById("dictSearchInput");
     input.focus();
     input.setSelectionRange(input.value.length, input.value.length);
@@ -1597,7 +1624,7 @@ function renderDictionary(pushHistory = true) {
   main.querySelectorAll("[data-filter]").forEach(btn => {
     btn.addEventListener("click", (e) => {
       currentDictFilter = e.target.dataset.filter;
-      renderDictionary(false);
+      renderDictionary(false, true);
     });
   });
 
@@ -1666,7 +1693,7 @@ function renderFlashCategories(pushHistory = true) {
     ? TOTAL_WORDS
     : VOCAB_CATEGORIES.reduce((sum, category) => sum + category.entries.length, 0);
 
-  main.innerHTML = `
+  updateView(`
     <div class="back-row"><button class="back" id="flashHome" aria-label="กลับ">‹</button><h2>🃏 Flash Cards</h2></div>
     <p class="note">เลือกหมวดแล้วแตะการ์ดเพื่อดูคำแปล ปัดซ้ายเพื่อไปคำถัดไป ปัดขวาเพื่อย้อนกลับ</p>
     <div class="practice-summary">
@@ -1680,7 +1707,7 @@ function renderFlashCategories(pushHistory = true) {
           <span><span class="cat-name">${escapeHTML(category.name)}</span><span class="cat-info">${practicedCount(category.id)} / ${category.entries.length} คำฝึกแล้ว</span></span>
           <span class="cat-right">เริ่ม ›</span>
         </button>`).join("")}
-    </div>`;
+    </div>`);
   document.getElementById("flashHome").addEventListener("click", () => history.back());
   main.querySelectorAll("[data-flash-category]").forEach(button => {
     button.addEventListener("click", () => startFlashCards(button.dataset.flashCategory));
@@ -1697,7 +1724,7 @@ function startFlashCards(categoryId, shuffleDeck = false) {
   renderFlashCard(false);
 }
 
-function renderFlashCard(pushHistory = true) {
+function renderFlashCard(pushHistory = true, animate = true) {
   leaveQuizMode();
   document.body.classList.add("flash-fit");
   if (pushHistory) {
@@ -1711,7 +1738,7 @@ function renderFlashCard(pushHistory = true) {
   const filename = entry.image || `${slugify(entry.en)}.webp`;
   const image = filename.startsWith("http") ? filename : `${IMAGE_FOLDER}${filename}`;
 
-  main.innerHTML = `
+  updateView(`
     <div class="flash-screen">
       <div class="back-row">
         <button class="back" id="flashBack" aria-label="กลับ">‹</button>
@@ -1756,7 +1783,7 @@ function renderFlashCard(pushHistory = true) {
         <button class="flash-action" id="speakFlash" type="button">🔊 ฟังเสียงภาษาอังกฤษ</button>
         <button class="flash-nav" id="nextFlash" type="button" aria-label="คำถัดไป">›</button>
       </div>
-    </div>`;
+    </div>`, animate);
 
   const flashPhotoImg = document.getElementById("flashPhotoImg");
   const flashFallbackIcon = document.getElementById("flashFallbackIcon");
@@ -1804,7 +1831,7 @@ function renderFlashCard(pushHistory = true) {
         try {
           history.replaceState({ screen: "flash-card", categoryId: flashCategory.id, flashIndex }, "");
         } catch(e){}
-        renderFlashCard(false);
+        renderFlashCard(false, false);
       }, 150);
     } else if (deltaX >= SWIPE_THRESHOLD) {
       didSwipe = true;
@@ -1815,7 +1842,7 @@ function renderFlashCard(pushHistory = true) {
         try {
           history.replaceState({ screen: "flash-card", categoryId: flashCategory.id, flashIndex }, "");
         } catch(e){}
-        renderFlashCard(false);
+        renderFlashCard(false, false);
       }, 150);
     }
     deltaX = 0;
@@ -1875,7 +1902,7 @@ function renderFlashCard(pushHistory = true) {
     try {
       history.replaceState({ screen: "flash-card", categoryId: flashCategory.id, flashIndex }, "");
     } catch(e){}
-    renderFlashCard(false);
+    renderFlashCard(false, false);
   });
   document.getElementById("nextFlash").addEventListener("click", () => {
     flashIndex = (flashIndex + 1) % flashDeck.length;
@@ -1883,7 +1910,7 @@ function renderFlashCard(pushHistory = true) {
     try {
       history.replaceState({ screen: "flash-card", categoryId: flashCategory.id, flashIndex }, "");
     } catch(e){}
-    renderFlashCard(false);
+    renderFlashCard(false, false);
   });
   updateFlashPracticeUI();
 }
@@ -1905,7 +1932,7 @@ function renderLevels(categoryId, pushHistory = true) {
   const cleared = clearedLevels(categoryId);
   const count = Math.ceil(activeCategory.entries.length / 10);
 
-  main.innerHTML = `
+  updateView(`
     <div class="back-row">
       <button class="back" id="goHome" aria-label="กลับ">‹</button>
       <h2>${activeCategory.icon} ${escapeHTML(activeCategory.name)}</h2>
@@ -1925,7 +1952,7 @@ function renderLevels(categoryId, pushHistory = true) {
           </button>`;
       }).join("")}
     </div>
-  `;
+  `);
 
   document.getElementById("goHome").addEventListener("click", () => history.back());
   const levelList = main.querySelector(".level-list");
@@ -1974,7 +2001,7 @@ function getChoices(question) {
   return shuffle([question.th, ...shuffle([...new Set(alternatives)]).slice(0, 3)]);
 }
 
-function renderQuestion(pushHistory = true) {
+function renderQuestion(pushHistory = true, animate = true) {
   document.body.classList.remove("flash-fit");
   document.body.classList.add("quiz-mode");
   if (pushHistory) {
@@ -1990,7 +2017,7 @@ function renderQuestion(pushHistory = true) {
   const levelColorOne = activeCategory.colors ? activeCategory.colors[0] : "#ffd3e2";
   const levelColorTwo = activeCategory.colors ? activeCategory.colors[1] : "#f0faff";
 
-  main.innerHTML = `
+  updateView(`
     <div class="quiz-screen">
     <div class="back-row">
       <button class="back" id="quitLevel" aria-label="กลับ">‹</button>
@@ -2042,7 +2069,7 @@ function renderQuestion(pushHistory = true) {
     </button>
     </div>
     </div>
-  `;
+  `, animate);
 
   setWordImage(question);
   main.querySelectorAll("[data-visual-mode]").forEach(button => {
@@ -2160,7 +2187,7 @@ function advanceQuestion() {
   if (quiz.index < quiz.questions.length - 1) {
     quiz.index++;
     quiz.locked = false;
-    renderQuestion(false);
+    renderQuestion(false, false);
   } else {
     finishLevel(true);
   }
