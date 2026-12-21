@@ -315,7 +315,7 @@
       border: 0;
       background: transparent;
       transform-style: preserve-3d;
-      transition: transform .48s cubic-bezier(.2,.8,.2,1), opacity .22s ease;
+      transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .16s ease;
       touch-action: pan-y;
       cursor: grab;
     }
@@ -513,17 +513,36 @@
     @keyframes viewFadeIn {
       from {
         opacity: 0;
-        transform: translateY(20px) scale(0.97);
-        filter: blur(5px);
+        transform: translate3d(20px, 0, 0);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
+        transform: translate3d(0, 0, 0);
       }
     }
     .view-fade-in {
-      animation: viewFadeIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      animation: viewFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+
+    @keyframes pageOpen {
+      0% {
+        opacity: 0;
+        transform: perspective(1200px) rotateY(-22deg) translate3d(14px, 0, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1200px) rotateY(0deg) translate3d(0, 0, 0);
+      }
+    }
+    .quiz-screen .question-card {
+      transform-origin: left center;
+      animation: pageOpen 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+    .quiz-screen .answers {
+      animation: viewFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
     }
 
     .visual-switch { display:inline-grid; grid-template-columns:1fr 1fr; gap:3px; padding:3px; margin-top:5px; background:#ece8f8; border-radius:12px; }
@@ -2298,7 +2317,7 @@ function finishLevel(pushHistory = true) {
 
   const hasNext = !isDailyChallenge && (activeLevel + 1) * 10 < activeCategory.entries.length;
 
-  main.innerHTML = `
+  updateView(`
     <section class="card finish">
       <div class="trophy" aria-label="ถ้วยรางวัล">🏆</div>
       <h2>ผ่านด่านแล้ว!</h2>
@@ -2307,7 +2326,7 @@ function finishLevel(pushHistory = true) {
       <button class="primary" id="nextLevel">${isDailyChallenge ? "กลับหน้าแรก" : hasNext ? "ไปด่านถัดไป 🚀" : "กลับไปเลือกหมวด"}</button>
       ${isDailyChallenge ? "" : '<button class="secondary" id="levelMenu">ดูรายการด่าน</button>'}
     </section>
-  `;
+  `);
 
   playLevelSound();
   launchFireworks();
