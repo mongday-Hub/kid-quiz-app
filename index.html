@@ -536,10 +536,55 @@
       }
     }
     .quiz-screen .question-card {
-      transform-origin: left center;
-      animation: pageOpen 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transform-origin: center center;
       will-change: transform, opacity;
     }
+    .quiz-screen .question-card.quiz-enter-fly-out {
+      animation: quizEnterFlyOut 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .quiz-screen .question-card.quiz-exit-fly-out {
+      animation: quizExitFlyOut 0.16s cubic-bezier(0.4, 0, 1, 1) both;
+    }
+    .quiz-screen .question-card.quiz-enter-stack-up {
+      animation: quizEnterStackUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .quiz-screen .question-card.quiz-exit-stack-up {
+      animation: quizExitStackUp 0.16s cubic-bezier(0.4, 0, 1, 1) both;
+    }
+    .quiz-screen .question-card.quiz-enter-flip-over {
+      transform-origin: center center;
+      animation: quizEnterFlipOver 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .quiz-screen .question-card.quiz-exit-flip-over {
+      transform-origin: center center;
+      animation: quizExitFlipOver 0.16s cubic-bezier(0.4, 0, 1, 1) both;
+    }
+
+    @keyframes quizEnterFlyOut {
+      from { opacity: 0; transform: translate3d(44px, 8px, 0) scale(0.96); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes quizExitFlyOut {
+      from { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
+      to { opacity: 0; transform: translate3d(-85%, -14px, 0) rotate(-6deg); }
+    }
+    @keyframes quizEnterStackUp {
+      from { opacity: 0; transform: translate3d(0, 46px, 0) scale(0.93); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes quizExitStackUp {
+      from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      to { opacity: 0; transform: translate3d(0, -14px, 0) scale(0.92); }
+    }
+    @keyframes quizEnterFlipOver {
+      from { opacity: 0; transform: perspective(1200px) rotateY(85deg) scale(0.95); }
+      to { opacity: 1; transform: perspective(1200px) rotateY(0deg) scale(1); }
+    }
+    @keyframes quizExitFlipOver {
+      from { opacity: 1; transform: perspective(1200px) rotateY(0deg) scale(1); }
+      to { opacity: 0; transform: perspective(1200px) rotateY(-85deg) scale(0.95); }
+    }
+
     .quiz-screen .answers {
       animation: viewFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
       will-change: transform, opacity;
@@ -569,19 +614,19 @@
     .quiz-screen .back-row h2 { font-size:17px; }
     .quiz-screen .quiz-head { min-height:0; }
     .quiz-screen .quiz-meta { margin:0 2px 6px; }
-    .quiz-screen .question-card { min-height:0; margin:0; padding:8px 10px; display:grid; grid-template-columns:minmax(105px,42%) minmax(0,1fr); grid-template-rows:1fr; align-items:center; gap:10px; overflow:hidden; }
-    .quiz-screen .question-copy { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-    .quiz-screen .art-stage { min-height:0; height:100%; max-height:220px; margin:0; }
-    .quiz-screen .art-frame { width:100%; height:100%; max-width:280px; max-height:210px; aspect-ratio:4/3; border-width:3px; border-radius:20px; padding:4px; background:white; }
+    .quiz-screen .question-card { min-height:0; margin:0; padding:10px 12px; display:grid; grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) auto; align-items:center; justify-items:center; gap:6px; overflow:hidden; }
+    .quiz-screen .question-copy { width:100%; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .quiz-screen .art-stage { min-height:0; width:100%; height:100%; max-height:190px; margin:0; }
+    .quiz-screen .art-frame { width:auto; height:100%; max-width:250px; max-height:185px; aspect-ratio:4/3; border-width:3px; border-radius:20px; padding:4px; background:white; }
     .quiz-screen .word-photo { display:none; width:100%; height:100%; min-width:0; min-height:0; object-fit:contain; object-position:center; background:#fff; border-radius:14px; }
     .quiz-screen .word-photo.visible { display:block; }
     .quiz-screen .word-svg { width:100%; height:100%; overflow:hidden; }
     .quiz-screen .word-svg svg { width:100%; height:100%; padding:0; object-fit:contain; }
     .quiz-screen .image-fallback { font-size:clamp(48px,12vw,76px); line-height:1; }
-    .quiz-screen .image-status { min-height:0; margin:3px 0 0; font-size:9px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-    .quiz-screen .tag { padding:3px 8px; font-size:10px; }
-    .quiz-screen .word { margin:5px 0 1px; font-size:clamp(23px,6vw,31px); line-height:1.04; }
-    .quiz-screen .speak { margin-top:4px; padding:7px 9px; font-size:12px; }
+    .quiz-screen .image-status { min-height:0; margin:2px 0 0; font-size:9px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+    .quiz-screen .tag { padding:3px 8px; font-size:10px; margin-top:2px; }
+    .quiz-screen .word { margin:4px 0 1px; font-size:clamp(22px,6vw,30px); line-height:1.04; }
+    .quiz-screen .speak { margin-top:4px; padding:7px 11px; font-size:12px; }
     .quiz-screen .hint { margin-top:4px; font-size:10px; line-height:1.25; }
     .quiz-screen .answers { margin:0; gap:7px; }
     .quiz-screen .answer { min-height:46px; padding:6px; border-radius:14px; font-size:13px; line-height:1.15; }
@@ -589,15 +634,18 @@
     .quiz-screen .feedback { min-height:20px; margin:0; font-size:12px; line-height:1.2; }
     .quiz-screen #continueBtn { margin:0; padding:10px; min-height:40px; }
     @media (max-width:420px) {
-      .quiz-screen .question-card { grid-template-columns:minmax(100px,40%) minmax(0,1fr); gap:7px; }
+      .quiz-screen .question-card { padding:8px 10px; gap:4px; }
+      .quiz-screen .art-stage { max-height:165px; }
+      .quiz-screen .art-frame { max-height:160px; }
       .quiz-screen .hint { display:none; }
     }
     @media (max-height:680px) {
       .quiz-screen { gap:4px; }
       .quiz-screen .back-row { min-height:32px; }
       .quiz-screen .back { width:32px; height:32px; font-size:18px; }
-      .quiz-screen .question-card { max-height:190px; padding:6px 8px; }
-      .quiz-screen .art-stage { max-height:165px; }
+      .quiz-screen .question-card { padding:6px 8px; gap:4px; }
+      .quiz-screen .art-stage { max-height:145px; }
+      .quiz-screen .art-frame { max-height:140px; }
       .quiz-screen .image-status, .quiz-screen .hint { display:none; }
       .quiz-screen .word { font-size:21px; }
       .quiz-screen .answer { min-height:40px; }
@@ -828,6 +876,7 @@
         padding: 12px 16px;
         gap: 14px;
         grid-template-columns: minmax(260px, 48%) minmax(0, 1fr);
+        grid-template-rows: 1fr;
       }
       .quiz-screen .art-stage { max-height: 360px; }
       .quiz-screen .art-frame { max-width: 400px; max-height: 330px; border-radius: 24px; padding: 6px; }
@@ -2084,6 +2133,16 @@ function getChoices(question) {
   return shuffle([question.th, ...shuffle([...new Set(alternatives)]).slice(0, 3)]);
 }
 
+const QUIZ_TRANSITIONS = ["fly-out", "stack-up", "flip-over"];
+let currentQuizTransition = "fly-out";
+let isAdvancingQuiz = false;
+
+function pickNextQuizTransition() {
+  const pool = QUIZ_TRANSITIONS.filter(t => t !== currentQuizTransition);
+  currentQuizTransition = pool[Math.floor(Math.random() * pool.length)];
+  return currentQuizTransition;
+}
+
 function renderQuestion(pushHistory = true, animate = true) {
   document.body.classList.remove("flash-fit");
   document.body.classList.add("quiz-mode");
@@ -2118,7 +2177,7 @@ function renderQuestion(pushHistory = true, animate = true) {
     </div>
     </div>
 
-    <section class="card question-card notebook-paper" style="position: relative;">
+    <section class="card question-card notebook-paper quiz-enter-${currentQuizTransition}" style="position: relative;">
       <div class="notebook-spine">
         <div class="notebook-ring"></div>
         <div class="notebook-ring"></div>
@@ -2275,10 +2334,28 @@ function showReward(text) {
 }
 
 function advanceQuestion() {
+  if (isAdvancingQuiz) return;
   if (quiz.index < quiz.questions.length - 1) {
-    quiz.index++;
-    quiz.locked = false;
-    renderQuestion(false, false);
+    isAdvancingQuiz = true;
+    const transitionType = pickNextQuizTransition();
+    const card = main.querySelector(".question-card");
+    playPageTurnSound();
+    if (card) {
+      card.classList.remove("quiz-enter-fly-out", "quiz-enter-stack-up", "quiz-enter-flip-over");
+      void card.offsetWidth;
+      card.classList.add(`quiz-exit-${transitionType}`);
+      window.setTimeout(() => {
+        isAdvancingQuiz = false;
+        quiz.index++;
+        quiz.locked = false;
+        renderQuestion(false, false);
+      }, 150);
+    } else {
+      isAdvancingQuiz = false;
+      quiz.index++;
+      quiz.locked = false;
+      renderQuestion(false, false);
+    }
   } else {
     finishLevel(true);
   }
@@ -2500,9 +2577,25 @@ if (typeof VOCAB_CATEGORIES === "undefined" || !Array.isArray(VOCAB_CATEGORIES))
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(error => {
-      console.warn("Service Worker registration failed:", error);
-    });
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => navigator.serviceWorker.ready)
+      .then(registration => {
+        if (!registration.active || !Array.isArray(window.VOCAB_CATEGORIES)) return;
+        const imageUrls = [];
+        window.VOCAB_CATEGORIES.forEach(cat => {
+          (cat.entries || []).forEach(entry => {
+            if (!entry || !entry.en) return;
+            const filename = entry.image || `${slugify(entry.en)}.webp`;
+            if (!filename.startsWith("http")) {
+              imageUrls.push(IMAGE_FOLDER + filename.replace(/\\/g, "/").replace(/\.\.\//g, ""));
+            }
+          });
+        });
+        registration.active.postMessage({ type: "CACHE_ASSETS", urls: [...new Set(imageUrls)] });
+      })
+      .catch(error => {
+        console.warn("Service Worker registration failed:", error);
+      });
   });
 }
 </script>
