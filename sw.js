@@ -1,4 +1,4 @@
-const CACHE_NAME = "word-adventure-v2-cache-v1";
+const CACHE_NAME = "word-adventure-v3-cache-v1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
